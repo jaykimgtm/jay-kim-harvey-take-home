@@ -124,18 +124,28 @@
   }
 
   // ------------------------------------------------------------------ unlock / setup dialog
-  function unlockDialog() {
+  // opts.publish: asked from a slide's own Save (the pipeline), so no "edit without saving" choice.
+  function unlockDialog(opts = {}) {
     return new Promise(async (resolve) => {
       const sealed = await loadSealedToken();
       const err = h("p", { class: "ed-modal__err", role: "alert" });
       const code = h("input", { class: "ed-input", type: "password", inputmode: "numeric", autocomplete: "off", "aria-label": "Save code" });
       const tokenField = h("input", { class: "ed-input", type: "password", autocomplete: "off", spellcheck: "false", "aria-label": "GitHub token" });
-      const submit = h("button", { class: "ed-btn ed-btn--solid", type: "submit", text: sealed ? "Unlock editor" : "Set up and edit" });
+      const submit = h("button", {
+        class: "ed-btn ed-btn--solid",
+        type: "submit",
+        text: opts.publish ? (sealed ? "Save for everyone" : "Set up and save") : sealed ? "Unlock editor" : "Set up and edit",
+      });
       const local = h("button", { class: "ed-btn", type: "button", text: "Edit without saving" });
       const cancel = h("button", { class: "ed-btn ed-btn--ghost", type: "button", text: "Cancel" });
       const body = sealed
         ? [
-            h("p", { class: "ed-modal__lead", text: "Enter the save code to edit and publish these slides." }),
+            h("p", {
+              class: "ed-modal__lead",
+              text: opts.publish
+                ? "Enter the save code to publish these numbers on the live site, for everyone."
+                : "Enter the save code to edit and publish these slides.",
+            }),
             h("label", { class: "ed-label", text: "Save code" }),
             code,
           ]
@@ -154,11 +164,11 @@
             tokenField,
           ];
       const form = h("form", { class: "ed-modal__panel", novalidate: true }, [
-        h("p", { class: "ed-modal__kicker", text: "Edit mode" }),
-        h("h2", { class: "ed-modal__title", text: sealed ? "Unlock the editor" : "Set up saving" }),
+        h("p", { class: "ed-modal__kicker", text: opts.publish ? "Save" : "Edit mode" }),
+        h("h2", { class: "ed-modal__title", text: opts.publish ? "Save for everyone" : sealed ? "Unlock the editor" : "Set up saving" }),
         ...body,
         err,
-        h("div", { class: "ed-modal__row" }, [submit, local, cancel]),
+        h("div", { class: "ed-modal__row" }, opts.publish ? [submit, cancel] : [submit, local, cancel]),
       ]);
       const modal = h("div", { class: "ed-modal ed-ui", role: "dialog", "aria-modal": "true" }, form);
       document.body.append(modal);
@@ -573,6 +583,22 @@
       ui.save.disabled = false;
     }
   }
+  // Publish the deck as it is on screen without opening the editor: a slide's own Save (the pipeline) calls this.
+  // Asks for the save code once per visit. Resolves true once GitHub has the new deck.html, false if cancelled.
+  async function publish(message) {
+    if (!token) {
+      const res = await unlockDialog({ publish: true });
+      if (res.mode !== "save") return false;
+      token = res.token;
+    }
+    await putFile("deck.html", b64(enc.encode(deckText(cleanClone()))), message || "Edit slides on the web");
+    if (ui) {
+      dirty = false;
+      ui.save.classList.remove("is-dirty");
+      status("Saved. The live site updates in about a minute.");
+    }
+    return true;
+  }
   function download() {
     const blob = new Blob([deckText(cleanClone())], { type: "text/html" });
     const a = h("a", { href: URL.createObjectURL(blob), download: "deck.html" });
@@ -895,5 +921,5 @@
   }
 
   // serialize(): the deck.html text Save would write (handy for checking, or copying by hand).
-  window.DeckEditor = { open, close, selfTest, serialize: () => deckText(cleanClone()) };
+  window.DeckEditor = { open, close, selfTest, publish, serialize: () => deckText(cleanClone()) };
 })();

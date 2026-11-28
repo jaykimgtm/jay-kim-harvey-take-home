@@ -371,9 +371,11 @@
   });
 
   // ---------------------------------------------------------------- pipeline and timeline (Expectations slide)
-  // Phases with people and weeks, read from the deck's data-defaults. The pass rate between phases, the totals and a
-  // dated timeline update as you type. Save keeps the numbers in this browser; Default puts the deck's numbers back.
-  const PIPE_KEY = "jk-harvey-take-home-pipeline";
+  // Phases with people and weeks. data-defaults holds my original numbers; data-saved, when present, holds the numbers
+  // Jay published with Save, and everyone opens on those. The pass rate between phases, the totals and a dated timeline
+  // update as you type. Save writes data-saved into the live deck.html (through the editor, with the save code);
+  // Default puts the original numbers back on screen, and Save after it publishes them again.
+  const OLD_PIPE_KEY = "jk-harvey-take-home-pipeline"; // the browser-only save this replaced
   const DAY = 864e5;
   // Fixed dates in Japan: month (0-based), day, length in days, label.
   const JAPAN = [
@@ -405,31 +407,33 @@
       }),
     };
   }
-  function pipeDefaults(pipe) {
+  function pipeRead(raw) {
     try {
-      return pipeClean(JSON.parse(pipe.dataset.defaults || "{}"));
-    } catch (err) {
-      return null;
-    }
-  }
-  function pipeSaved() {
-    try {
-      const raw = localStorage.getItem(PIPE_KEY);
       return raw ? pipeClean(JSON.parse(raw)) : null;
     } catch (err) {
       return null;
     }
   }
+  // The form written into data-saved: phases as [name, people, weeks], like data-defaults.
+  const pipeCompact = (st) =>
+    JSON.stringify({ start: st.start, notice: st.notice, phases: st.phases.map((p) => [p.name, p.people, p.weeks]) });
 
   function initPipe(pipe) {
     if (!pipe.__pipe) {
-      const defaults = pipeDefaults(pipe);
+      const defaults = pipeRead(pipe.dataset.defaults);
       if (!defaults) return;
-      const saved = pipeSaved();
+      const saved = pipeRead(pipe.dataset.saved);
+      try {
+        localStorage.removeItem(OLD_PIPE_KEY);
+      } catch (err) {
+        /* nothing to clear */
+      }
       pipe.__pipe = {
         defaults: JSON.stringify(defaults),
         saved: saved ? JSON.stringify(saved) : null,
-        state: saved || defaults,
+        state: JSON.parse(JSON.stringify(saved || defaults)),
+        note: "",
+        busy: false,
       };
     }
     if (pipe.querySelector(".pipe__row")) updatePipe(pipe);
@@ -476,8 +480,8 @@
             <label class="pipe__field"><span>Notice + leave</span><input class="pipe__num pipe__notice" type="number" inputmode="decimal" min="0" step="1" value="${st.notice}"><span>weeks</span></label>
           </div>
           <div class="pipe__actions">
-            <button type="button" class="pipe__btn pipe__save">Save</button>
-            <button type="button" class="pipe__btn pipe__reset">Default</button>
+            <button type="button" class="pipe__btn pipe__save"><span class="ic ic--save" aria-hidden="true"></span>Save</button>
+            <button type="button" class="pipe__btn pipe__reset"><span class="ic ic--loop" aria-hidden="true"></span>Default</button>
             <span class="pipe__status" aria-live="polite"></span>
           </div>
         </div>
@@ -537,16 +541,29 @@
       "start-t",
       okDate ? `Likely start in ${new Date(start).getUTCFullYear()}, after ${fmtWeeks(st.notice)} of notice and leave` : ""
     );
-    // save state
+    // save state: what everyone sees is the saved numbers, or the defaults when nothing is saved
     const cur = JSON.stringify(st);
-    const isSaved = P.saved !== null && cur === P.saved;
+    const published = P.saved !== null ? P.saved : P.defaults;
     const isDefault = cur === P.defaults;
+    const isPublished = cur === published;
     const status = pipe.querySelector(".pipe__status");
-    if (status) status.textContent = isSaved ? "Saved in this browser" : isDefault ? "My default numbers" : "Not saved";
+    if (status) {
+      status.textContent = P.busy
+        ? "Saving…"
+        : P.note && isPublished
+          ? P.note
+          : isPublished
+            ? P.saved !== null
+              ? "Saved for everyone"
+              : "Default numbers"
+            : isDefault
+              ? "Default numbers, not saved"
+              : "Not saved";
+    }
     const save = pipe.querySelector(".pipe__save");
-    if (save) save.disabled = isSaved || (isDefault && P.saved === null);
+    if (save) save.disabled = P.busy || isPublished;
     const reset = pipe.querySelector(".pipe__reset");
-    if (reset) reset.disabled = isDefault && P.saved === null;
+    if (reset) reset.disabled = P.busy || isDefault;
     if (okDate) drawTimeline(pipe, t0, accept, start);
   }
 
@@ -643,6 +660,44 @@
       if (Number.isNaN(parseDay(el.value))) return;
       st.start = el.value;
     } else return;
+    pipe.__pipe.note = "";
+    updatePipe(pipe);
+  }
+
+  // Save: put the numbers in data-saved (none when they equal the defaults), then publish deck.html for everyone.
+  async function pipeSave(pipe) {
+    const P = pipe.__pipe;
+    const cur = JSON.stringify(P.state);
+    const before = pipe.getAttribute("data-saved");
+    const toDefault = cur === P.defaults;
+    if (toDefault) pipe.removeAttribute("data-saved");
+    else pipe.setAttribute("data-saved", pipeCompact(P.state));
+    const restore = () => {
+      if (before === null) pipe.removeAttribute("data-saved");
+      else pipe.setAttribute("data-saved", before);
+    };
+    P.busy = true;
+    P.note = "";
+    updatePipe(pipe);
+    try {
+      const ed = await loadEditor();
+      const ok = await ed.publish(`Save the pipeline numbers (${new Date().toISOString().slice(0, 16).replace("T", " ")} UTC)`);
+      if (!ok) {
+        restore();
+      } else {
+        P.saved = toDefault ? null : cur;
+        P.note = "Saved for everyone · live in about a minute";
+      }
+    } catch (err) {
+      restore();
+      P.note = "";
+      P.busy = false;
+      updatePipe(pipe);
+      const s = pipe.querySelector(".pipe__status");
+      if (s) s.textContent = `Not saved: ${err.message || err}`;
+      return;
+    }
+    P.busy = false;
     updatePipe(pipe);
   }
 
@@ -650,6 +705,7 @@
     const pipe = btn.closest(".pipe");
     if (!pipe || !pipe.__pipe) return;
     const P = pipe.__pipe;
+    if (P.busy) return;
     const st = P.state;
     let focus = null;
     if (btn.classList.contains("pipe__add")) {
@@ -661,25 +717,12 @@
       if (st.phases.length <= 2) return;
       st.phases.splice(i, 1);
     } else if (btn.classList.contains("pipe__save")) {
-      try {
-        localStorage.setItem(PIPE_KEY, JSON.stringify(st));
-        P.saved = JSON.stringify(st);
-      } catch (err) {
-        const s = pipe.querySelector(".pipe__status");
-        if (s) s.textContent = "This browser blocked saving";
-        return;
-      }
-      updatePipe(pipe);
+      pipeSave(pipe);
       return;
     } else if (btn.classList.contains("pipe__reset")) {
-      try {
-        localStorage.removeItem(PIPE_KEY);
-      } catch (err) {
-        /* nothing saved to clear */
-      }
-      P.saved = null;
       P.state = JSON.parse(P.defaults);
     } else return;
+    P.note = "";
     renderPipe(pipe);
     if (focus !== null) {
       const input = pipe.querySelector(`.pipe__row[data-i="${focus}"] .pipe__name`);
