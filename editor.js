@@ -526,7 +526,13 @@
     );
     clone.querySelectorAll("[style]").forEach((el) => {
       el.style.removeProperty("--d");
+      // a moved element dragged back to where it started keeps "translate: 0px"; drop it
+      if (/^0(px)?(\s+0(px)?)?$/.test(el.style.translate || "")) el.style.removeProperty("translate");
       if (!el.getAttribute("style").trim()) el.removeAttribute("style");
+    });
+    // deckText() writes the header comment; drop the copy loaded with the file so saves don't stack it
+    [...clone.childNodes].forEach((n) => {
+      if (n.nodeType === Node.COMMENT_NODE && n.data.trim().startsWith("Slides of the Harvey take-home review")) n.remove();
     });
     clone.querySelectorAll('[class=""]').forEach((el) => el.removeAttribute("class"));
     return clone;

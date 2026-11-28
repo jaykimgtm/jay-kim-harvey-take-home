@@ -1,7 +1,7 @@
 // Harvey take-home review: deck runtime.
 // The slides live in deck.html, fetched at start so the web editor can save them. Tabs are built from the
 // <section class="slide"> elements: data-tab = tab label, data-tone = painted ground.
-// Keys: ← → ↑ ↓ PageUp PageDown Space move, Home/End, 1–9 jump, N notes, F full screen, R switch role (if a slide has a role switch),
+// Keys: ← → ↑ ↓ PageUp PageDown Space move, Home/End, 1–9 jump, N notes, F full screen, R switch panel (the message slide: English or Japanese),
 // E edit (asks for the save code; also ?edit in the URL). Hash #n or #slide-id deep-links.
 (() => {
   const html = document.documentElement;
@@ -188,7 +188,7 @@
     else document.documentElement.requestFullscreen && document.documentElement.requestFullscreen();
   }
 
-  // Role switch (Part 1 questions): one role's panel at a time; R toggles it on the current slide.
+  // Panel switch (the message slide: English or Japanese): one panel at a time; R toggles it on the current slide.
   function selectPanel(btn) {
     const sw = btn.closest(".switch");
     const scope = btn.closest(".slide");
