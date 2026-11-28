@@ -117,7 +117,7 @@
   <template class="notes">One question I ask once, because it shapes both searches: for the next 30 days, which role gets my focus first, and where we can flex Harvey's global hiring bar to fit Tokyo's bilingual talent pool. Then three per role; the switch, or the R key, flips between them. For the AE: how we split Japan between law firms and in-house legal teams, and which warm introductions or early wins they can lean on; who backs them in demos and in Japanese security reviews, meaning Legal Engineering and InfoSec, in APAC or globally; and how first-year quota and ramp are set for long Japanese buying cycles, so we attract real enterprise builders. For the CSM: which accounts move from Sydney, on what timeline, and what adoption or renewal risks they inherit on day one; beyond five-plus years of enterprise SaaS customer success, which adjacent backgrounds would excite you, like consulting or legal ops, and what is non-negotiable; and what success looks like at six to twelve months, with how variable pay balances adoption against expansion ARR.</template>
 </section>
 
-<!-- Part 1 · setting expectations: the pool, the decisions and the dates behind inner tabs (R cycles them) -->
+<!-- Part 1 · setting expectations: the decisions, the pool and a live pipeline with its timeline, behind inner tabs (R cycles them) -->
 <section class="slide slide--expect" id="expectations" data-tab="Expectations" data-tone="moss" data-part="1" aria-label="Setting expectations">
   <div class="slide__inner">
     <div class="head-row">
@@ -126,42 +126,13 @@
         <h2 class="title title--m"><span class="line"><span>Setting expectations</span></span></h2>
       </header>
       <div class="switch" role="tablist" aria-label="Expectations" data-group="exp" data-reveal="">
-        <button type="button" role="tab" data-panel="pool" aria-selected="true">The pool</button>
-        <button type="button" role="tab" data-panel="decisions" aria-selected="false">Decisions</button>
-        <button type="button" role="tab" data-panel="dates" aria-selected="false">Dates</button>
+        <button type="button" role="tab" data-panel="decisions" aria-selected="true">Decisions</button>
+        <button type="button" role="tab" data-panel="pool" aria-selected="false">The pool</button>
+        <button type="button" role="tab" data-panel="pipeline" aria-selected="false">Pipeline / timeline</button>
       </div>
     </div>
     <div class="qs exp-panels">
-      <div class="qs__panel is-current" data-group="exp" data-key="pool" role="tabpanel" aria-label="The pool">
-        <p class="exp__h">Enterprise AE pool: 50–150 people, so we headhunt by name</p>
-    <div class="pool">
-      <div>
-        <ol class="funnel" aria-label="Enterprise AE pool in Japan, my estimate">
-          <li class="funnel__step" data-reveal="" style="--w: 100%;"><span class="funnel__n">8–16k</span><span class="funnel__label">Enterprise-software sellers in Japan</span><span class="funnel__bar"></span></li>
-          <li class="funnel__step" data-reveal="" style="--w: 58%;"><span class="funnel__n">2–5k</span><span class="funnel__label">Large accounts, 5+ years</span><span class="funnel__bar"></span></li>
-          <li class="funnel__step" data-reveal="" style="--w: 36%;"><span class="funnel__n">900–2,000</span><span class="funnel__label">Business English<em>hard filter</em></span><span class="funnel__bar"></span></li>
-          <li class="funnel__step" data-reveal="" style="--w: 20%;"><span class="funnel__n">300–850</span><span class="funnel__label">Sell to legal, finance, trading houses</span><span class="funnel__bar"></span></li>
-          <li class="funnel__step funnel__step--end" data-reveal="" style="--w: 8%;"><span class="funnel__n">50–150</span><span class="funnel__label">Open to a move now</span><span class="funnel__bar"></span></li>
-        </ol>
-        <p class="funnel__note" data-reveal="">My estimate, ±50%. Bars not to scale. A LinkedIn Recruiter count replaces it in week one.</p>
-      </div>
-
-      <div class="side">
-        <div class="side__item" data-reveal="">
-          <p class="side__label">Where Harvey's Enterprise AEs came from</p>
-          <p class="side__big">MongoDB · Rubrik · Wiz · OneTrust · Rapid7</p>
-          <p class="side__small">Enterprise software and security, not legal tech. 1&nbsp;J.D. in about 40 profiles.</p>
-        </div>
-        <div class="callout" data-reveal="">
-          <p class="side__label">What we agree</p>
-          <p class="side__big">Relax legal-buyer experience first.</p>
-          <p class="side__small">Requiring it leaves 5–15 people. Legal Engineers bring the legal depth.</p>
-        </div>
-      </div>
-    </div>
-  
-      </div>
-      <div class="qs__panel" data-group="exp" data-key="decisions" role="tabpanel" aria-label="Decisions" aria-hidden="true" inert="">
+      <div class="qs__panel is-current" data-group="exp" data-key="decisions" role="tabpanel" aria-label="Decisions" aria-hidden="true" inert="">
         <p class="exp__h">What we decide in the first meeting</p>
     <div class="tiles">
       <div class="tile" data-reveal="">
@@ -197,68 +168,45 @@
     </div>
   
       </div>
-      <div class="qs__panel" data-group="exp" data-key="dates" role="tabpanel" aria-label="Dates" aria-hidden="true" inert="">
-        <p class="exp__h">The deal, and the dates</p>
-    <div class="deal">
-      <div class="deal__col" data-reveal="">
-        <p class="deal__label">I bring</p>
-        <ul class="deal__list">
-          <li><b>Today</b><span>A reply, and the intake booked</span></li>
-          <li><b>Week 1</b><span>5⁠–⁠8 profiles to calibrate on</span></li>
-          <li><b>Weekly</b><span>Pipeline, market read, problems with a fix</span></li>
-        </ul>
+      <div class="qs__panel" data-group="exp" data-key="pool" role="tabpanel" aria-label="The pool" inert="" aria-hidden="true">
+        <p class="exp__h">Enterprise AE pool: 50–150 people, so we headhunt by name</p>
+    <div class="pool">
+      <div>
+        <ol class="funnel" aria-label="Enterprise AE pool in Japan, my estimate">
+          <li class="funnel__step" data-reveal="" style="--w: 100%;"><span class="funnel__n">8–16k</span><span class="funnel__label">Enterprise-software sellers in Japan</span><span class="funnel__bar"></span></li>
+          <li class="funnel__step" data-reveal="" style="--w: 58%;"><span class="funnel__n">2–5k</span><span class="funnel__label">Large accounts, 5+ years</span><span class="funnel__bar"></span></li>
+          <li class="funnel__step" data-reveal="" style="--w: 36%;"><span class="funnel__n">900–2,000</span><span class="funnel__label">Business English<em>hard filter</em></span><span class="funnel__bar"></span></li>
+          <li class="funnel__step" data-reveal="" style="--w: 20%;"><span class="funnel__n">300–850</span><span class="funnel__label">Sell to legal, finance, trading houses</span><span class="funnel__bar"></span></li>
+          <li class="funnel__step funnel__step--end" data-reveal="" style="--w: 8%;"><span class="funnel__n">50–150</span><span class="funnel__label">Open to a move now</span><span class="funnel__bar"></span></li>
+        </ol>
+        <p class="funnel__note" data-reveal="">My estimate, ±50%. Bars not to scale. A LinkedIn Recruiter count replaces it in week one.</p>
       </div>
-      <div class="deal__col" data-reveal="">
-        <p class="deal__label">I need from you</p>
-        <ul class="deal__list">
-          <li><b>48 hours</b><span>Feedback on every candidate</span></li>
-          <li><b>Your time</b><span>First calls and the panel</span></li>
-          <li><b>Decisions</b><span>On the dates below</span></li>
-        </ul>
-      </div>
-    </div>
 
-    <div class="cal-wrap" data-reveal="">
-      <div class="cal" role="img" aria-label="Timeline, December to August. CSM: search December to mid-January, notice and leave, start in March. AE: search to the end of January, notice and leave, start in April. If offers slip to May, candidates wait for the summer bonus and start in August.">
-        <div class="cal__months"><span>Dec</span><span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span><span>Jul</span><span>Aug</span></div>
-        <div class="cal__grid" aria-hidden="true"></div>
-
-        <span class="cal__name" style="grid-row: 2">CSM</span>
-        <div class="cal__track" style="grid-row: 2">
-          <span class="cal__bar" style="--s: 0; --e: 1.5">Search</span>
-          <span class="cal__bar cal__bar--notice" style="--s: 1.5; --e: 3">Notice + leave</span>
-          <span class="cal__pin" style="--s: 3">Start</span>
+      <div class="side">
+        <div class="side__item" data-reveal="">
+          <p class="side__label">Where Harvey's Enterprise AEs came from</p>
+          <p class="side__big">MongoDB · Rubrik · Wiz · OneTrust · Rapid7</p>
+          <p class="side__small">Enterprise software and security, not legal tech. 1&nbsp;J.D. in about 40 profiles.</p>
         </div>
-
-        <span class="cal__name" style="grid-row: 3">AE</span>
-        <div class="cal__track" style="grid-row: 3">
-          <span class="cal__bar" style="--s: 0; --e: 2">Search</span>
-          <span class="cal__bar cal__bar--notice" style="--s: 2; --e: 4">Notice + leave</span>
-          <span class="cal__pin" style="--s: 4">Start</span>
+        <div class="callout" data-reveal="">
+          <p class="side__label">What we agree</p>
+          <p class="side__big">Relax legal-buyer experience first.</p>
+          <p class="side__small">Requiring it leaves 5–15 people. Legal Engineers bring the legal depth.</p>
         </div>
-
-        <span class="cal__name" style="grid-row: 4">If it slips</span>
-        <div class="cal__track" style="grid-row: 4">
-          <span class="cal__bar cal__bar--ghost" style="--s: 0; --e: 5.3">Search runs long</span>
-          <span class="cal__bar cal__bar--ghost" style="--s: 5.3; --e: 8">Waits for the summer bonus</span>
-          <span class="cal__pin cal__pin--muted" style="--s: 8">Start</span>
-        </div>
-
-        <span class="cal__name" style="grid-row: 5">Japan</span>
-        <div class="cal__shade" aria-hidden="true">
-          <span class="cal__band" style="--s: 0.25; --e: 0.5"></span>
-          <span class="cal__band" style="--s: 0.9; --e: 1.13"></span>
-          <span class="cal__band" style="--s: 6.6; --e: 7.35"></span>
-        </div>
-        <div class="cal__axis" aria-hidden="true"><span style="--s: 0.25">Bonus</span><span style="--s: 0.9">New Year</span><span style="--s: 6.6">Bonus</span></div>
       </div>
     </div>
-    <p class="foot" data-reveal="">Until the CSM starts, Sydney CS keeps the accounts.</p>
   
+      </div>
+      <div class="qs__panel" data-group="exp" data-key="pipeline" role="tabpanel" aria-label="Pipeline / timeline" inert="" aria-hidden="true">
+        <p class="exp__h">One hire: how many people, how many weeks</p>
+        <div class="pipe" data-reveal="" data-defaults='{"start":"2026-12-07","notice":8,"phases":[["Casual chat",32,5],["Hiring manager",10,1],["Panel &amp; mock pitch",6,2],["Final &amp; references",4,1],["Offer",2,2],["Offer accepted",1,0]]}'>
+          <div class="pipe__out" data-render="" data-live=""></div>
+        </div>
+        <p class="foot" data-reveal="">Edit any number or phase. The weeks assume feedback within 48 hours.</p>
       </div>
     </div>
   </div>
-  <template class="notes">Three tabs, one conversation about what's realistic; R or the buttons switch them. The pool: This is my own top-down estimate, plus or minus 50%: enterprise-software sellers in Japan, narrowed by large-account tenure, business English, the buyers they sell to, and who would actually move now. 50 to 150 people means we headhunt by name; a job post won't find them. Requiring direct legal-buyer experience cuts it to 5 to 15, so that's what I'd relax first, because Harvey pairs every AE with a Legal Engineer. Native Japanese and business English stay. The background data is a LinkedIn sample of about 30 Harvey Enterprise AE profiles, so it's a direction, not a census. Decisions: This is the partner half of the intake. I'd open with: you may know this market better than I do, so tell me where this is wrong. Six Japan realities, each with what we decide together. Language: the English bar is the real filter, so we set one per role and decide how to test it. Calendar: Japanese firms pay bonuses in December and June to July; foreign vendors pay at fiscal year-end and on vest dates, and counteroffers are common. Pay: quote base and on-target pay separately, and handle make-whole with Total Rewards. Setup: the office is still being built, so People Ops confirms contracts, payroll and social insurance before we make an offer. Agencies I cover under sourcing. Dates: Both sides commit. Today I reply and book the intake; in week one you get 5 to 8 profiles to calibrate on; every week a pipeline and market read, with problems raised early and a fix. I need 48-hour feedback, your time for first calls and the panel, and decisions on these dates. The marks on the Japan row are the fixed dates: the December bonus, the New Year shutdown, and the summer bonus. CSM offer in mid-January, start in March; AE offer by early February, start in April. That's the fastest credible path. Until the CSM starts, Sydney CS keeps the accounts. If offers slip to May, people wait for the summer bonus, and starts move to August.</template>
+  <template class="notes">Three tabs, one conversation about what's realistic; R or the buttons switch them. Decisions: This is the partner half of the intake. I'd open with: you may know this market better than I do, so tell me where this is wrong. Six Japan realities, each with what we decide together. Language: the English bar is the real filter, so we set one per role and decide how to test it. Calendar: Japanese firms pay bonuses in December and June to July; foreign vendors pay at fiscal year-end and on vest dates, and counteroffers are common. Pay: quote base and on-target pay separately, and handle make-whole with Total Rewards. Setup: the office is still being built, so People Ops confirms contracts, payroll and social insurance before we make an offer. Agencies I cover under sourcing. The pool: This is my own top-down estimate, plus or minus 50%: enterprise-software sellers in Japan, narrowed by large-account tenure, business English, the buyers they sell to, and who would actually move now. 50 to 150 people means we headhunt by name; a job post won't find them. Requiring direct legal-buyer experience cuts it to 5 to 15, so that's what I'd relax first, because Harvey pairs every AE with a Legal Engineer. Native Japanese and business English stay. The background data is a LinkedIn sample of about 30 Harvey Enterprise AE profiles, so it's a direction, not a census. Pipeline / timeline: the same conversation in numbers, worked back from one accepted offer. About 32 casual chats, 10 hiring-manager interviews, 6 panels, 4 finals and 2 offers, because I plan to lose one offer in two to a counteroffer. Each phase has the weeks it takes. With kickoff in the first week of December and the New Year shutdown inside the casual-chat phase, the offer is accepted in late February, and after about two months of notice and leave the AE starts in mid-April, before Golden Week. The marks on the Japan row are the fixed dates: the bonuses in December and June to July, New Year, the March fiscal year-end, Golden Week and Obon. Every number and phase is editable live, so if you want it faster we can see what it costs. Add or delete a phase; Save keeps the numbers in this browser; Default puts mine back. The weeks only hold with feedback within 48 hours. If offers slip to May, people wait for the summer bonus and the start moves to August.</template>
 </section>
 
 <!-- Part 2 opener -->

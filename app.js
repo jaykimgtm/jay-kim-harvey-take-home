@@ -113,6 +113,7 @@
   function prepare() {
     slides = Array.from(deck.querySelectorAll(":scope > .slide"));
     deck.querySelectorAll(".calc").forEach((c) => updateCalc(c));
+    deck.querySelectorAll(".pipe").forEach((p) => initPipe(p));
     const seen = new Set();
     slides.forEach((slide) => {
       if (!slide.id || seen.has(slide.id)) slide.id = newId();
@@ -331,6 +332,8 @@
     if (panelBtn) return selectPanel(panelBtn);
     const reset = e.target.closest(".calc__reset");
     if (reset) return resetCalc(reset.closest(".calc"));
+    const pipeBtn = e.target.closest(".pipe button");
+    if (pipeBtn) return pipeClick(pipeBtn);
   });
 
   // ---------------------------------------------------------------- hiring funnel (Channels slide)
@@ -364,7 +367,328 @@
   }
   deck.addEventListener("input", (e) => {
     if (e.target.classList && e.target.classList.contains("calc__in")) updateCalc(e.target.closest(".calc"));
+    else if (e.target.closest && e.target.closest(".pipe")) pipeInput(e.target);
   });
+
+  // ---------------------------------------------------------------- pipeline and timeline (Expectations slide)
+  // Phases with people and weeks, read from the deck's data-defaults. The pass rate between phases, the totals and a
+  // dated timeline update as you type. Save keeps the numbers in this browser; Default puts the deck's numbers back.
+  const PIPE_KEY = "jk-harvey-take-home-pipeline";
+  const DAY = 864e5;
+  // Fixed dates in Japan: month (0-based), day, length in days, label.
+  const JAPAN = [
+    [11, 5, 11, "Bonus"],
+    [11, 29, 6, "New Year"],
+    [2, 25, 7, "FY end"],
+    [3, 29, 7, "Golden Week"],
+    [5, 25, 16, "Bonus"],
+    [7, 13, 4, "Obon"],
+  ];
+  const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+  const num = (v) => Math.max(0, Number(v) || 0);
+  const fmtDate = (t, year) =>
+    new Date(t).toLocaleDateString("en-US", { month: "short", day: "numeric", year: year ? "numeric" : undefined, timeZone: "UTC" });
+  const fmtWeeks = (w) => `${Math.round(w * 10) / 10} ${w === 1 ? "week" : "weeks"}`;
+  const parseDay = (s) => {
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || "");
+    return m ? Date.UTC(+m[1], +m[2] - 1, +m[3]) : NaN;
+  };
+
+  function pipeClean(raw) {
+    if (!raw || !Array.isArray(raw.phases) || raw.phases.length < 2) return null;
+    return {
+      start: Number.isNaN(parseDay(raw.start)) ? "2026-12-07" : raw.start,
+      notice: num(raw.notice),
+      phases: raw.phases.map((ph) => {
+        const [name, people, weeks] = Array.isArray(ph) ? ph : [ph.name, ph.people, ph.weeks];
+        return { name: String(name || "").slice(0, 60), people: Math.round(num(people)), weeks: num(weeks) };
+      }),
+    };
+  }
+  function pipeDefaults(pipe) {
+    try {
+      return pipeClean(JSON.parse(pipe.dataset.defaults || "{}"));
+    } catch (err) {
+      return null;
+    }
+  }
+  function pipeSaved() {
+    try {
+      const raw = localStorage.getItem(PIPE_KEY);
+      return raw ? pipeClean(JSON.parse(raw)) : null;
+    } catch (err) {
+      return null;
+    }
+  }
+
+  function initPipe(pipe) {
+    if (!pipe.__pipe) {
+      const defaults = pipeDefaults(pipe);
+      if (!defaults) return;
+      const saved = pipeSaved();
+      pipe.__pipe = {
+        defaults: JSON.stringify(defaults),
+        saved: saved ? JSON.stringify(saved) : null,
+        state: saved || defaults,
+      };
+    }
+    if (pipe.querySelector(".pipe__row")) updatePipe(pipe);
+    else renderPipe(pipe);
+  }
+
+  function renderPipe(pipe) {
+    const out = pipe.querySelector(".pipe__out");
+    const st = pipe.__pipe && pipe.__pipe.state;
+    if (!out || !st) return;
+    const last = st.phases.length - 1;
+    const rows = st.phases
+      .map(
+        (ph, i) => `
+      <li class="pipe__row" data-i="${i}">
+        <span class="pipe__n">${i + 1}</span>
+        <input class="pipe__name" type="text" maxlength="60" value="${esc(ph.name)}" aria-label="Phase ${i + 1} name">
+        <input class="pipe__num pipe__people" type="number" inputmode="numeric" min="0" step="1" value="${ph.people}" aria-label="People in phase ${i + 1}">
+        <span class="pipe__rate"></span>
+        ${
+          i < last
+            ? `<input class="pipe__num pipe__weeks" type="number" inputmode="decimal" min="0" step="0.5" value="${ph.weeks}" aria-label="Weeks in phase ${i + 1}">`
+            : '<span class="pipe__dash" aria-hidden="true">–</span>'
+        }
+        <button type="button" class="pipe__del" aria-label="Delete phase ${i + 1}"${st.phases.length <= 2 ? " disabled" : ""}>×</button>
+      </li>`
+      )
+      .join("");
+    const dense = st.phases.length > 7 ? ' data-dense="2"' : st.phases.length > 6 ? ' data-dense="1"' : "";
+    out.innerHTML = `
+      <div class="pipe__grid"${dense}>
+        <div class="pipe__table">
+          <div class="pipe__head" aria-hidden="true"><span></span><span>Phase</span><span>People</span><span>Move on</span><span>Weeks</span><span></span></div>
+          <ol class="pipe__rows">${rows}
+          </ol>
+          <button type="button" class="pipe__add"><span aria-hidden="true">+</span> Add phase</button>
+        </div>
+        <div class="pipe__side">
+          <div class="pipe__stat"><p class="pipe__big" data-out="ratio"></p><p class="pipe__small" data-out="ratio-t"></p></div>
+          <div class="pipe__stat"><p class="pipe__big" data-out="weeks"></p><p class="pipe__small" data-out="weeks-t"></p></div>
+          <div class="pipe__stat pipe__stat--end"><p class="pipe__big" data-out="start"></p><p class="pipe__small" data-out="start-t"></p></div>
+          <div class="pipe__set">
+            <label class="pipe__field"><span>Kickoff</span><input class="pipe__date" type="date" value="${esc(st.start)}"></label>
+            <label class="pipe__field"><span>Notice + leave</span><input class="pipe__num pipe__notice" type="number" inputmode="decimal" min="0" step="1" value="${st.notice}"><span>weeks</span></label>
+          </div>
+          <div class="pipe__actions">
+            <button type="button" class="pipe__btn pipe__save">Save</button>
+            <button type="button" class="pipe__btn pipe__reset">Default</button>
+            <span class="pipe__status" aria-live="polite"></span>
+          </div>
+        </div>
+      </div>
+      <div class="pipe__time" role="img">
+        <div class="pipe__lines" aria-hidden="true"></div>
+        <div class="pipe__months" aria-hidden="true"></div>
+        <span class="pipe__lname pipe__lname--lane">AE</span>
+        <div class="pipe__lane" aria-hidden="true"></div>
+        <span class="pipe__lname pipe__lname--jp">Japan</span>
+        <div class="pipe__jp" aria-hidden="true"></div>
+      </div>`;
+    updatePipe(pipe);
+  }
+
+  function updatePipe(pipe) {
+    const P = pipe.__pipe;
+    if (!P) return;
+    const st = P.state;
+    const ph = st.phases;
+    const last = ph.length - 1;
+    // rates between phases
+    pipe.querySelectorAll(".pipe__row").forEach((row, i) => {
+      const r = row.querySelector(".pipe__rate");
+      if (i >= last) {
+        r.textContent = "";
+        return;
+      }
+      const from = ph[i].people;
+      const to = ph[i + 1].people;
+      r.textContent = from ? `${Math.round((to / from) * 100)}%` : "–";
+      r.classList.toggle("is-odd", from > 0 && to > from);
+    });
+    // totals
+    const first = ph[0].people;
+    const hires = ph[last].people;
+    const weeks = ph.slice(0, last).reduce((a, p) => a + p.weeks, 0);
+    const t0 = parseDay(st.start);
+    const accept = t0 + weeks * 7 * DAY;
+    const start = accept + st.notice * 7 * DAY;
+    const set = (k, v) => {
+      const el = pipe.querySelector(`[data-out="${k}"]`);
+      if (el) el.textContent = v;
+    };
+    set("ratio", `${first} → ${hires}`);
+    set(
+      "ratio-t",
+      first && hires
+        ? `${ph[0].name || "First phase"} to ${ph[last].name || "last phase"}, ${((hires / first) * 100).toFixed(1)}% overall`
+        : "No hire at these numbers"
+    );
+    set("weeks", fmtWeeks(weeks));
+    const okDate = !Number.isNaN(t0);
+    set("weeks-t", okDate ? `Kickoff to ${ph[last].name || "the last phase"} · ${fmtDate(accept)}` : "Set a kickoff date");
+    set("start", okDate ? fmtDate(start) : "–");
+    set(
+      "start-t",
+      okDate ? `Likely start in ${new Date(start).getUTCFullYear()}, after ${fmtWeeks(st.notice)} of notice and leave` : ""
+    );
+    // save state
+    const cur = JSON.stringify(st);
+    const isSaved = P.saved !== null && cur === P.saved;
+    const isDefault = cur === P.defaults;
+    const status = pipe.querySelector(".pipe__status");
+    if (status) status.textContent = isSaved ? "Saved in this browser" : isDefault ? "My default numbers" : "Not saved";
+    const save = pipe.querySelector(".pipe__save");
+    if (save) save.disabled = isSaved || (isDefault && P.saved === null);
+    const reset = pipe.querySelector(".pipe__reset");
+    if (reset) reset.disabled = isDefault && P.saved === null;
+    if (okDate) drawTimeline(pipe, t0, accept, start);
+  }
+
+  function drawTimeline(pipe, t0, accept, start) {
+    const st = pipe.__pipe.state;
+    const ph = st.phases;
+    const last = ph.length - 1;
+    const time = pipe.querySelector(".pipe__time");
+    if (!time) return;
+    const span0 = Math.max(start - t0, 8 * 7 * DAY);
+    const end = t0 + span0 + Math.max(14 * DAY, span0 * 0.1);
+    const x = (t) => `${(((Math.min(Math.max(t, t0), end) - t0) / (end - t0)) * 100).toFixed(3)}%`;
+    const w = (a, b) => `${(((Math.min(b, end) - Math.max(a, t0)) / (end - t0)) * 100).toFixed(3)}%`;
+    // months
+    let months = "";
+    let lines = "";
+    const d = new Date(t0);
+    let m = Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 1);
+    while (m < end) {
+      const md = new Date(m);
+      const pos = (m - t0) / (end - t0);
+      const label =
+        md.toLocaleDateString("en-US", { month: "short", timeZone: "UTC" }) +
+        (md.getUTCMonth() === 0 ? ` ’${String(md.getUTCFullYear()).slice(2)}` : "");
+      lines += `<span class="pipe__line" style="--x: ${x(m)}"></span>`;
+      if (pos < 0.95) months += `<span class="pipe__month" style="--x: ${x(m)}">${label}</span>`;
+      m = Date.UTC(md.getUTCFullYear(), md.getUTCMonth() + 1, 1);
+    }
+    pipe.querySelector(".pipe__lines").innerHTML = lines;
+    pipe.querySelector(".pipe__months").innerHTML = months;
+    // phases, then notice, then the start
+    let at = t0;
+    let lane = "";
+    const said = [];
+    ph.slice(0, last).forEach((p, i) => {
+      const to = at + p.weeks * 7 * DAY;
+      if (p.weeks > 0) {
+        lane += `<span class="pipe__seg${i % 2 ? " pipe__seg--alt" : ""}" style="--x: ${x(at)}; --w: ${w(at, to)}" title="${esc(
+          `${p.name} · ${fmtWeeks(p.weeks)} · ${fmtDate(at)} to ${fmtDate(to)}`
+        )}"><span>${esc(p.name)}</span></span>`;
+        said.push(`${p.name} ${fmtWeeks(p.weeks)}`);
+      }
+      at = to;
+    });
+    if (st.notice > 0) {
+      lane += `<span class="pipe__seg pipe__seg--notice" style="--x: ${x(accept)}; --w: ${w(accept, start)}" title="${esc(
+        `Notice and leave · ${fmtWeeks(st.notice)}`
+      )}"><span>Notice + leave</span></span>`;
+    }
+    lane += `<span class="pipe__pin" style="--x: ${x(start)}"><span>Start</span></span>`;
+    pipe.querySelector(".pipe__lane").innerHTML = lane;
+    // Japan's fixed dates; a label drops to a second line when it would touch the one before
+    const width = pipe.querySelector(".pipe__jp").clientWidth || 700;
+    const marks = [];
+    for (let y = new Date(t0).getUTCFullYear() - 1; y <= new Date(end).getUTCFullYear(); y++) {
+      JAPAN.forEach(([mo, day, len, label]) => {
+        const a = Date.UTC(y, mo, day);
+        const b = a + len * DAY;
+        if (b > t0 && a < end) marks.push({ a, b, label });
+      });
+    }
+    marks.sort((p, q) => p.a - q.a);
+    const ends = [-1, -1];
+    let jp = "";
+    marks.forEach(({ a, b, label }) => {
+      const lw = label.length * 6.4 + 4;
+      const left = Math.max(0, Math.min(((Math.max(a, t0) - t0) / (end - t0)) * width, width - lw));
+      const row = left > ends[0] ? 0 : 1;
+      ends[row] = left + lw + 8;
+      jp += `<span class="pipe__band" style="--x: ${x(a)}; --w: ${w(a, b)}"></span>`;
+      jp += `<span class="pipe__jl" style="--x: ${((left / width) * 100).toFixed(3)}%; --row: ${row}">${label}</span>`;
+    });
+    const jpEl = pipe.querySelector(".pipe__jp");
+    jpEl.innerHTML = jp;
+    jpEl.classList.toggle("is-two", ends[1] > -1);
+    time.setAttribute(
+      "aria-label",
+      `Timeline from kickoff on ${fmtDate(t0, true)}: ${said.join(", ")}. Offer accepted ${fmtDate(accept, true)}; ` +
+        `${fmtWeeks(st.notice)} of notice and leave; start ${fmtDate(start, true)}.`
+    );
+  }
+
+  function pipeInput(el) {
+    const pipe = el.closest(".pipe");
+    if (!pipe || !pipe.__pipe) return;
+    const st = pipe.__pipe.state;
+    const row = el.closest(".pipe__row");
+    const i = row ? Number(row.dataset.i) : -1;
+    if (el.classList.contains("pipe__name") && st.phases[i]) st.phases[i].name = el.value.slice(0, 60);
+    else if (el.classList.contains("pipe__people") && st.phases[i]) st.phases[i].people = Math.round(num(el.value));
+    else if (el.classList.contains("pipe__weeks") && st.phases[i]) st.phases[i].weeks = num(el.value);
+    else if (el.classList.contains("pipe__notice")) st.notice = num(el.value);
+    else if (el.classList.contains("pipe__date")) {
+      if (Number.isNaN(parseDay(el.value))) return;
+      st.start = el.value;
+    } else return;
+    updatePipe(pipe);
+  }
+
+  function pipeClick(btn) {
+    const pipe = btn.closest(".pipe");
+    if (!pipe || !pipe.__pipe) return;
+    const P = pipe.__pipe;
+    const st = P.state;
+    let focus = null;
+    if (btn.classList.contains("pipe__add")) {
+      const at = st.phases.length - 1;
+      st.phases.splice(at, 0, { name: "New phase", people: st.phases[Math.max(0, at - 1)].people, weeks: 1 });
+      focus = at;
+    } else if (btn.classList.contains("pipe__del")) {
+      const i = Number(btn.closest(".pipe__row").dataset.i);
+      if (st.phases.length <= 2) return;
+      st.phases.splice(i, 1);
+    } else if (btn.classList.contains("pipe__save")) {
+      try {
+        localStorage.setItem(PIPE_KEY, JSON.stringify(st));
+        P.saved = JSON.stringify(st);
+      } catch (err) {
+        const s = pipe.querySelector(".pipe__status");
+        if (s) s.textContent = "This browser blocked saving";
+        return;
+      }
+      updatePipe(pipe);
+      return;
+    } else if (btn.classList.contains("pipe__reset")) {
+      try {
+        localStorage.removeItem(PIPE_KEY);
+      } catch (err) {
+        /* nothing saved to clear */
+      }
+      P.saved = null;
+      P.state = JSON.parse(P.defaults);
+    } else return;
+    renderPipe(pipe);
+    if (focus !== null) {
+      const input = pipe.querySelector(`.pipe__row[data-i="${focus}"] .pipe__name`);
+      if (input) {
+        input.focus();
+        input.select();
+      }
+    }
+  }
 
   // Swipe on touch screens.
   let sx = null;
@@ -392,7 +716,10 @@
   window.addEventListener("hashchange", () => {
     if (began) go(fromHash());
   });
-  window.addEventListener("resize", moveInk);
+  window.addEventListener("resize", () => {
+    moveInk();
+    deck.querySelectorAll(".pipe").forEach((p) => updatePipe(p));
+  });
 
   // What the editor needs from the deck.
   window.Deck = {

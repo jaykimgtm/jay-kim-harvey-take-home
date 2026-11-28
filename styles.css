@@ -806,8 +806,7 @@ kbd {
   --ic-size: 18px;
   color: var(--on-dark-2);
 }
-.label,
-.deal__label {
+.label {
   font-size: 11.5px;
   font-weight: 500;
   letter-spacing: 0.06em;
@@ -822,7 +821,7 @@ kbd {
   margin-top: 6px;
 }
 
-/* ------------------------------------------------------------------ part 1: setting expectations (pool, decisions, dates behind inner tabs) */
+/* ------------------------------------------------------------------ part 1: setting expectations (decisions, pool, pipeline behind inner tabs) */
 .exp__h {
   margin: 0 0 clamp(12px, 2.4vh, 22px);
   font-family: var(--serif);
@@ -1034,91 +1033,291 @@ kbd {
   color: var(--muted);
 }
 
-/* ------------------------------------------------------------------ part 1: the deal and the dates */
-.deal {
+/* ------------------------------------------------------------------ part 1: pipeline and timeline (app.js draws it from data-defaults; every number is an input) */
+.pipe__grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(22px, 3.2vw, 52px);
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  gap: clamp(20px, 3.2vw, 56px);
+  align-items: start;
 }
-.deal__label {
+:where(.pipe) input {
   margin: 0;
-  padding-bottom: 8px;
-  border-bottom: 1px solid var(--hair-strong);
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  font: inherit;
+  color: inherit;
 }
-.deal__list {
+:where(.pipe) input:focus {
+  outline: none;
+}
+.pipe__head,
+.pipe__row {
+  display: grid;
+  grid-template-columns: 18px minmax(0, 1fr) 54px 66px 54px 24px;
+  gap: clamp(8px, 1vw, 14px);
+  align-items: center;
+}
+.pipe__head {
+  padding-bottom: 7px;
+  border-bottom: 1px solid var(--hair-strong);
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+.pipe__head span:nth-child(3),
+.pipe__head span:nth-child(5) {
+  text-align: right;
+}
+.pipe__head span:nth-child(4) {
+  text-align: center;
+}
+.pipe__rows {
   margin: 0;
   padding: 0;
   list-style: none;
 }
-.deal__list li {
-  display: grid;
-  grid-template-columns: clamp(64px, 6vw, 84px) minmax(0, 1fr);
-  gap: 14px;
-  align-items: baseline;
-  padding: 9px 0;
+.pipe__row {
+  padding: clamp(2px, 0.5vh, 5px) 0;
   border-bottom: 1px solid var(--hair);
-  font-size: clamp(14px, 1.15vw, 16px);
-  line-height: 1.4;
 }
-.deal__list b {
+/* more phases, tighter rows: 7 and 8 rows still fit a 768px-high screen */
+.pipe__grid[data-dense] .pipe__row {
+  padding: 0;
+}
+.pipe__grid[data-dense="2"] .pipe__num {
+  padding-bottom: 1px;
+  font-size: clamp(16px, 1.35vw, 19px);
+}
+.pipe__grid[data-dense="2"] .pipe__name {
+  padding: 2px 0;
+}
+.pipe__n {
   font-size: 12px;
-  font-weight: 500;
-  letter-spacing: 0.03em;
+  font-variant-numeric: tabular-nums;
+  color: var(--faint);
+}
+.pipe__name {
+  width: 100%;
+  min-width: 0;
+  padding: 4px 0;
+  border-bottom: 1px dashed transparent;
+  font-size: clamp(14px, 1.1vw, 15.5px);
+  color: var(--on-dark);
+  text-overflow: ellipsis;
+}
+.pipe__name:hover {
+  border-bottom-color: var(--hair);
+}
+.pipe__name:focus {
+  border-bottom-color: var(--pc);
+}
+.pipe__num {
+  width: 100%;
+  min-width: 0;
+  padding: 2px 0 3px;
+  border-bottom: 1px dashed var(--hair-strong);
+  font-family: var(--serif);
+  font-size: clamp(18px, 1.55vw, 22px);
+  line-height: 1.1;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  color: var(--on-dark-2);
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+.pipe__num::-webkit-outer-spin-button,
+.pipe__num::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+.pipe__num:focus {
+  border-bottom-color: var(--pc);
+  color: var(--on-dark);
+}
+.pipe__rate {
+  justify-self: center;
+  padding: 2px 8px;
+  border: 1px solid var(--hair);
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  color: var(--pc);
+}
+.pipe__rate:empty {
+  visibility: hidden;
+}
+.pipe__rate.is-odd {
+  border-color: rgba(227, 161, 132, 0.6);
+  color: #e3a184;
+}
+.pipe__dash {
+  text-align: right;
+  color: var(--faint);
+}
+.pipe__del {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  font: 400 17px/1 var(--sans);
+  color: var(--faint);
+  cursor: pointer;
+  transition:
+    background 0.2s var(--ease),
+    color 0.2s var(--ease);
+}
+.pipe__del:hover {
+  background: rgba(244, 242, 238, 0.08);
+  color: var(--on-dark);
+}
+.pipe__del:disabled {
+  visibility: hidden;
+}
+.pipe__add,
+.pipe__btn {
+  padding: 6px 12px;
+  border: 1px solid var(--hair-strong);
+  border-radius: 999px;
+  background: transparent;
+  font: 500 12px/1 var(--sans);
+  color: var(--on-dark-2);
+  cursor: pointer;
+  transition:
+    background 0.25s var(--ease),
+    border-color 0.25s var(--ease),
+    color 0.25s var(--ease);
+}
+.pipe__add {
+  margin-top: 8px;
+  border-style: dashed;
+}
+.pipe__add:hover,
+.pipe__btn:hover {
+  border-color: var(--on-dark);
+  color: var(--on-dark);
+}
+.pipe__save:not(:disabled) {
+  border-color: var(--on-dark);
+  background: var(--on-dark);
+  color: var(--ink);
+}
+.pipe__btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.pipe__btn:disabled:hover {
+  border-color: var(--hair-strong);
+  color: var(--on-dark-2);
+}
+.pipe__side {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(8px, 1.3vh, 16px);
+}
+.pipe__stat {
+  padding-top: 7px;
+  border-top: 1px solid var(--hair-strong);
+}
+.pipe__big {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(24px, 2.4vw, 36px);
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+.pipe__stat--end .pipe__big {
+  color: var(--pc);
+}
+.pipe__small {
+  margin: 5px 0 0;
+  font-size: 12.5px;
+  line-height: 1.4;
   color: var(--muted);
 }
-.cal-wrap {
-  margin-top: clamp(26px, 5vh, 48px);
-  overflow-x: auto;
-  scrollbar-width: thin;
+.pipe__set {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  padding-top: 10px;
+  border-top: 1px solid var(--hair);
 }
-.cal {
-  --months: 9;
+.pipe__field {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 7px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.pipe__field .pipe__num {
+  width: 2.2em;
+  font-size: 17px;
+}
+.pipe__date {
+  padding: 2px 0;
+  border-bottom: 1px dashed var(--hair-strong);
+  font: 500 13px var(--sans);
+  color: var(--on-dark-2);
+  color-scheme: dark;
+}
+.pipe__date:focus {
+  border-bottom-color: var(--pc);
+}
+.pipe__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.pipe__status {
+  font-size: 12px;
+  color: var(--muted);
+}
+/* the timeline: months, the phases as dated bars, and Japan's fixed dates */
+.pipe__time {
   display: grid;
-  grid-template-columns: 76px minmax(0, 1fr);
-  row-gap: 10px;
-  min-width: 620px;
+  grid-template-columns: 52px minmax(0, 1fr);
+  row-gap: 8px;
+  margin-top: clamp(12px, 2.2vh, 24px);
 }
-.cal__months,
-.cal__grid,
-.cal__shade,
-.cal__track,
-.cal__axis {
+.pipe + .foot {
+  margin-top: clamp(10px, 1.8vh, 18px);
+}
+.pipe__lines,
+.pipe__months,
+.pipe__lane,
+.pipe__jp {
+  position: relative;
   grid-column: 2;
 }
-.cal__months {
-  display: grid;
-  grid-template-columns: repeat(var(--months), minmax(0, 1fr));
+.pipe__lines {
+  grid-row: 1 / 4;
+}
+.pipe__months {
+  grid-row: 1;
+  height: 18px;
   border-bottom: 1px solid var(--hair-strong);
 }
-.cal__months span {
-  padding: 0 0 6px 7px;
-  border-left: 1px solid var(--hair);
-  font-size: 12px;
-  color: var(--muted);
-}
-/* month gridlines behind the lanes */
-.cal__grid {
-  grid-row: 2 / 6;
-  background-image: linear-gradient(90deg, var(--hair) 1px, transparent 1px);
-  background-size: calc(100% / var(--months)) 100%;
-}
-/* the Japanese calendar's fixed dates, on their own thin row */
-.cal__shade {
-  position: relative;
+.pipe__lane {
   z-index: 1;
-  grid-row: 5;
-  align-self: center;
-  height: 6px;
+  grid-row: 2;
+  height: 28px;
+  container-type: inline-size;
 }
-.cal__band {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: calc(var(--s) / var(--months) * 100%);
-  width: calc((var(--e) - var(--s)) / var(--months) * 100%);
-  background: var(--on-dark-2);
+.pipe__jp {
+  grid-row: 3;
+  height: 22px;
 }
-.cal__name {
+.pipe__jp.is-two {
+  height: 35px;
+}
+.pipe__lname {
   grid-column: 1;
   align-self: center;
   font-size: 12px;
@@ -1126,70 +1325,97 @@ kbd {
   letter-spacing: 0.04em;
   color: var(--muted);
 }
-.cal__track {
-  position: relative;
-  z-index: 1;
-  height: 30px;
+.pipe__lname--lane {
+  grid-row: 2;
 }
-.cal__bar,
-.cal__pin {
+.pipe__lname--jp {
+  grid-row: 3;
+  align-self: start;
+}
+.pipe__line {
   position: absolute;
   top: 0;
   bottom: 0;
-  left: calc(var(--s) / var(--months) * 100%);
+  left: var(--x);
+  border-left: 1px solid var(--hair);
 }
-.cal__bar {
-  display: flex;
-  align-items: center;
-  width: calc((var(--e) - var(--s)) / var(--months) * 100%);
-  padding: 0 9px;
-  overflow: hidden;
-  background: rgba(244, 242, 238, 0.24);
-  font-size: 12px;
+.pipe__month {
+  position: absolute;
+  bottom: 4px;
+  left: var(--x);
+  padding-left: 6px;
+  font-size: 11.5px;
   white-space: nowrap;
-  color: var(--on-dark);
-  transform: scaleX(0);
-  transform-origin: left center;
-  transition: transform 0.4s var(--ease);
-}
-.is-active .cal__bar {
-  transform: none;
-  transition: transform 1.1s var(--ease-out) calc(0.5s + var(--d, 0) * 0.12s);
-}
-.cal__bar--notice {
-  background: transparent;
-  border: 1px solid var(--hair-strong);
-  color: var(--on-dark-2);
-}
-.cal__bar--ghost {
-  background: transparent;
-  border: 1px dashed var(--hair-strong);
   color: var(--muted);
 }
-.cal__pin {
+.pipe__seg {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--x);
   display: flex;
   align-items: center;
-  padding-left: 8px;
+  width: var(--w);
+  padding: 0 7px;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--pc) 42%, transparent);
+  box-shadow: inset 1px 0 0 rgba(10, 10, 10, 0.55);
+  font-size: 11.5px;
+  white-space: nowrap;
+  color: var(--on-dark);
+  container-type: inline-size;
+}
+.pipe__seg--alt {
+  background: color-mix(in srgb, var(--pc) 26%, transparent);
+}
+.pipe__seg--notice {
+  border: 1px dashed var(--hair-strong);
+  background: transparent;
+  box-shadow: none;
+  color: var(--on-dark-2);
+}
+.pipe__seg > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+@container (max-width: 52px) {
+  .pipe__seg > span {
+    visibility: hidden;
+  }
+}
+.pipe__pin {
+  position: absolute;
+  top: -4px;
+  bottom: -4px;
+  left: var(--x);
+  display: flex;
+  align-items: center;
+  padding-left: 7px;
   border-left: 2px solid var(--on-dark);
   font-size: 12px;
   font-weight: 500;
   white-space: nowrap;
 }
-.cal__pin--muted {
-  border-left-color: var(--muted);
-  color: var(--muted);
+@container (max-width: 480px) {
+  .pipe__pin > span {
+    display: none;
+  }
 }
-.cal__axis {
-  position: relative;
-  grid-row: 6;
-  height: 16px;
-  margin-top: -4px;
-}
-.cal__axis span {
+.pipe__band {
   position: absolute;
   top: 0;
-  left: calc(var(--s) / var(--months) * 100%);
-  font-size: 11.5px;
+  left: var(--x);
+  width: var(--w);
+  min-width: 3px;
+  height: 5px;
+  background: var(--on-dark-2);
+}
+.pipe__jl {
+  position: absolute;
+  top: calc(9px + var(--row, 0) * 13px);
+  left: var(--x);
+  font-size: 11px;
+  line-height: 1.2;
   white-space: nowrap;
   color: var(--muted);
 }
@@ -2176,8 +2402,23 @@ html[data-gate="open"] .gate {
   }
   .pool,
   .tiles,
-  .deal {
+  .pipe__grid {
     grid-template-columns: minmax(0, 1fr);
+  }
+  .pipe__head,
+  .pipe__row {
+    grid-template-columns: 12px minmax(0, 1fr) 40px 50px 36px 22px;
+    gap: 6px;
+  }
+  .pipe__head span:nth-child(4) {
+    font-size: 0;
+  }
+  .pipe__head span:nth-child(4)::after {
+    content: "Pass";
+    font-size: 11.5px;
+  }
+  .pipe__time {
+    grid-template-columns: 40px minmax(0, 1fr);
   }
   .funnel__step {
     grid-template-columns: 96px minmax(0, 1fr);
@@ -2285,7 +2526,6 @@ html[data-gate="open"] .gate {
     transition: none;
   }
   .funnel__bar,
-  .cal__bar,
   .chan__bar {
     transform: none;
   }
