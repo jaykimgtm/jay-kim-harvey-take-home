@@ -1,6 +1,6 @@
 <!-- Slides of the Harvey take-home review. Loaded by app.js at start; the web editor (press E) saves this file. -->
 <!-- 01 · Cover -->
-<section class="slide slide--cover" id="cover" data-tab="Cover" data-tone="dusk" aria-label="Cover">
+<section class="slide slide--cover" id="cover" data-tab="Cover" data-tone="dusk" data-part="0" aria-label="Cover">
   <div class="slide__inner cover">
     <h1 class="cover__title">
       <span class="line"><span>Hiring the first</span></span>
@@ -19,7 +19,7 @@
 </section>
 
 <!-- 02 · Three parts, one logic -->
-<section class="slide slide--triad" id="three-parts" data-tab="Three parts" data-tone="smoke" aria-label="Three parts, one logic">
+<section class="slide slide--triad" id="three-parts" data-tab="Three parts" data-tone="smoke" data-part="0" aria-label="Three parts, one logic">
   <div class="slide__inner">
     <header class="head">
       <p class="eyebrow" data-reveal="">The exercise</p>
@@ -32,7 +32,7 @@
           <span class="ic ic--target" aria-hidden="true"></span>
           <span class="card__part">Part 1 · Intake</span>
           <span class="card__word">Clarity</span>
-          <span class="card__q">target persona and definition of successful hire</span>
+          <span class="card__q">Target persona, and what a successful hire looks like</span>
           <span class="card__go">Open part 1<span class="card__arrow" aria-hidden="true">→</span></span>
         </a>
       </li>
@@ -42,7 +42,7 @@
           <span class="ic ic--search" aria-hidden="true"></span>
           <span class="card__part">Part 2 · Sourcing</span>
           <span class="card__word">Reach</span>
-          <span class="card__q">target talents, and how we source them.</span>
+          <span class="card__q">Target talent, and how we source them</span>
           <span class="card__go">Open part 2<span class="card__arrow" aria-hidden="true">→</span></span>
         </a>
       </li>
@@ -52,7 +52,7 @@
           <span class="ic ic--door" aria-hidden="true"></span>
           <span class="card__part">Part 3 · Outreach</span>
           <span class="card__word">Reason</span>
-          <span class="card__q">Story to sell Harvey</span>
+          <span class="card__q">The story that sells Harvey</span>
           <span class="card__go">Open part 3<span class="card__arrow" aria-hidden="true">→</span></span>
         </a>
       </li>
@@ -62,7 +62,7 @@
 </section>
 
 <!-- 03 · Part 1 opener -->
-<section class="slide slide--part" id="intake" data-tab="Intake" data-tone="moss" aria-label="Part 1, Intake">
+<section class="slide slide--part" id="intake" data-tab="Intake" data-tone="moss" data-part="1" aria-label="Part 1, Intake">
   <div class="slide__inner part">
     <p class="part__num" data-reveal="">01</p>
     <div class="part__body">
@@ -73,141 +73,121 @@
   </div>
 </section>
 
-<!-- Part 1 · the first principle behind the intake -->
-<section class="slide slide--principle" id="principle" data-tab="Principle" data-tone="moss" aria-label="A hire works when the person hits the goal, and stays">
+<!-- Part 1 · what the brief says, and what it leaves open -->
+<section class="slide slide--brief" id="principle" data-tab="Principle" data-tone="moss" data-part="1" aria-label="What we know, and what we must find out">
   <div class="slide__inner">
     <header class="head head--tight">
-      <p class="eyebrow" data-reveal="">Part 1 · Intake · First principle</p>
-      <h2 class="title title--m"><span class="line"><span>A hire works when the person</span></span><span class="line"><span>hits the goal, and stays</span></span></h2>
+      <p class="eyebrow" data-reveal>Part 1 · Intake · First principles</p>
+      <h2 class="title title--m"><span class="line"><span>What we know, and what we must find out</span></span></h2>
+      <p class="lead" data-reveal>A hire works when the person hits the goal, and stays.</p>
     </header>
 
-    <ol class="chain">
-      <li class="chain__step" data-reveal=""><span class="ic ic--target" aria-hidden="true"></span><span class="chain__word">Priority</span><span class="chain__line">Which hire</span></li>
-      <li class="chain__step" data-reveal=""><span class="ic ic--flag" aria-hidden="true"></span><span class="chain__word">Success</span><span class="chain__line">The win loss<br></span></li>
-      <li class="chain__step" data-reveal=""><span class="ic ic--person" aria-hidden="true"></span><span class="chain__word">Target Persona</span><span class="chain__line">Who can deliver</span></li>
-      <li class="chain__step" data-reveal=""><span class="ic ic--yen" aria-hidden="true"></span><span class="chain__word">Offer</span><span class="chain__line">What makes them move, and stay</span></li>
-      <li class="chain__step" data-reveal=""><span class="ic ic--steps" aria-hidden="true"></span><span class="chain__word">Process</span><span class="chain__line">What to examine during process</span></li>
-      <li class="chain__step" data-reveal=""><span class="ic ic--calendar" aria-hidden="true"></span><span class="chain__word">Dates</span><span class="chain__line">Timeline for hire</span></li>
-    </ol>
-
-    <div class="test" data-reveal="">
-      <p class="test__label">Focus on Questions that influence</p>
-      <ul class="legend">
-        <li><span class="ic ic--person" aria-hidden="true"></span>Who I look</li>
-        <li><span class="ic ic--search" aria-hidden="true"></span>Where I look</li>
-        <li><span class="ic ic--chat" aria-hidden="true"></span>What I tell candidates</li>
-      </ul>
-      <p class="test__text">If the answer changes none of them, it belongs in another meeting.</p>
+    <div class="brief" role="table" aria-label="What the brief says, and what the intake must find out">
+      <div class="brief__head" role="row" data-reveal>
+        <span class="label" role="columnheader">The brief says</span>
+        <span aria-hidden="true"></span>
+        <span class="label" role="columnheader">So we must find out</span>
+        <span class="label" role="columnheader">Where</span>
+      </div>
+      <div class="brief__row" role="row" data-reveal>
+        <p class="brief__said" role="cell">“Just opened its Tokyo office … local infrastructure is still being built”</p>
+        <span class="ic ic--arrow" aria-hidden="true"></span>
+        <p class="brief__need" role="cell">Can we hire locally yet: yen pay, payroll, office days?</p>
+        <p class="brief__where" role="cell">Shared</p>
+      </div>
+      <div class="brief__row" role="row" data-reveal>
+        <p class="brief__said" role="cell">“Head of Japan (based in Tokyo)”, with product and leaders in the US</p>
+        <span class="ic ic--arrow" aria-hidden="true"></span>
+        <p class="brief__need" role="cell">How much keigo, and how much English, each role needs</p>
+        <p class="brief__where" role="cell">Shared</p>
+      </div>
+      <div class="brief__row" role="row" data-reveal>
+        <p class="brief__said" role="cell">“A Customer Success Manager to manage some of our largest Japan accounts”</p>
+        <span class="ic ic--arrow" aria-hidden="true"></span>
+        <p class="brief__need" role="cell">Which accounts, and is success adoption or revenue?</p>
+        <p class="brief__where" role="cell">CSM</p>
+      </div>
+      <div class="brief__row" role="row" data-reveal>
+        <p class="brief__said" role="cell">“Our first Account Executive in Japan focused on enterprise customers”</p>
+        <span class="ic ic--arrow" aria-hidden="true"></span>
+        <p class="brief__need" role="cell">What they hunt, with what support, against what quota</p>
+        <p class="brief__where" role="cell">AE</p>
+      </div>
+      <div class="brief__row" role="row" data-reveal>
+        <p class="brief__said" role="cell">“Two people urgently … ASAP”</p>
+        <span class="ic ic--arrow" aria-hidden="true"></span>
+        <p class="brief__need" role="cell">Which comes first, and what notice periods and bonus dates allow</p>
+        <p class="brief__where" role="cell">Priority · Dates</p>
+      </div>
+      <div class="brief__row" role="row" data-reveal>
+        <p class="brief__said" role="cell">“The first recruiter on the ground in Japan”</p>
+        <span class="ic ic--arrow" aria-hidden="true"></span>
+        <p class="brief__need" role="cell">No local loop or Japanese materials yet: I build them</p>
+        <p class="brief__where" role="cell">Part 2</p>
+      </div>
     </div>
   </div>
-  <template class="notes">First principle: a hire works when the person hits the business goal and stays. So the intake runs in this order: priority, success, profile, offer, process, then the dates. "Stays" lives in the offer step: level, pay, reporting line and a path. One test for every question: does the answer change who I look for, where I look, or what I tell candidates? If it changes none of them, it belongs in another meeting.</template>
+  <template class="notes">I start from what the brief actually says, and what each line leaves open. The first principle underneath: a hire works when the person hits the goal and stays. The office has just opened and the setup is still being built, so before any search: can we hire locally yet, with yen pay, payroll and office days. The Head of Japan is in Tokyo, but product and leadership sit in the US, so how much keigo and how much English does each role need. "Some of our largest Japan accounts": which ones, and is the CSM judged on adoption or on revenue. "Our first AE focused on enterprise": what they hunt, with what support, against what quota. "Two people urgently, ASAP": which comes first, and what notice periods and bonus dates really allow. And I'm the first recruiter on the ground, so the interview loop and the Japanese materials are mine to build.</template>
 </section>
 
 <!-- Part 1 · the opening question -->
-<section class="slide slide--priority" id="priority" data-tab="Priority" data-tone="moss" aria-label="The opening question">
+<section class="slide slide--priority" id="priority" data-tab="Priority" data-tone="moss" data-part="1" aria-label="The opening question">
   <div class="slide__inner">
     <p class="eyebrow" data-reveal="">Part 1 · Intake · Opening question</p>
-    <h2 class="ask"><span class="line"><span>“Both search start this week.</span></span><span class="line"><span>When they compete for your time,</span></span><span class="line"><span>which comes first?”</span></span></h2>
+    <h2 class="ask"><span class="line"><span>“Both searches start this week.</span></span><span class="line"><span>When they compete for your time,</span></span><span class="line"><span>which comes first?”</span></span></h2>
 
     
   </div>
   <template class="notes">Both searches start this week. The opening question is about whose interviews win when your calendar is full. My read is the CSM: Harvey's Japan reference accounts are served from Sydney today, Legora has had people in Tokyo since May, and the AE will sell on those same references. Before the intake I talk to the VP APAC, get the scorecard, loop and band from Recruiting Ops, and ask Sydney CS about the handover.</template>
 </section>
 
-<!-- Part 1 · Enterprise AE questions -->
-<section class="slide slide--questions" id="questions" data-tab="AE questions" data-tone="moss" aria-label="Enterprise AE: five questions">
+<!-- Part 1 · intake questions: two shared, three per role (switch: R or the buttons) -->
+<section class="slide slide--questions" id="questions" data-tab="Questions" data-tone="moss" data-part="1" aria-label="Intake questions: two shared, three per role">
   <div class="slide__inner">
     <header class="head head--tight">
-      <p class="eyebrow" data-reveal="">Part 1 · Intake · Enterprise AE</p>
-      <h2 class="title title--m"><span class="line"><span>Enterprise AE: five questions</span></span></h2>
+      <p class="eyebrow" data-reveal>Part 1 · Intake · Questions</p>
+      <h2 class="title title--m"><span class="line"><span>Two shared questions, three per role</span></span></h2>
     </header>
 
-    <div class="qx" role="table" aria-label="Enterprise AE intake questions, and what each answer changes">
-      <div class="qx__head" role="row" data-reveal="">
-        <span class="qx__h" role="columnheader">Step</span>
-        <span class="qx__h" role="columnheader">Question</span>
-        <span class="qx__col" role="columnheader"><span class="ic ic--person" aria-hidden="true"></span>Who</span>
-        <span class="qx__col" role="columnheader"><span class="ic ic--search" aria-hidden="true"></span>Where</span>
-        <span class="qx__col" role="columnheader"><span class="ic ic--chat" aria-hidden="true"></span>What I say</span>
+    <div class="iq">
+      <p class="iq__bar label" data-reveal>Both roles · ask once</p>
+      <ol class="iq__list">
+        <li class="iq__row" data-reveal><span class="iq__n">01</span><span class="iq__topic">Language</span><p class="iq__q">Keigo with clients, English with US product and leaders: how much of each?</p></li>
+        <li class="iq__row" data-reveal><span class="iq__n">02</span><span class="iq__topic">Setup &amp; pay</span><p class="iq__q">Are yen bands, OTE split, equity, payroll and benefits final? How many office days?</p></li>
+      </ol>
+
+      <div class="iq__bar iq__bar--role" data-reveal>
+        <span class="label">By role</span>
+        <div class="switch" role="tablist" aria-label="Role">
+          <button type="button" role="tab" data-panel="iq-ae" aria-selected="true">Enterprise AE</button>
+          <button type="button" role="tab" data-panel="iq-csm" aria-selected="false">CSM</button>
+        </div>
       </div>
-      <div class="qx__row" role="row" data-reveal="">
-        <span class="qx__step" role="rowheader">Success</span>
-        <p class="qx__q" role="cell">Why do you need this person on the team?</p>
-        <span class="qx__mark" role="cell" aria-label="yes"></span><span class="qx__mark" role="cell" aria-label="yes"></span><span class="qx__mark is-off" role="cell" aria-label="no"></span>
-      </div>
-      <div class="qx__row" role="row" data-reveal="">
-        <span class="qx__step" role="rowheader">Profile</span>
-        <p class="qx__q" role="cell">Resume Session to 5⁠–⁠8 real profiles. Who's a yes, and why?</p>
-        <span class="qx__mark" role="cell" aria-label="yes"></span><span class="qx__mark" role="cell" aria-label="yes"></span><span class="qx__mark is-off" role="cell" aria-label="no"></span>
-      </div>
-      <div class="qx__row" role="row" data-reveal="">
-        <span class="qx__step" role="rowheader">Profile</span>
-        <p class="qx__q" role="cell">What is the non-negotiable for this role?&nbsp;</p>
-        <span class="qx__mark is-off" role="cell" aria-label="no"></span><span class="qx__mark" role="cell" aria-label="yes"></span><span class="qx__mark is-off" role="cell" aria-label="no"></span>
-      </div>
-      <div class="qx__row" role="row" data-reveal="">
-        <span class="qx__step" role="rowheader">Offer</span>
-        <p class="qx__q" role="cell">Level/pay and seniority?&nbsp;</p>
-        <span class="qx__mark" role="cell" aria-label="yes"></span><span class="qx__mark is-off" role="cell" aria-label="no"></span><span class="qx__mark" role="cell" aria-label="yes"></span>
-      </div>
-      <div class="qx__row" role="row" data-reveal="">
-        <span class="qx__step" role="rowheader">Process</span>
-        <p class="qx__q" role="cell">What kind of targets or profiles would you like to see as candidates?&nbsp;</p>
-        <span class="qx__mark is-off" role="cell" aria-label="no"></span><span class="qx__mark is-off" role="cell" aria-label="no"></span><span class="qx__mark" role="cell" aria-label="yes"></span>
+      <div class="qs iq__panels">
+        <div class="qs__panel is-current" id="iq-ae" role="tabpanel" aria-label="Enterprise AE questions">
+          <p class="iq__role" data-reveal>First Enterprise AE in Japan</p>
+          <ol class="iq__list">
+            <li class="iq__row" data-reveal><span class="iq__n">03</span><span class="iq__topic">Lead flow</span><p class="iq__q">Any inbound, BDR or Japanese marketing, or fully self-sourced into Big Five firms and GCs?</p></li>
+            <li class="iq__row" data-reveal><span class="iq__n">04</span><span class="iq__topic">Quota &amp; ramp</span><p class="iq__q">With long legal and security reviews, what ramp, first-year quota and base/variable split?</p></li>
+            <li class="iq__row" data-reveal><span class="iq__n">05</span><span class="iq__topic">Proof points</span><p class="iq__q">Which Japan references and security answers (data residency, APPI) can they sell with?</p></li>
+          </ol>
+        </div>
+        <div class="qs__panel" id="iq-csm" role="tabpanel" aria-label="CSM questions" inert aria-hidden="true">
+          <p class="iq__role" data-reveal>Our largest Japan accounts</p>
+          <ol class="iq__list">
+            <li class="iq__row" data-reveal><span class="iq__n">03</span><span class="iq__topic">Accounts</span><p class="iq__q">Tokyo offices of global firms we've signed, or new Japanese enterprises? Ex-lawyer or SaaS CSM?</p></li>
+            <li class="iq__row" data-reveal><span class="iq__n">04</span><span class="iq__topic">Scope</span><p class="iq__q">Measured on adoption and retention only, or on an expansion quota too?</p></li>
+            <li class="iq__row" data-reveal><span class="iq__n">05</span><span class="iq__topic">Depth</span><p class="iq__q">How much workflow and prompt building themselves, and how much with our Legal Engineers?</p></li>
+          </ol>
+        </div>
       </div>
     </div>
   </div>
-  <template class="notes">Five questions for the AE, in the order of the principle. The squares show what each answer changes: who I look for, where I look, or what I tell candidates. The profile review does more than any must-have list. The hypothesis I bring: in about 30 Harvey Enterprise AE profiles on LinkedIn, earlier seats were enterprise software and security, like MongoDB, Rubrik, Wiz and OneTrust, and one in about 40 showed a J.D. That's a small sample, which is why I want your 5 to 8. Reporting line and a path matter because they're the first thing a Japanese first hire asks about.</template>
-</section>
-
-<!-- Part 1 · Customer Success Manager questions -->
-<section class="slide slide--questions" id="questions-csm" data-tab="CSM questions" data-tone="moss" aria-label="Customer Success Manager: five questions">
-  <div class="slide__inner">
-    <header class="head head--tight">
-      <p class="eyebrow" data-reveal="">Part 1 · Intake · Customer Success Manager</p>
-      <h2 class="title title--m"><span class="line"><span>CSM: five questions</span></span></h2>
-    </header>
-
-    <div class="qx" role="table" aria-label="Customer Success Manager intake questions, and what each answer changes">
-      <div class="qx__head" role="row" data-reveal="">
-        <span class="qx__h" role="columnheader">Step</span>
-        <span class="qx__h" role="columnheader">Question</span>
-        <span class="qx__col" role="columnheader"><span class="ic ic--person" aria-hidden="true"></span>Who</span>
-        <span class="qx__col" role="columnheader"><span class="ic ic--search" aria-hidden="true"></span>Where</span>
-        <span class="qx__col" role="columnheader"><span class="ic ic--chat" aria-hidden="true"></span>What I say</span>
-      </div>
-      <div class="qx__row" role="row" data-reveal="">
-        <span class="qx__step" role="rowheader">Success</span>
-        <p class="qx__q" role="cell">Which accounts move from Sydney, when, and what's the future plan?</p>
-        <span class="qx__mark" role="cell" aria-label="yes"></span><span class="qx__mark is-off" role="cell" aria-label="no"></span><span class="qx__mark" role="cell" aria-label="yes"></span>
-      </div>
-      <div class="qx__row" role="row" data-reveal="">
-        <span class="qx__step" role="rowheader">Profile</span>
-        <p class="qx__q" role="cell">Adoption or commercial? Who owns renewals: the CSM, the AE or you?</p>
-        <span class="qx__mark" role="cell" aria-label="yes"></span><span class="qx__mark" role="cell" aria-label="yes"></span><span class="qx__mark is-off" role="cell" aria-label="no"></span>
-      </div>
-      <div class="qx__row" role="row" data-reveal="">
-        <span class="qx__step" role="rowheader">Profile</span>
-        <p class="qx__q" role="cell">With Legal Engineers here, how much legal depth? Let's react to 5⁠–⁠8 profiles.</p>
-        <span class="qx__mark" role="cell" aria-label="yes"></span><span class="qx__mark" role="cell" aria-label="yes"></span><span class="qx__mark is-off" role="cell" aria-label="no"></span>
-      </div>
-      <div class="qx__row" role="row" data-reveal="">
-        <span class="qx__step" role="rowheader">Offer</span>
-        <p class="qx__q" role="cell">Level and pay? Reporting to you or to APAC CS in Sydney?</p>
-        <span class="qx__mark" role="cell" aria-label="yes"></span><span class="qx__mark is-off" role="cell" aria-label="no"></span><span class="qx__mark" role="cell" aria-label="yes"></span>
-      </div>
-      <div class="qx__row" role="row" data-reveal="">
-        <span class="qx__step" role="rowheader">Process</span>
-        <p class="qx__q" role="cell">Who's on the panel, and how fast can we decide?</p>
-        <span class="qx__mark is-off" role="cell" aria-label="no"></span><span class="qx__mark is-off" role="cell" aria-label="no"></span><span class="qx__mark" role="cell" aria-label="yes"></span>
-      </div>
-    </div>
-  </div>
-  <template class="notes">The CSM gets the same structure. The accounts move over from Sydney, so the handover sets the urgency and the day-90 win. Adoption or commercial, and who owns renewals, points to different talent pools. Legal depth: with Legal Engineers on the ground, I'd test whether a former lawyer, a legal-tech CSM or a software CSM fits best by reacting to real profiles together.</template>
+  <template class="notes">Two questions I ask once, because they shape both searches. Language: keigo with clients versus English with US product and leadership, and how much of each. Setup and pay: whether yen bands, the OTE split, equity, payroll and benefits are final, and how many office days. Then three per role; the switch, or the R key, flips between them. For the AE: lead flow, because a fully self-sourced hunting seat into the Big Five and general counsel needs a different person than one with inbound and BDR support; quota and ramp, given long legal and security reviews; and which Japan references and security answers they can sell with. For the CSM: which accounts, the Tokyo offices of global firms we've signed or new Japanese enterprises, and whether that needs an ex-lawyer or a SaaS CSM; whether they carry an expansion quota; and how hands-on they are with workflows versus our Legal Engineers.</template>
 </section>
 
 <!-- Part 1 · the pool -->
-<section class="slide slide--pool" id="pool" data-tab="Pool" data-tone="moss" aria-label="50 to 150 people: we headhunt by name">
+<section class="slide slide--pool" id="pool" data-tab="Pool" data-tone="moss" data-part="1" aria-label="50 to 150 people: we headhunt by name">
   <div class="slide__inner">
     <header class="head head--tight">
       <p class="eyebrow" data-reveal="">Part 1 · Expectation setting · Enterprise AE</p>
@@ -244,7 +224,7 @@
 </section>
 
 <!-- Part 1 · expectation setting: what we decide together -->
-<section class="slide slide--expect" id="expectations" data-tab="Decisions" data-tone="moss" aria-label="What we decide in the first meeting">
+<section class="slide slide--expect" id="expectations" data-tab="Decisions" data-tone="moss" data-part="1" aria-label="What we decide in the first meeting">
   <div class="slide__inner">
     <header class="head head--tight">
       <p class="eyebrow" data-reveal="">Part 1 · Expectation setting</p>
@@ -288,7 +268,7 @@
 </section>
 
 <!-- Part 1 · the partner deal and the dates -->
-<section class="slide slide--deal" id="partner" data-tab="Dates" data-tone="moss" aria-label="The deal, and the dates">
+<section class="slide slide--deal" id="partner" data-tab="Dates" data-tone="moss" data-part="1" aria-label="The deal, and the dates">
   <div class="slide__inner">
     <header class="head head--tight">
       <p class="eyebrow" data-reveal="">Part 1 · Expectation setting</p>
@@ -355,7 +335,7 @@
 </section>
 
 <!-- Part 2 opener -->
-<section class="slide slide--part" id="sourcing" data-tab="Sourcing" data-tone="ochre" aria-label="Part 2, Sourcing">
+<section class="slide slide--part" id="sourcing" data-tab="Sourcing" data-tone="ochre" data-part="2" aria-label="Part 2, Sourcing">
   <div class="slide__inner part">
     <p class="part__num" data-reveal="">02</p>
     <div class="part__body">
@@ -367,7 +347,7 @@
 </section>
 
 <!-- Part 2 · target profiles -->
-<section class="slide slide--profiles" id="profiles" data-tab="Profiles" data-tone="ochre" aria-label="Four profiles, in this order">
+<section class="slide slide--profiles" id="profiles" data-tab="Profiles" data-tone="ochre" data-part="2" aria-label="Four profiles, in this order">
   <div class="slide__inner">
     <header class="head head--tight">
       <p class="eyebrow" data-reveal="">Part 2 · Sourcing · Who I approach first</p>
@@ -415,7 +395,7 @@
 </section>
 
 <!-- Part 2 · channels -->
-<section class="slide slide--channels" id="channels" data-tab="Channels" data-tone="ochre" aria-label="Most aren't looking, so I go to them">
+<section class="slide slide--channels" id="channels" data-tab="Channels" data-tone="ochre" data-part="2" aria-label="Most aren't looking, so I go to them">
   <div class="slide__inner">
     <header class="head head--tight">
       <p class="eyebrow" data-reveal="">Part 2 · Sourcing · Where I look</p>
@@ -472,7 +452,7 @@
 </section>
 
 <!-- Part 2 · search strings -->
-<section class="slide slide--search" id="search-strings" data-tab="Search strings" data-tone="ochre" aria-label="Search in both languages">
+<section class="slide slide--search" id="search-strings" data-tab="Search strings" data-tone="ochre" data-part="2" aria-label="Search in both languages">
   <div class="slide__inner">
     <header class="head head--tight">
       <p class="eyebrow" data-reveal="">Part 2 · Sourcing · Search strings</p>
@@ -510,7 +490,7 @@
 </section>
 
 <!-- Part 2 · what will be hard -->
-<section class="slide slide--hard" id="hard-parts" data-tab="Hard parts" data-tone="ochre" aria-label="What will be hard, and what I do">
+<section class="slide slide--hard" id="hard-parts" data-tab="Hard parts" data-tone="ochre" data-part="2" aria-label="What will be hard, and what I do">
   <div class="slide__inner">
     <header class="head head--tight">
       <p class="eyebrow" data-reveal="">Part 2 · Sourcing · Challenges</p>
@@ -554,7 +534,7 @@
 </section>
 
 <!-- 05 · Part 3 opener -->
-<section class="slide slide--part" id="outreach" data-tab="Outreach" data-tone="slate" aria-label="Part 3, Outreach">
+<section class="slide slide--part" id="outreach" data-tab="Outreach" data-tone="slate" data-part="3" aria-label="Part 3, Outreach">
   <div class="slide__inner part">
     <p class="part__num" data-reveal="">03</p>
     <div class="part__body">
@@ -566,7 +546,7 @@
 </section>
 
 <!-- Part 3 · what a senior seller weighs -->
-<section class="slide slide--weigh" id="concerns" data-tab="Concerns" data-tone="slate" aria-label="What a senior seller in Tokyo weighs">
+<section class="slide slide--weigh" id="concerns" data-tab="Concerns" data-tone="slate" data-part="3" aria-label="What a senior seller in Tokyo weighs">
   <div class="slide__inner">
     <header class="head head--tight">
       <p class="eyebrow" data-reveal="">Part 3 · Outreach · Before they reply</p>
@@ -612,7 +592,7 @@
 </section>
 
 <!-- Part 3 · the message -->
-<section class="slide slide--message" id="message" data-tab="Message" data-tone="slate" aria-label="The first message">
+<section class="slide slide--message" id="message" data-tab="Message" data-tone="slate" data-part="3" aria-label="The first message">
   <div class="slide__inner">
     <div class="msg-head">
       <header class="head">

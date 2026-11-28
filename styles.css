@@ -165,6 +165,38 @@ body[data-tone="slate"] .ground__layer[data-tone="slate"] {
   background: radial-gradient(120% 90% at 50% 45%, transparent 55%, rgba(0, 0, 0, 0.5) 100%);
 }
 
+/* ------------------------------------------------------------------ part colours: intro, then parts 1–3 (tabs, top bar, eyebrow dash, opener numbers) */
+:root {
+  --p0: rgba(244, 242, 238, 0.78);
+  --p1: #a8bd8f;
+  --p2: #d6ae6c;
+  --p3: #9cb5d0;
+}
+body {
+  --pc: var(--p0);
+}
+body[data-part="1"] {
+  --pc: var(--p1);
+}
+body[data-part="2"] {
+  --pc: var(--p2);
+}
+body[data-part="3"] {
+  --pc: var(--p3);
+}
+.tabs__group[data-part="0"] {
+  --gc: var(--p0);
+}
+.tabs__group[data-part="1"] {
+  --gc: var(--p1);
+}
+.tabs__group[data-part="2"] {
+  --gc: var(--p2);
+}
+.tabs__group[data-part="3"] {
+  --gc: var(--p3);
+}
+
 /* ------------------------------------------------------------------ top bar */
 .bar {
   position: relative;
@@ -182,6 +214,23 @@ body[data-tone="slate"] .ground__layer[data-tone="slate"] {
   letter-spacing: -0.01em;
   color: var(--on-dark);
   text-decoration: none;
+}
+.bar__part {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0 auto 0 0;
+  font-size: 12.5px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  color: var(--pc);
+  transition: color 0.6s var(--ease);
+}
+.bar__part i {
+  width: 7px;
+  height: 7px;
+  background: currentColor;
 }
 .bar__meta {
   display: flex;
@@ -209,10 +258,12 @@ body[data-tone="slate"] .ground__layer[data-tone="slate"] {
 .bar__progress i {
   display: block;
   height: 100%;
-  background: var(--on-dark-2);
+  background: var(--pc);
   transform: scaleX(0);
   transform-origin: left center;
-  transition: transform 0.9s var(--ease-out);
+  transition:
+    transform 0.9s var(--ease-out),
+    background-color 0.6s var(--ease);
 }
 
 /* ------------------------------------------------------------------ deck and slides */
@@ -310,7 +361,7 @@ body[data-tone="slate"] .ground__layer[data-tone="slate"] {
   content: "";
   width: 28px;
   height: 1px;
-  background: currentColor;
+  background: var(--pc, currentColor);
 }
 .title {
   margin: 0;
@@ -497,7 +548,7 @@ body[data-tone="slate"] .ground__layer[data-tone="slate"] {
   line-height: 0.8;
   letter-spacing: -0.05em;
   color: transparent;
-  -webkit-text-stroke: 1px var(--hair-strong);
+  -webkit-text-stroke: 1px color-mix(in srgb, var(--pc) 75%, transparent);
 }
 .part__word {
   margin: 0;
@@ -538,9 +589,36 @@ body[data-tone="slate"] .ground__layer[data-tone="slate"] {
   display: flex;
   flex: 1;
   min-width: 0;
-  gap: clamp(18px, 2.4vw, 36px);
+  gap: clamp(26px, 3.2vw, 48px);
   overflow-x: auto;
   scrollbar-width: none;
+}
+.tabs__group {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: clamp(18px, 2.4vw, 36px);
+  border-top: 2px solid color-mix(in srgb, var(--gc) 35%, transparent);
+  transition: border-color 0.5s var(--ease);
+}
+.tabs__group.is-current {
+  border-top-color: var(--gc);
+}
+.tabs__part {
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--gc);
+  opacity: 0.65;
+  transition: opacity 0.5s var(--ease);
+}
+.tabs__group.is-current .tabs__part {
+  opacity: 1;
+}
+.tabs__group .tab__num {
+  color: color-mix(in srgb, var(--gc) 55%, transparent);
 }
 .tabs__track::-webkit-scrollbar {
   display: none;
@@ -572,15 +650,16 @@ body[data-tone="slate"] .ground__layer[data-tone="slate"] {
 .tab[aria-selected="true"] {
   color: var(--on-dark);
 }
-.tab[aria-selected="true"] .tab__num {
-  color: var(--muted);
+.tab[aria-selected="true"] .tab__num,
+.tabs__group .tab[aria-selected="true"] .tab__num {
+  color: var(--gc, var(--muted));
 }
 .tabs__ink {
   position: absolute;
   top: 0;
   left: 0;
   width: 0;
-  height: 1px;
+  height: 2px;
   background: var(--on-dark);
   transition:
     transform 0.7s var(--ease-out),
@@ -734,24 +813,6 @@ kbd {
   letter-spacing: 0.06em;
   color: var(--muted);
 }
-.legend {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px 18px;
-  margin: 14px 0 0;
-  padding: 0;
-  list-style: none;
-  font-size: 13px;
-  color: var(--on-dark-2);
-}
-.legend li {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-}
-.legend .ic {
-  --ic-size: 17px;
-}
 .card .ic {
   --ic-size: 30px;
   margin-bottom: clamp(14px, 2.4vh, 26px);
@@ -761,95 +822,52 @@ kbd {
   margin-top: 6px;
 }
 
-/* ------------------------------------------------------------------ part 1: the principle */
-.chain {
-  position: relative;
+/* ------------------------------------------------------------------ part 1: what the brief says, and what it leaves open */
+.brief__head,
+.brief__row {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  border-top: 1px solid var(--hair);
+  grid-template-columns: minmax(0, 1.15fr) 20px minmax(0, 1fr) clamp(92px, 9vw, 130px);
+  column-gap: clamp(14px, 2vw, 30px);
+  align-items: start;
 }
-/* the line that draws along the top of the chain as the slide comes in */
-.chain::before {
-  content: "";
-  position: absolute;
-  top: -1px;
-  left: 0;
-  right: 0;
-  height: 1px;
-  background: var(--on-dark-2);
-  transform: scaleX(0);
-  transform-origin: left center;
-  transition: transform 0.4s var(--ease);
+.brief__head {
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--hair-strong);
 }
-.is-active .chain::before {
-  transform: scaleX(1);
-  transition: transform 2.2s var(--ease-out) 0.5s;
+.brief__row {
+  padding: clamp(8px, 1.5vh, 13px) 0;
+  border-bottom: 1px solid var(--hair);
 }
-.chain__step {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  padding: 24px clamp(10px, 1.4vw, 22px) 0 0;
-}
-.chain__step + .chain__step {
-  padding-left: clamp(10px, 1.4vw, 22px);
-  border-left: 1px solid var(--hair);
-}
-.chain__step .ic {
-  --ic-size: clamp(26px, 2.4vw, 34px);
-  color: var(--on-dark-2);
-}
-.chain__num {
-  font-size: 11.5px;
-  font-variant-numeric: tabular-nums;
-  color: var(--faint);
-}
-.chain__word {
-  font-family: var(--serif);
-  font-size: clamp(22px, 2vw, 30px);
-  line-height: 1.05;
-  letter-spacing: -0.02em;
-}
-.chain__line {
-  font-size: 14px;
-  line-height: 1.4;
-  color: var(--on-dark-2);
-}
-.test {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  gap: 14px clamp(20px, 3vw, 44px);
-  align-items: center;
-  margin-top: clamp(28px, 6vh, 60px);
-  padding: 20px 24px;
-  border: 1px solid var(--hair);
-  border-left: 1px solid var(--on-dark);
-  background: var(--surface);
-}
-.test__label {
+.brief__said {
   margin: 0;
   font-family: var(--serif);
-  font-size: clamp(18px, 1.6vw, 23px);
+  font-size: clamp(16px, 1.35vw, 19.5px);
   line-height: 1.3;
-  letter-spacing: -0.01em;
+  color: var(--on-dark-2);
+  text-wrap: pretty;
 }
-.test .legend {
+.brief__row > .ic {
+  --ic-size: 18px;
+  margin-top: 3px;
+  color: var(--pc);
+}
+.brief__need {
   margin: 0;
-  gap: 10px 26px;
-  font-size: clamp(14px, 1.15vw, 16px);
+  font-size: clamp(13.5px, 1.1vw, 15.5px);
+  line-height: 1.45;
   color: var(--on-dark);
+  text-wrap: pretty;
 }
-.test .legend .ic {
-  --ic-size: 22px;
-}
-.test__text {
-  grid-column: 1 / -1;
+.brief__where {
+  justify-self: start;
   margin: 0;
-  font-size: 13.5px;
-  color: var(--muted);
+  padding: 3px 9px;
+  border: 1px solid var(--hair-strong);
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+  color: var(--on-dark-2);
 }
 
 /* ------------------------------------------------------------------ part 1: the opening question */
@@ -861,102 +879,55 @@ kbd {
   line-height: 1.1;
   letter-spacing: -0.022em;
 }
-.read {
-  display: grid;
-  grid-template-columns: minmax(0, 0.8fr) repeat(3, minmax(0, 1fr));
-  gap: clamp(18px, 2.6vw, 40px);
-  margin-top: clamp(32px, 7vh, 72px);
-  padding-top: 22px;
-  border-top: 1px solid var(--hair-strong);
-}
-.read__label {
-  margin: 0;
-  font-family: var(--serif);
-  font-size: clamp(22px, 2vw, 30px);
-  line-height: 1.15;
-  letter-spacing: -0.015em;
-}
-.read__item {
+/* ------------------------------------------------------------------ part 1: intake questions, shared then by role */
+.iq__bar {
   display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-.read__item .ic {
-  --ic-size: 26px;
-  color: var(--on-dark-2);
-}
-.read__item p {
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 20px;
   margin: 0;
-  font-size: clamp(14.5px, 1.15vw, 16.5px);
-  line-height: 1.45;
-  color: var(--on-dark-2);
-}
-
-/* ------------------------------------------------------------------ part 1: questions for one role */
-/* step · question · three columns marking what the answer changes (who / where / what I say) */
-.qx {
-  --qfs: clamp(18px, 1.65vw, 24px);
-  display: grid;
-  grid-template-columns: clamp(76px, 8vw, 112px) minmax(0, 1fr) repeat(3, clamp(62px, 6.4vw, 92px));
-}
-.qx__head,
-.qx__row {
-  grid-column: 1 / -1;
-  display: grid;
-  grid-template-columns: subgrid;
-  align-items: start;
-}
-.qx__head {
-  align-items: end;
-  padding-bottom: 10px;
+  padding-bottom: 8px;
   border-bottom: 1px solid var(--hair-strong);
 }
-.qx__row {
-  padding: clamp(12px, 2.3vh, 22px) 0;
+.iq__bar--role {
+  margin-top: clamp(16px, 3vh, 28px);
+}
+.iq__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.iq__row {
+  display: grid;
+  grid-template-columns: 30px clamp(104px, 11vw, 150px) minmax(0, 1fr);
+  column-gap: clamp(12px, 1.8vw, 28px);
+  align-items: baseline;
+  padding: clamp(9px, 1.7vh, 15px) 0;
   border-bottom: 1px solid var(--hair);
 }
-.qx__h,
-.qx__step {
+.iq__n {
   font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
+  color: var(--pc);
+}
+.iq__topic {
+  font-size: 12.5px;
   font-weight: 500;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.03em;
   color: var(--muted);
 }
-.qx__step {
-  line-height: calc(var(--qfs) * 1.3);
-}
-.qx__col {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
-  font-size: 11.5px;
-  font-weight: 500;
-  letter-spacing: 0.02em;
-  text-align: center;
-  color: var(--on-dark-2);
-}
-.qx__col .ic {
-  --ic-size: 22px;
-}
-.qx__q {
+.iq__q {
   margin: 0;
-  text-wrap: pretty;
-  padding-right: clamp(8px, 2vw, 32px);
   font-family: var(--serif);
-  font-size: var(--qfs);
+  font-size: clamp(18px, 1.6vw, 23px);
   line-height: 1.3;
   letter-spacing: -0.01em;
+  text-wrap: pretty;
 }
-.qx__mark {
-  justify-self: center;
-  width: 9px;
-  height: 9px;
-  margin-top: calc(var(--qfs) * 0.65 - 4.5px);
-  background: var(--on-dark);
-}
-.qx__mark.is-off {
-  visibility: hidden;
+.iq__role {
+  margin: 10px 0 0;
+  font-size: 12.5px;
+  color: var(--on-dark-2);
 }
 
 /* ------------------------------------------------------------------ part 1: the pool */
@@ -1621,14 +1592,16 @@ kbd {
   font-size: 13px;
   color: var(--muted);
 }
-.msg-panels {
+/* switch panels (role on the questions slide, language on the message slide) share one grid cell */
+.qs {
   display: grid;
 }
-.msg-panels > .qs__panel {
+.qs > .qs__panel {
   grid-area: 1 / 1;
+  min-width: 0;
   transition: opacity 0.35s var(--ease);
 }
-.msg-panels > .qs__panel:not(.is-current) {
+.qs > .qs__panel:not(.is-current) {
   visibility: hidden;
   opacity: 0;
 }
@@ -2015,42 +1988,28 @@ html[data-gate="open"] .gate {
   .split {
     grid-template-columns: minmax(0, 1fr);
   }
-  .chain {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .bar__part {
+    font-size: 12px;
   }
-  .chain__step,
-  .chain__step + .chain__step {
-    padding: 14px 12px 14px 0;
-    border-left: 0;
-    border-bottom: 1px solid var(--hair);
-  }
-  .test {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .read {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 16px;
-  }
-  .read__item {
-    flex-direction: row;
-    align-items: flex-start;
-  }
-  .qx {
-    grid-template-columns: minmax(0, 1fr) repeat(3, 34px);
-  }
-  .qx__head > :first-child {
+  .brief__head {
     display: none;
   }
-  .qx__step {
+  .brief__row {
+    grid-template-columns: 18px minmax(0, 1fr);
+    row-gap: 6px;
+  }
+  .brief__said {
     grid-column: 1 / -1;
-    line-height: 1.5;
   }
-  .qx__col {
-    font-size: 0;
-    gap: 0;
+  .brief__where {
+    grid-column: 2;
   }
-  .qx__col .ic {
-    --ic-size: 18px;
+  .iq__row {
+    grid-template-columns: 26px minmax(0, 1fr);
+    row-gap: 4px;
+  }
+  .iq__q {
+    grid-column: 2;
   }
   .pool,
   .tiles,
@@ -2165,7 +2124,6 @@ html[data-gate="open"] .gate {
     transform: none;
     transition: none;
   }
-  .chain::before,
   .funnel__bar,
   .cal__bar,
   .share__bar,

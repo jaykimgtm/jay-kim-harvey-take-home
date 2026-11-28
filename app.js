@@ -1,7 +1,9 @@
 // Harvey take-home review: deck runtime.
 // The slides live in deck.html, fetched at start so the web editor can save them. Tabs are built from the
-// <section class="slide"> elements: data-tab = tab label, data-tone = painted ground.
-// Keys: ← → ↑ ↓ PageUp PageDown Space move, Home/End, 1–9 jump, N notes, F full screen, R switch panel (the message slide: English or Japanese),
+// <section class="slide"> elements: data-tab = tab label, data-tone = painted ground, data-part = 0 intro, 1–3 the
+// exercise parts (tabs are grouped and coloured by part; a slide without data-part joins the part before it).
+// Keys: ← → ↑ ↓ PageUp PageDown Space move, Home/End, 1–9 jump, N notes, F full screen, R switch panel (role on the
+// questions slide, language on the message slide),
 // E edit (asks for the save code; also ?edit in the URL). Hash #n or #slide-id deep-links.
 (() => {
   const html = document.documentElement;
@@ -10,6 +12,13 @@
   const ink = document.querySelector(".tabs__ink");
   const count = document.querySelector(".tabs__count");
   const progress = document.querySelector(".bar__progress i");
+  const barPart = document.querySelector(".bar__part span");
+  const PARTS = {
+    0: { short: "Intro", name: "Introduction" },
+    1: { short: "Part 1", name: "Part 1 · Intake" },
+    2: { short: "Part 2", name: "Part 2 · Sourcing" },
+    3: { short: "Part 3", name: "Part 3 · Outreach" },
+  };
   const prevBtn = document.querySelector('.ctl[data-step="-1"]');
   const nextBtn = document.querySelector('.ctl[data-step="1"]');
   const notes = document.getElementById("notes");
@@ -19,6 +28,7 @@
   const editing = () => html.classList.contains("editing");
   let slides = [];
   let tabs = [];
+  let parts = [];
   let index = -1;
 
   // ---------------------------------------------------------------- access gate
@@ -93,8 +103,23 @@
       let d = 0;
       slide.querySelectorAll("[data-reveal], .line").forEach((el) => el.style.setProperty("--d", d++));
     });
-    track.querySelectorAll(".tab").forEach((t) => t.remove());
+    track.querySelectorAll(".tabs__group, .tab").forEach((t) => t.remove());
+    let part = "0";
+    parts = slides.map((slide) => (part = slide.dataset.part || part));
+    let group = null;
     tabs = slides.map((slide, i) => {
+      if (!group || group.dataset.part !== parts[i]) {
+        group = document.createElement("div");
+        group.className = "tabs__group";
+        group.dataset.part = parts[i];
+        group.setAttribute("role", "presentation");
+        const label = document.createElement("span");
+        label.className = "tabs__part";
+        label.setAttribute("aria-hidden", "true");
+        label.textContent = (PARTS[parts[i]] || PARTS[0]).short;
+        group.appendChild(label);
+        track.appendChild(group);
+      }
       const tab = document.createElement("button");
       tab.type = "button";
       tab.className = "tab";
@@ -105,7 +130,7 @@
       tab.querySelector(".tab__label").textContent = slide.dataset.tab || `Slide ${i + 1}`;
       tab.addEventListener("click", () => go(i));
       slide.setAttribute("aria-labelledby", tab.id);
-      track.appendChild(tab);
+      group.appendChild(tab);
       return tab;
     });
   }
@@ -147,6 +172,9 @@
     if (tabHadFocus) tabs[i].focus({ preventScroll: true });
 
     document.body.dataset.tone = slides[i].dataset.tone || "dusk";
+    document.body.dataset.part = parts[i];
+    if (barPart) barPart.textContent = (PARTS[parts[i]] || PARTS[0]).name;
+    track.querySelectorAll(".tabs__group").forEach((g) => g.classList.toggle("is-current", g.dataset.part === parts[i]));
     progress.style.transform = `scaleX(${(i + 1) / slides.length})`;
     count.textContent = `${pad(i + 1)} / ${pad(slides.length)}`;
     prevBtn.disabled = i === 0;
@@ -188,7 +216,7 @@
     else document.documentElement.requestFullscreen && document.documentElement.requestFullscreen();
   }
 
-  // Panel switch (the message slide: English or Japanese): one panel at a time; R toggles it on the current slide.
+  // Panel switch (role on the questions slide, language on the message slide): one panel at a time; R toggles it.
   function selectPanel(btn) {
     const sw = btn.closest(".switch");
     const scope = btn.closest(".slide");
