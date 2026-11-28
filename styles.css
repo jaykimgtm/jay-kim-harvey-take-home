@@ -822,63 +822,16 @@ kbd {
   margin-top: 6px;
 }
 
-/* ------------------------------------------------------------------ part 1: what the brief says, and what it leaves open */
-.brief__head,
-.brief__row {
-  display: grid;
-  grid-template-columns: minmax(0, 1.15fr) 20px minmax(0, 1fr) clamp(92px, 9vw, 130px);
-  column-gap: clamp(14px, 2vw, 30px);
-  align-items: start;
-}
-.brief__head {
-  padding-bottom: 8px;
-  border-bottom: 1px solid var(--hair-strong);
-}
-.brief__row {
-  padding: clamp(8px, 1.5vh, 13px) 0;
-  border-bottom: 1px solid var(--hair);
-}
-.brief__said {
-  margin: 0;
+/* ------------------------------------------------------------------ part 1: setting expectations (pool, decisions, dates behind inner tabs) */
+.exp__h {
+  margin: 0 0 clamp(12px, 2.4vh, 22px);
   font-family: var(--serif);
-  font-size: clamp(16px, 1.35vw, 19.5px);
-  line-height: 1.3;
-  color: var(--on-dark-2);
-  text-wrap: pretty;
-}
-.brief__row > .ic {
-  --ic-size: 18px;
-  margin-top: 3px;
-  color: var(--pc);
-}
-.brief__need {
-  margin: 0;
-  font-size: clamp(13.5px, 1.1vw, 15.5px);
-  line-height: 1.45;
-  color: var(--on-dark);
-  text-wrap: pretty;
-}
-.brief__where {
-  justify-self: start;
-  margin: 0;
-  padding: 3px 9px;
-  border: 1px solid var(--hair-strong);
-  font-size: 11.5px;
-  font-weight: 500;
-  letter-spacing: 0.03em;
-  white-space: nowrap;
+  font-size: clamp(19px, 1.7vw, 25px);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
   color: var(--on-dark-2);
 }
 
-/* ------------------------------------------------------------------ part 1: the opening question */
-.ask {
-  margin: 0;
-  font-family: var(--serif);
-  font-weight: 400;
-  font-size: clamp(32px, 4vw, 58px);
-  line-height: 1.1;
-  letter-spacing: -0.022em;
-}
 /* ------------------------------------------------------------------ part 1: intake questions, shared then by role */
 .iq__bar {
   display: flex;
@@ -1310,14 +1263,6 @@ kbd {
   letter-spacing: 0.06em;
   color: var(--on-dark-2);
 }
-.share {
-  display: grid;
-  gap: 7px;
-  margin: 2px 0 0;
-  font-size: 12.5px;
-  color: var(--on-dark-2);
-}
-.share__bar,
 .chan__bar {
   display: block;
   width: var(--w);
@@ -1327,7 +1272,6 @@ kbd {
   transform-origin: left center;
   transition: transform 0.4s var(--ease);
 }
-.is-active .share__bar,
 .is-active .chan__bar {
   transform: none;
   transition: transform 1.2s var(--ease-out) calc(0.5s + var(--d, 0) * 0.12s);
@@ -1383,41 +1327,109 @@ kbd {
   font-size: 13px;
   color: var(--on-dark-2);
 }
-.math {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 10px clamp(12px, 2vw, 30px);
-  margin-top: clamp(18px, 3.4vh, 32px);
+.calc {
+  margin-top: clamp(14px, 2.8vh, 26px);
 }
-.math__label {
-  flex-basis: 100%;
+.calc__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+.calc__top .label {
   margin: 0;
 }
-.math__step {
+.calc__reset {
+  padding: 6px 12px;
+  border: 1px solid var(--hair-strong);
+  border-radius: 999px;
+  background: transparent;
+  font: 500 12px/1 var(--sans);
+  color: var(--on-dark-2);
+  cursor: pointer;
+  transition:
+    border-color 0.25s var(--ease),
+    color 0.25s var(--ease);
+}
+.calc__reset:hover {
+  border-color: var(--on-dark);
+  color: var(--on-dark);
+}
+.calc__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 10px clamp(10px, 1.6vw, 24px);
+}
+.calc__step {
   display: flex;
   flex-direction: column;
   gap: 5px;
+  cursor: text;
 }
-.math__n {
+.calc__in {
+  width: 3.2ch;
+  padding: 0 0 4px;
+  border: 0;
+  border-bottom: 1px dashed var(--hair-strong);
+  border-radius: 0;
+  background: transparent;
   font-family: var(--serif);
   font-size: clamp(24px, 2.3vw, 34px);
   line-height: 1;
   letter-spacing: -0.015em;
-  white-space: nowrap;
   color: var(--on-dark-2);
+  -moz-appearance: textfield;
+  appearance: textfield;
 }
-.math__t {
+@supports (field-sizing: content) {
+  .calc__in {
+    width: auto;
+    min-width: 1.4ch;
+    field-sizing: content;
+  }
+}
+.calc__in::-webkit-outer-spin-button,
+.calc__in::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+.calc__in:focus {
+  outline: none;
+  border-bottom-color: var(--pc);
+  color: var(--on-dark);
+}
+.calc__step--end .calc__in {
+  color: var(--on-dark);
+}
+.calc__t {
   font-size: 12.5px;
   color: var(--muted);
 }
-.math__arrow {
-  --ic-size: 18px;
+.calc__rate {
+  align-self: center;
+  margin-top: -16px;
+  padding: 3px 9px;
+  border: 1px solid var(--hair);
+  border-radius: 999px;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  color: var(--pc);
+}
+.calc__rate::before {
+  content: "→ ";
   color: var(--faint);
 }
-.math__step--end .math__n,
-.math__step--end .math__t {
-  color: var(--on-dark);
+.calc__rate.is-odd {
+  border-color: rgba(227, 161, 132, 0.6);
+  color: #e3a184;
+}
+.calc__sum {
+  margin: 10px 0 0;
+  font-size: 13px;
+  color: var(--on-dark-2);
 }
 
 /* ------------------------------------------------------------------ part 2: search strings */
@@ -1550,23 +1562,50 @@ kbd {
   text-wrap: pretty;
 }
 
-/* ------------------------------------------------------------------ part 3: the message */
-.msg-head {
+/* ------------------------------------------------------------------ shared: role labels, a title row with a switch, switches, switching panels */
+.role-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  border: 1px solid color-mix(in srgb, var(--pc) 60%, transparent);
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+  color: var(--pc);
+}
+.role-line {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 18px;
+  padding: 7px 14px;
+  border: 1px solid color-mix(in srgb, var(--pc) 60%, transparent);
+  font-size: clamp(13px, 1.1vw, 15px);
+  font-weight: 500;
+  color: var(--pc);
+}
+.role-line .ic {
+  --ic-size: 18px;
+}
+.head-row {
   display: flex;
   flex-wrap: wrap;
   align-items: flex-end;
   justify-content: space-between;
   gap: 12px 24px;
-  margin-bottom: clamp(8px, 1.6vh, 18px);
+  margin-bottom: clamp(12px, 2.4vh, 22px);
 }
-.msg-head .head {
+.head-row .head {
   margin-bottom: 0;
 }
 .switch {
   display: inline-flex;
+  flex-wrap: wrap;
   padding: 3px;
   border: 1px solid var(--hair-strong);
-  border-radius: 999px;
+  border-radius: 22px;
 }
 .switch button {
   padding: 8px 15px;
@@ -1587,12 +1626,18 @@ kbd {
   background: var(--on-dark);
   color: var(--ink);
 }
-.msg__to {
-  margin: 0 0 8px;
-  font-size: 13px;
-  color: var(--muted);
+.switch button b {
+  margin-right: 3px;
+  font-weight: 700;
+  color: var(--pc);
 }
-/* switch panels (role on the questions slide, language on the message slide) share one grid cell */
+.switch button[aria-selected="true"] b {
+  color: var(--ink);
+}
+.switch--wide {
+  margin-bottom: clamp(10px, 2vh, 18px);
+}
+/* switch panels share one grid cell, so switching never moves the page */
 .qs {
   display: grid;
 }
@@ -1605,52 +1650,173 @@ kbd {
   visibility: hidden;
   opacity: 0;
 }
+
+/* ------------------------------------------------------------------ part 3: why Harvey, in four numbers */
+.sell {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(16px, 2.4vw, 40px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.sell__item {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 18px;
+  border-top: 1px solid var(--hair-strong);
+}
+.sell__n {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(40px, 4.4vw, 64px);
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+.sell__what {
+  margin: 0;
+  font-size: clamp(13.5px, 1.1vw, 15.5px);
+  line-height: 1.45;
+  color: var(--on-dark-2);
+  text-wrap: pretty;
+}
+.sell__tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin: auto 0 0;
+  padding-top: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--pc);
+}
+.sell__tag .ic {
+  --ic-size: 16px;
+}
+.sell__plus {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(16px, 2.4vw, 40px);
+  margin-top: clamp(22px, 4.4vh, 40px);
+}
+.sell__plus p {
+  margin: 0;
+  padding-top: 12px;
+  border-top: 1px solid var(--hair);
+  font-size: clamp(14px, 1.15vw, 16px);
+  line-height: 1.5;
+  color: var(--on-dark);
+}
+.sell__plus .label {
+  display: block;
+  margin-bottom: 6px;
+}
+.sell__src {
+  margin: clamp(16px, 3vh, 26px) 0 0;
+  font-size: 11.5px;
+  color: var(--faint);
+}
+
+/* ------------------------------------------------------------------ part 3: the message, one per profile, English or Japanese */
+.pm {
+  display: grid;
+  grid-template-columns: minmax(0, 0.78fr) minmax(0, 2fr);
+  gap: clamp(16px, 2.4vw, 36px);
+  align-items: start;
+}
+.pm__card {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding-top: 12px;
+  border-top: 1px solid var(--hair-strong);
+}
+.pm__letter {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(28px, 2.6vw, 38px);
+  line-height: 1;
+  color: var(--pc);
+}
+.pm__name {
+  margin: 2px 0 0;
+  font-family: var(--serif);
+  font-size: clamp(18px, 1.5vw, 22px);
+  line-height: 1.2;
+}
+.pm__who {
+  margin: 0 0 6px;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+.pm__who em {
+  font-style: normal;
+  color: var(--faint);
+}
+.pm__card .label {
+  margin: 6px 0 0;
+}
+.pm__text {
+  margin: 0;
+  font-size: clamp(13px, 1.02vw, 14.5px);
+  line-height: 1.5;
+  color: var(--on-dark-2);
+  text-wrap: pretty;
+}
 .msg {
-  padding: clamp(6px, 1.2vh, 14px) clamp(16px, 2vw, 28px);
+  padding: clamp(8px, 1.4vh, 14px) clamp(14px, 1.8vw, 24px);
   border: 1px solid var(--hair);
   background: var(--surface);
 }
 .msg__row {
   display: grid;
-  grid-template-columns: clamp(104px, 11vw, 150px) minmax(0, 1fr);
-  gap: clamp(14px, 2vw, 32px);
-  padding: clamp(3px, 0.6vh, 8px) 0;
+  grid-template-columns: 18px minmax(0, 1fr);
+  gap: 12px;
+  padding: clamp(3px, 0.6vh, 7px) 0;
 }
 .msg__row--subject {
+  grid-template-columns: minmax(0, 1fr);
   margin-bottom: 4px;
-  padding-bottom: clamp(6px, 1.1vh, 12px);
+  padding-bottom: clamp(6px, 1.1vh, 10px);
   border-bottom: 1px solid var(--hair);
+}
+.msg__row--subject .msg__tag {
+  display: none;
 }
 .msg__tag {
   display: flex;
   align-items: center;
   align-self: start;
-  gap: 8px;
-  padding-top: 2px;
-  font-size: 11.5px;
-  font-weight: 500;
-  letter-spacing: 0.04em;
-  color: var(--muted);
+  padding-top: 3px;
 }
 .msg__tag .ic {
-  --ic-size: 17px;
-  color: var(--on-dark-2);
+  --ic-size: 16px;
+  color: var(--pc);
+}
+.msg__tagtext {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 .msg__p {
-  max-width: 82ch;
   margin: 0;
-  font-size: clamp(13.5px, 1.08vw, 15.5px);
+  font-size: clamp(13.5px, 1.06vw, 15px);
   line-height: 1.55;
   color: var(--on-dark);
   text-wrap: pretty;
 }
 .msg[lang="ja"] .msg__p {
-  max-width: none;
-  line-height: 1.62;
+  line-height: 1.65;
 }
 .msg__subject {
   font-family: var(--serif);
-  font-size: clamp(17px, 1.45vw, 21px);
+  font-size: clamp(16px, 1.4vw, 20px);
   line-height: 1.3;
 }
 .msg__sign {
@@ -1991,25 +2157,22 @@ html[data-gate="open"] .gate {
   .bar__part {
     font-size: 12px;
   }
-  .brief__head {
-    display: none;
-  }
-  .brief__row {
-    grid-template-columns: 18px minmax(0, 1fr);
-    row-gap: 6px;
-  }
-  .brief__said {
-    grid-column: 1 / -1;
-  }
-  .brief__where {
-    grid-column: 2;
-  }
   .iq__row {
     grid-template-columns: 26px minmax(0, 1fr);
     row-gap: 4px;
   }
   .iq__q {
     grid-column: 2;
+  }
+  .sell {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .sell__plus,
+  .pm {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .calc__rate {
+    margin-top: 0;
   }
   .pool,
   .tiles,
@@ -2043,9 +2206,6 @@ html[data-gate="open"] .gate {
   }
   .prob__do {
     grid-column: 2;
-  }
-  .math__arrow {
-    display: none;
   }
   .msg {
     padding: 10px 14px;
@@ -2126,7 +2286,6 @@ html[data-gate="open"] .gate {
   }
   .funnel__bar,
   .cal__bar,
-  .share__bar,
   .chan__bar {
     transform: none;
   }

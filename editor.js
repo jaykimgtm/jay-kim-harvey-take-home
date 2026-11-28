@@ -205,7 +205,7 @@
     deck.querySelectorAll("[contenteditable]").forEach((el) => el.removeAttribute("contenteditable"));
     if (!on) return;
     deck.querySelectorAll(".slide *").forEach((el) => {
-      if (el.closest("button, .switch, template, .ed-ui")) return;
+      if (el.closest("button, .switch, template, .ed-ui, [data-live], input")) return;
       if (el.parentElement && el.parentElement.closest('[contenteditable="true"]')) return;
       const hasText = Array.from(el.childNodes).some((n) => n.nodeType === 3 && n.textContent.trim());
       if (hasText || el.hasAttribute("data-edit")) el.setAttribute("contenteditable", "true");
@@ -509,7 +509,7 @@
       ["role", "aria-hidden", "aria-labelledby", "inert"].forEach((a) => s.removeAttribute(a));
     });
     clone.querySelectorAll(".qs").forEach((qs) => {
-      qs.querySelectorAll(".qs__panel").forEach((p, i) => {
+      qs.querySelectorAll(":scope > .qs__panel").forEach((p, i) => {
         p.classList.toggle("is-current", i === 0);
         p.classList.remove("is-replay");
         if (i === 0) {

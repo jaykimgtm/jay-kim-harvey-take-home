@@ -2,8 +2,8 @@
 // The slides live in deck.html, fetched at start so the web editor can save them. Tabs are built from the
 // <section class="slide"> elements: data-tab = tab label, data-tone = painted ground, data-part = 0 intro, 1–3 the
 // exercise parts (tabs are grouped and coloured by part; a slide without data-part joins the part before it).
-// Keys: ← → ↑ ↓ PageUp PageDown Space move, Home/End, 1–9 jump, N notes, F full screen, R switch panel (role on the
-// questions slide, language on the message slide),
+// Keys: ← → ↑ ↓ PageUp PageDown Space move, Home/End, 1–9 jump, N notes, F full screen, R next option of the slide's
+// main switch (role, expectations tab, message profile),
 // E edit (asks for the save code; also ?edit in the URL). Hash #n or #slide-id deep-links.
 (() => {
   const html = document.documentElement;
@@ -16,8 +16,8 @@
   const PARTS = {
     0: { short: "Intro", name: "Introduction" },
     1: { short: "Part 1", name: "Part 1 · Intake" },
-    2: { short: "Part 2", name: "Part 2 · Sourcing" },
-    3: { short: "Part 3", name: "Part 3 · Outreach" },
+    2: { short: "Part 2", name: "Part 2 · Sourcing the Enterprise AE" },
+    3: { short: "Part 3", name: "Part 3 · Outreach to the Enterprise AE" },
   };
   const prevBtn = document.querySelector('.ctl[data-step="-1"]');
   const nextBtn = document.querySelector('.ctl[data-step="1"]');
@@ -92,16 +92,33 @@
     return `slide-${Math.random().toString(36).slice(2, 8)}`;
   }
 
+  // Reveal order (--d) in DOM order. Every panel of a switch (.qs) counts from the same start, so a panel
+  // shown later never waits behind the reveals of the panels hidden before it.
+  function stagger(root, d) {
+    for (const el of root.children) {
+      if (el.tagName === "TEMPLATE") continue;
+      if (el.matches("[data-reveal], .line")) el.style.setProperty("--d", d++);
+      if (el.classList.contains("qs")) {
+        let end = d;
+        for (const panel of el.children) end = Math.max(end, stagger(panel, d));
+        d = end;
+      } else {
+        d = stagger(el, d);
+      }
+    }
+    return d;
+  }
+
   // (Re)reads the slides from the DOM: ids, stagger order for reveals, one tab per slide.
   function prepare() {
     slides = Array.from(deck.querySelectorAll(":scope > .slide"));
+    deck.querySelectorAll(".calc").forEach((c) => updateCalc(c));
     const seen = new Set();
     slides.forEach((slide) => {
       if (!slide.id || seen.has(slide.id)) slide.id = newId();
       seen.add(slide.id);
       slide.setAttribute("role", "tabpanel");
-      let d = 0;
-      slide.querySelectorAll("[data-reveal], .line").forEach((el) => el.style.setProperty("--d", d++));
+      stagger(slide, 0);
     });
     track.querySelectorAll(".tabs__group, .tab").forEach((t) => t.remove());
     let part = "0";
@@ -222,8 +239,11 @@
     const scope = btn.closest(".slide");
     if (!sw || !scope) return;
     sw.querySelectorAll("[data-panel]").forEach((b) => b.setAttribute("aria-selected", b === btn ? "true" : "false"));
-    scope.querySelectorAll(".qs__panel").forEach((panel) => {
-      const on = panel.id === btn.dataset.panel;
+    // A switch with data-group drives the panels of that group (data-key); a slide can hold several groups.
+    const group = sw.dataset.group;
+    const panels = group ? scope.querySelectorAll(`.qs__panel[data-group="${group}"]`) : scope.querySelectorAll(".qs__panel");
+    panels.forEach((panel) => {
+      const on = (group ? panel.dataset.key : panel.id) === btn.dataset.panel;
       if (on && !panel.classList.contains("is-current")) {
         panel.classList.remove("is-replay");
         void panel.offsetWidth; // restart the row stagger
@@ -289,8 +309,14 @@
     } else if (k === "f" || k === "F") {
       toggleFullscreen();
     } else if (k === "r" || k === "R") {
-      const other = slides[index] && slides[index].querySelector('.switch [aria-selected="false"]');
-      if (other) selectPanel(other);
+      // R moves the slide's main switch (data-hotkey, else the first) to its next option.
+      const slide = slides[index];
+      const sw = slide && (slide.querySelector(".switch[data-hotkey]") || slide.querySelector(".switch"));
+      if (sw) {
+        const btns = Array.from(sw.querySelectorAll("[data-panel]"));
+        const at = btns.findIndex((b) => b.getAttribute("aria-selected") === "true");
+        selectPanel(btns[(at + 1) % btns.length]);
+      }
     } else if (k === "e" || k === "E") {
       openEditor();
     } else if (k === "Escape") {
@@ -303,6 +329,41 @@
     if (step) return go(index + Number(step.dataset.step));
     const panelBtn = e.target.closest("[data-panel]");
     if (panelBtn) return selectPanel(panelBtn);
+    const reset = e.target.closest(".calc__reset");
+    if (reset) return resetCalc(reset.closest(".calc"));
+  });
+
+  // ---------------------------------------------------------------- hiring funnel (Channels slide)
+  // Each step is a number input; the rate between two steps and the overall line update as you type.
+  function updateCalc(calc) {
+    if (!calc) return;
+    const nums = Array.from(calc.querySelectorAll(".calc__in"), (i) => Math.max(0, Number(i.value) || 0));
+    calc.querySelectorAll(".calc__rate").forEach((r, k) => {
+      const from = nums[k];
+      const to = nums[k + 1];
+      r.textContent = from ? `${Math.round((to / from) * 100)}%` : "–";
+      r.classList.toggle("is-odd", from > 0 && to > from);
+    });
+    const sum = calc.querySelector(".calc__sum");
+    const first = nums[0];
+    const last = nums[nums.length - 1];
+    if (sum) {
+      sum.textContent =
+        first && last
+          ? `1 hire per ${Math.round(first / last).toLocaleString("en-US")} approaches (${((last / first) * 100).toFixed(1)}%)`
+          : "No hire at these numbers";
+    }
+  }
+  function resetCalc(calc) {
+    if (!calc) return;
+    const defs = (calc.dataset.defaults || "").split(",");
+    calc.querySelectorAll(".calc__in").forEach((input, k) => {
+      if (defs[k] !== undefined) input.value = defs[k];
+    });
+    updateCalc(calc);
+  }
+  deck.addEventListener("input", (e) => {
+    if (e.target.classList && e.target.classList.contains("calc__in")) updateCalc(e.target.closest(".calc"));
   });
 
   // Swipe on touch screens.
