@@ -986,7 +986,7 @@ kbd {
   margin-bottom: 8px;
 }
 
-/* ------------------------------------------------------------------ part 1: what we decide (tiles) */
+/* ------------------------------------------------------------------ part 1: what we agree (tiles in two labelled rows) */
 .tiles {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1031,6 +1031,13 @@ kbd {
 .tile__agree::before {
   content: "→ ";
   color: var(--muted);
+}
+/* a small heading over each row of tiles */
+.tiles__label {
+  margin: 0 0 10px;
+}
+.tiles + .tiles__label {
+  margin-top: clamp(22px, 4.2vh, 40px);
 }
 
 /* ------------------------------------------------------------------ part 1: pipeline and timeline (app.js draws it from data-defaults; every number is an input) */
