@@ -1561,7 +1561,7 @@ kbd {
 }
 .chan__share {
   display: grid;
-  grid-template-columns: 2.8em minmax(0, 1fr);
+  grid-template-columns: 4.4em minmax(0, 1fr);
   align-items: center;
   gap: 10px;
   margin: 0;
@@ -2492,7 +2492,7 @@ html[data-gate="open"] .gate {
     row-gap: 6px;
   }
   .chan__share {
-    grid-template-columns: 2.8em minmax(0, 160px);
+    grid-template-columns: 4.4em minmax(0, 160px);
   }
   .prob {
     grid-template-columns: 24px minmax(0, 1fr);
