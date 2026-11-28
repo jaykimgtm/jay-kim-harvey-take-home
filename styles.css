@@ -851,7 +851,7 @@ kbd {
 }
 .iq__row {
   display: grid;
-  grid-template-columns: 30px clamp(104px, 11vw, 150px) minmax(0, 1fr);
+  grid-template-columns: 30px clamp(136px, 13vw, 160px) minmax(0, 1fr);
   column-gap: clamp(12px, 1.8vw, 28px);
   align-items: baseline;
   padding: clamp(9px, 1.7vh, 15px) 0;
