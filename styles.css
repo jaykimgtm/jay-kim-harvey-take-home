@@ -375,7 +375,7 @@ body[data-part="3"] {
 /* ------------------------------------------------------------------ 01 cover */
 .cover {
   display: grid;
-  grid-template-rows: 1fr auto;
+  grid-template-rows: 1fr auto auto;
   height: 100%;
 }
 .cover__title {
@@ -419,151 +419,101 @@ body[data-part="3"] {
   margin-left: auto;
 }
 
-/* ------------------------------------------------------------------ 02 triad */
+/* ------------------------------------------------------------------ cover: the three parts, as links */
 .head {
   margin-bottom: clamp(28px, 6vh, 64px);
 }
-.triad {
+.parts {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr);
   align-items: stretch;
   gap: clamp(10px, 1.6vw, 24px);
-  margin: 0;
+  margin: 0 0 clamp(24px, 5vh, 56px);
   padding: 0;
   list-style: none;
 }
-.triad__cell {
+.parts__cell {
   display: flex;
 }
-.triad__x {
-  align-self: center;
-  font-family: var(--serif);
-  font-size: clamp(24px, 2.4vw, 34px);
-  line-height: 1;
-  color: var(--faint);
-}
-.is-active .triad__x[data-reveal] {
-  transform: none;
-}
-.triad__x[data-reveal] {
-  transform: rotate(-90deg) scale(0.6);
-}
-.card {
+.parts__link {
   position: relative;
   display: flex;
-  color: inherit;
-  text-decoration: none;
   flex-direction: column;
   width: 100%;
-  min-height: clamp(240px, 38vh, 340px);
-  padding: clamp(22px, 2.4vw, 34px);
-  border: 1px solid var(--hair);
-  border-radius: 0;
-  background: var(--surface);
-  text-align: left;
-  cursor: pointer;
-  -webkit-backdrop-filter: blur(6px);
-  backdrop-filter: blur(6px);
-  transition:
-    border-color 0.4s var(--ease),
-    background-color 0.4s var(--ease);
+  padding-top: 14px;
+  border-top: 1px solid color-mix(in srgb, var(--pc) 45%, transparent);
+  color: inherit;
+  text-decoration: none;
 }
-/* a hairline that draws across the top on hover, like the site's section rules */
-.card::before {
+/* the part colour draws across the top on hover */
+.parts__link::before {
   content: "";
   position: absolute;
   top: -1px;
-  left: -1px;
-  right: -1px;
+  left: 0;
+  right: 0;
   height: 1px;
-  background: var(--on-dark);
+  background: var(--pc);
   transform: scaleX(0);
   transform-origin: left center;
   transition: transform 0.7s var(--ease-out);
 }
-.card:hover,
-.card:focus-visible {
-  border-color: var(--hair-strong);
-  background: var(--surface-hover);
-}
-.card:hover::before,
-.card:focus-visible::before {
+.parts__link:hover::before,
+.parts__link:focus-visible::before {
   transform: scaleX(1);
 }
-.card__part {
+.parts__link:focus-visible {
+  outline: none;
+}
+.parts__part {
   font-size: 12.5px;
   font-weight: 500;
   letter-spacing: 0.04em;
-  color: var(--muted);
+  color: var(--pc);
 }
-.card__word {
-  margin-top: clamp(18px, 3.4vh, 40px);
+.parts__word {
+  margin-top: 8px;
   font-family: var(--serif);
-  font-size: clamp(30px, 3vw, 44px);
+  font-size: clamp(26px, 2.6vw, 38px);
   line-height: 1.05;
   letter-spacing: -0.02em;
   color: var(--on-dark);
 }
-.card__q {
-  margin-top: 14px;
-  font-size: clamp(15px, 1.15vw, 17.5px);
-  line-height: 1.5;
-  color: var(--on-dark-2);
+.parts__word::after {
+  content: " →";
+  display: inline-block;
+  font-size: 0.6em;
+  vertical-align: middle;
+  color: var(--pc);
+  opacity: 0;
+  transform: translateX(-4px);
+  transition:
+    opacity 0.4s var(--ease),
+    transform 0.5s var(--ease-out);
 }
-.card__go {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  margin-top: auto;
-  padding-top: 24px;
-  font-size: 13px;
-  font-weight: 500;
-  color: var(--faint);
-  transition: color 0.4s var(--ease);
+.parts__link:hover .parts__word::after,
+.parts__link:focus-visible .parts__word::after {
+  opacity: 1;
+  transform: none;
 }
-.card__arrow {
-  transition: transform 0.5s var(--ease-out);
-}
-.card:hover .card__go,
-.card:focus-visible .card__go {
-  color: var(--on-dark);
-}
-.card:hover .card__arrow,
-.card:focus-visible .card__arrow {
-  transform: translateX(4px);
-}
-
-/* ------------------------------------------------------------------ part openers */
-.part {
-  display: grid;
-  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.3fr);
-  align-items: end;
-  gap: clamp(24px, 5vw, 80px);
-}
-.part__num {
-  margin: 0;
-  font-family: var(--serif);
-  font-size: clamp(120px, 20vw, 300px);
-  font-weight: 400;
-  line-height: 0.8;
-  letter-spacing: -0.05em;
-  color: transparent;
-  -webkit-text-stroke: 1px color-mix(in srgb, var(--pc) 75%, transparent);
-}
-.part__word {
-  margin: 0;
-  font-family: var(--serif);
-  font-weight: 400;
-  font-size: clamp(56px, 8.4vw, 132px);
-  line-height: 0.98;
-  letter-spacing: -0.03em;
-}
-.part__q {
-  max-width: 30ch;
-  margin: clamp(18px, 3vh, 32px) 0 0;
-  font-size: clamp(17px, 1.6vw, 23px);
+.parts__q {
+  margin-top: 8px;
+  font-size: clamp(13.5px, 1.05vw, 15.5px);
   line-height: 1.45;
   color: var(--on-dark-2);
+}
+.parts__x {
+  align-self: center;
+  font-family: var(--serif);
+  font-size: clamp(20px, 2vw, 28px);
+  line-height: 1;
+  color: var(--faint);
+}
+.is-active .parts__x[data-reveal] {
+  transform: none;
+}
+.parts__x[data-reveal] {
+  transform: rotate(-90deg) scale(0.6);
 }
 
 /* ------------------------------------------------------------------ tabs */
@@ -811,14 +761,6 @@ kbd {
   font-weight: 500;
   letter-spacing: 0.06em;
   color: var(--muted);
-}
-.card .ic {
-  --ic-size: 30px;
-  margin-bottom: clamp(14px, 2.4vh, 26px);
-  color: var(--on-dark-2);
-}
-.card .card__part + .card__word {
-  margin-top: 6px;
 }
 
 /* ------------------------------------------------------------------ part 1: setting expectations (decisions, pool, pipeline behind inner tabs) */
@@ -1761,45 +1703,19 @@ kbd {
   content: "→ ";
   color: var(--muted);
 }
-
-/* ------------------------------------------------------------------ part 3: what they weigh */
-.weigh {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: clamp(16px, 2.2vw, 36px);
-  margin: clamp(8px, 2vh, 20px) 0 0;
-  padding: 0;
-  list-style: none;
-}
-.weigh__item {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  padding-top: 18px;
-  border-top: 1px solid var(--hair-strong);
-}
-.weigh__item .ic {
-  --ic-size: 28px;
-  margin-bottom: 10px;
-  color: var(--on-dark-2);
-}
-.weigh__name {
-  margin: 0;
-  font-family: var(--serif);
-  font-size: clamp(21px, 1.9vw, 28px);
-  line-height: 1.1;
-  letter-spacing: -0.015em;
-}
-.weigh__jp {
-  margin: 0;
-  font-size: 13px;
+.prob__jp {
+  margin-left: 6px;
+  font-family: var(--sans);
+  font-size: 12.5px;
   color: var(--muted);
 }
-.weigh__q {
-  margin: 8px 0 0;
-  font-size: clamp(14px, 1.1vw, 15.5px);
-  line-height: 1.5;
-  color: var(--on-dark-2);
+.prob__proof {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(16.5px, 1.4vw, 20px);
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  color: var(--on-dark);
   text-wrap: pretty;
 }
 
@@ -1815,20 +1731,6 @@ kbd {
   letter-spacing: 0.05em;
   white-space: nowrap;
   color: var(--pc);
-}
-.role-line {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  margin: 0 0 18px;
-  padding: 7px 14px;
-  border: 1px solid color-mix(in srgb, var(--pc) 60%, transparent);
-  font-size: clamp(13px, 1.1vw, 15px);
-  font-weight: 500;
-  color: var(--pc);
-}
-.role-line .ic {
-  --ic-size: 18px;
 }
 .head-row {
   display: flex;
@@ -1927,70 +1829,9 @@ kbd {
   opacity: 0;
 }
 
-/* ------------------------------------------------------------------ part 3: why Harvey, in four numbers */
-.sell {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: clamp(16px, 2.4vw, 40px);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.sell__item {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  padding-top: 18px;
-  border-top: 1px solid var(--hair-strong);
-}
-.sell__n {
-  margin: 0;
-  font-family: var(--serif);
-  font-size: clamp(40px, 4.4vw, 64px);
-  line-height: 1;
-  letter-spacing: -0.03em;
-}
-.sell__what {
-  margin: 0;
-  font-size: clamp(13.5px, 1.1vw, 15.5px);
-  line-height: 1.45;
-  color: var(--on-dark-2);
-  text-wrap: pretty;
-}
-.sell__tag {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  margin: auto 0 0;
-  padding-top: 6px;
-  font-size: 12px;
-  font-weight: 500;
-  letter-spacing: 0.04em;
-  color: var(--pc);
-}
-.sell__tag .ic {
-  --ic-size: 16px;
-}
-.sell__plus {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(16px, 2.4vw, 40px);
-  margin-top: clamp(22px, 4.4vh, 40px);
-}
-.sell__plus p {
-  margin: 0;
-  padding-top: 12px;
-  border-top: 1px solid var(--hair);
-  font-size: clamp(14px, 1.15vw, 16px);
-  line-height: 1.5;
-  color: var(--on-dark);
-}
-.sell__plus .label {
-  display: block;
-  margin-bottom: 6px;
-}
+/* ------------------------------------------------------------------ part 3: why Harvey (the table uses the challenges styles) */
 .sell__src {
-  margin: clamp(16px, 3vh, 26px) 0 0;
+  margin: clamp(14px, 2.6vh, 24px) 0 0;
   font-size: 11.5px;
   color: var(--faint);
 }
@@ -2405,26 +2246,13 @@ html[data-gate="open"] .gate {
   .cover__right {
     margin-left: 0;
   }
-  .triad {
+  .parts {
     grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+    margin-top: 28px;
   }
-  .triad__x {
-    justify-self: center;
-    font-size: 22px;
-  }
-  .card {
-    min-height: 0;
-  }
-  .card__word {
-    margin-top: 14px;
-  }
-  .part {
-    grid-template-columns: minmax(0, 1fr);
-    align-items: start;
-    gap: 8px;
-  }
-  .part__num {
-    font-size: clamp(96px, 28vw, 160px);
+  .parts__x {
+    display: none;
   }
   .tabs__count,
   .keys {
@@ -2443,10 +2271,6 @@ html[data-gate="open"] .gate {
   .iq__q {
     grid-column: 2;
   }
-  .sell {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .sell__plus,
   .pm {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -2477,7 +2301,6 @@ html[data-gate="open"] .gate {
     grid-template-columns: 96px minmax(0, 1fr);
   }
   .profiles,
-  .weigh,
   .bool__row {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -2498,7 +2321,8 @@ html[data-gate="open"] .gate {
     grid-template-columns: 24px minmax(0, 1fr);
     row-gap: 8px;
   }
-  .prob__do {
+  .prob__do,
+  .prob__ans {
     grid-column: 2;
   }
   .msg {
@@ -2576,7 +2400,7 @@ html[data-gate="open"] .gate {
   [data-reveal],
   .line > span,
   .rule[data-reveal],
-  .triad__x[data-reveal] {
+  .parts__x[data-reveal] {
     opacity: 1;
     transform: none;
     transition: none;
