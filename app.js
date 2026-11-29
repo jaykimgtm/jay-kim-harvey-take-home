@@ -112,8 +112,9 @@
   // (Re)reads the slides from the DOM: ids, stagger order for reveals, one tab per slide.
   function prepare() {
     slides = Array.from(deck.querySelectorAll(":scope > .slide"));
-    deck.querySelectorAll(".calc").forEach((c) => updateCalc(c));
     deck.querySelectorAll(".pipe").forEach((p) => initPipe(p));
+    deck.querySelectorAll(".radar").forEach((r) => initRadar(r));
+    deck.querySelectorAll(".roster").forEach((r) => initRoster(r));
     const seen = new Set();
     slides.forEach((slide) => {
       if (!slide.id || seen.has(slide.id)) slide.id = newId();
@@ -291,6 +292,11 @@
     const t = e.target;
     if (t && t.closest && t.closest('input, textarea, select, [contenteditable="true"], .ed-ui')) return;
     const k = e.key;
+    const ch = t && t.closest && !t.closest("a") && t.closest("[data-ch]");
+    if (ch && (k === "Enter" || k === " ")) {
+      e.preventDefault();
+      return pickChannel(ch);
+    }
     if (k === "ArrowRight" || k === "ArrowDown" || k === "PageDown" || k === " ") {
       e.preventDefault();
       go(index + 1);
@@ -313,10 +319,13 @@
       // R moves the slide's main switch (data-hotkey, else the first) to its next option.
       const slide = slides[index];
       const sw = slide && (slide.querySelector(".switch[data-hotkey]") || slide.querySelector(".switch"));
+      const radar = slide && slide.querySelector(".radar");
       if (sw) {
         const btns = Array.from(sw.querySelectorAll("[data-panel]"));
         const at = btns.findIndex((b) => b.getAttribute("aria-selected") === "true");
         selectPanel(btns[(at + 1) % btns.length]);
+      } else if (radar && radar.__r) {
+        radarSelect(radar, (radar.__r.sel + 1) % radarNames(radar).length);
       }
     } else if (k === "e" || k === "E") {
       openEditor();
@@ -330,44 +339,21 @@
     if (step) return go(index + Number(step.dataset.step));
     const panelBtn = e.target.closest("[data-panel]");
     if (panelBtn) return selectPanel(panelBtn);
-    const reset = e.target.closest(".calc__reset");
-    if (reset) return resetCalc(reset.closest(".calc"));
     const pipeBtn = e.target.closest(".pipe button");
     if (pipeBtn) return pipeClick(pipeBtn);
+    const radarBtn = e.target.closest(".radar button");
+    if (radarBtn) return radarClick(radarBtn);
+    const rosterBtn = e.target.closest(".roster button");
+    if (rosterBtn) return rosterClick(rosterBtn);
+    const ch = e.target.closest("[data-ch]");
+    if (ch && !e.target.closest("a")) return pickChannel(ch);
   });
 
-  // ---------------------------------------------------------------- hiring funnel (Channels slide)
-  // Each step is a number input; the rate between two steps and the overall line update as you type.
-  function updateCalc(calc) {
-    if (!calc) return;
-    const nums = Array.from(calc.querySelectorAll(".calc__in"), (i) => Math.max(0, Number(i.value) || 0));
-    calc.querySelectorAll(".calc__rate").forEach((r, k) => {
-      const from = nums[k];
-      const to = nums[k + 1];
-      r.textContent = from ? `${Math.round((to / from) * 100)}%` : "–";
-      r.classList.toggle("is-odd", from > 0 && to > from);
-    });
-    const sum = calc.querySelector(".calc__sum");
-    const first = nums[0];
-    const last = nums[nums.length - 1];
-    if (sum) {
-      sum.textContent =
-        first && last
-          ? `1 hire per ${Math.round(first / last).toLocaleString("en-US")} approaches (${((last / first) * 100).toFixed(1)}%)`
-          : "No hire at these numbers";
-    }
-  }
-  function resetCalc(calc) {
-    if (!calc) return;
-    const defs = (calc.dataset.defaults || "").split(",");
-    calc.querySelectorAll(".calc__in").forEach((input, k) => {
-      if (defs[k] !== undefined) input.value = defs[k];
-    });
-    updateCalc(calc);
-  }
   deck.addEventListener("input", (e) => {
-    if (e.target.classList && e.target.classList.contains("calc__in")) updateCalc(e.target.closest(".calc"));
-    else if (e.target.closest && e.target.closest(".pipe")) pipeInput(e.target);
+    if (!e.target.closest) return;
+    if (e.target.closest(".pipe")) pipeInput(e.target);
+    else if (e.target.closest(".radar")) radarInput(e.target);
+    else if (e.target.closest(".roster")) rosterInput(e.target);
   });
 
   // ---------------------------------------------------------------- pipeline and timeline (Expectations slide)
@@ -731,6 +717,363 @@
         input.select();
       }
     }
+  }
+
+
+  // ---------------------------------------------------------------- channel scores (Channels slide)
+  // A six-axis hexagon per channel, 1–99, higher is better on every axis. The channel rows (.chan__row[data-ch]) and the
+  // "when and how" items pick the channel. data-defaults holds my scores; data-saved, when present, the scores Jay
+  // published with Save, and everyone opens on those. Default puts my scores back on screen; Save after it publishes them.
+  const AX_TIP = {
+    Speed: "How fast it turns up qualified first interviews",
+    Cost: "Cost per hire, inverted: higher is cheaper (agency fees, licences, ads, events)",
+    "Niche fit": "Reaches passive, senior, bilingual enterprise sellers",
+    Intent: "How warm and interested people are when they arrive",
+    Volume: "How many people it can keep supplying",
+    "Low lift": "How little recruiter and hiring-manager time it needs",
+  };
+  const score = (v) => Math.max(1, Math.min(99, Math.round(Number(v) || 1)));
+  function radarRead(raw) {
+    try {
+      const o = raw ? JSON.parse(raw) : null;
+      if (!o || !Array.isArray(o.scores) || !o.scores.length) return null;
+      return { axes: Array.isArray(o.axes) ? o.axes.map(String) : null, scores: o.scores.map((r) => [0, 1, 2, 3, 4, 5].map((k) => score(r && r[k]))) };
+    } catch (err) {
+      return null;
+    }
+  }
+  const radarNames = (radar) =>
+    Array.from(radar.closest(".slide").querySelectorAll(".chan__row[data-ch]"), (r) => {
+      const n = r.querySelector(".chan__name");
+      return (n ? n.textContent : r.textContent).trim();
+    });
+  function initRadar(radar) {
+    if (!radar.__r) {
+      const d = radarRead(radar.dataset.defaults);
+      if (!d || !d.axes || d.axes.length !== 6) return;
+      const s = radarRead(radar.dataset.saved);
+      const state = d.scores.map((row, i) => (s && s.scores[i] ? s.scores[i] : row).slice());
+      radar.__r = {
+        axes: d.axes,
+        defaults: JSON.stringify(d.scores),
+        saved: s ? JSON.stringify(state) : null,
+        state,
+        sel: 0,
+        ghost: -1,
+        busy: false,
+        note: "",
+      };
+    }
+    renderRadar(radar);
+  }
+  // Geometry in SVG units: radius 100 around 0,0; axis k points up, then clockwise every 60 degrees.
+  const AX = (k, r) => {
+    const a = ((-90 + k * 60) * Math.PI) / 180;
+    return [Math.cos(a) * r, Math.sin(a) * r];
+  };
+  const poly = (vals) => vals.map((v, k) => AX(k, v).map((n) => n.toFixed(1)).join(",")).join(" ");
+  function renderRadar(radar) {
+    const R = radar.__r;
+    const out = radar.querySelector(".radar__out");
+    if (!R || !out) return;
+    const rings = [25, 50, 75, 100].map((r) => `<polygon class="radar__ring" points="${poly([r, r, r, r, r, r])}"/>`).join("");
+    const spokes = [0, 1, 2, 3, 4, 5].map((k) => `<line class="radar__spoke" x1="0" y1="0" x2="${AX(k, 100)[0].toFixed(1)}" y2="${AX(k, 100)[1].toFixed(1)}"/>`).join("");
+    const labels = R.axes
+      .map((name, k) => {
+        const [x, y] = AX(k, 126);
+        return `<label class="radar__ax" style="left:${(((x + 150) / 300) * 100).toFixed(2)}%;top:${(((y + 138) / 276) * 100).toFixed(2)}%" title="${esc(AX_TIP[name] || name)}"><span>${esc(name)}</span><input class="radar__in" data-k="${k}" type="number" inputmode="numeric" min="1" max="99" step="1"></label>`;
+      })
+      .join("");
+    out.innerHTML = `
+      <div class="radar__top"><p class="radar__name"></p><p class="radar__ovr"><span></span><small>avg</small></p></div>
+      <div class="radar__plot">
+        <svg viewBox="-150 -138 300 276" aria-hidden="true">${rings}${spokes}<polygon class="radar__ghost" points=""/><polygon class="radar__shape" points=""/></svg>
+        ${labels}
+      </div>
+      <p class="radar__key">My scores, 1–99, higher is better. Edit any number.</p>
+      <div class="radar__actions">
+        <button type="button" class="pipe__btn radar__save"><span class="ic ic--save" aria-hidden="true"></span>Save</button>
+        <button type="button" class="pipe__btn radar__reset"><span class="ic ic--loop" aria-hidden="true"></span>Default</button>
+        <span class="radar__status" aria-live="polite"></span>
+      </div>`;
+    drawRadar(radar);
+  }
+  function drawRadar(radar) {
+    const R = radar.__r;
+    if (!R || !radar.querySelector(".radar__shape")) return;
+    const names = radarNames(radar);
+    R.sel = Math.min(R.sel, Math.max(0, names.length - 1));
+    const vals = R.state[R.sel] || [1, 1, 1, 1, 1, 1];
+    radar.querySelector(".radar__name").textContent = names[R.sel] || "";
+    radar.querySelector(".radar__ovr span").textContent = Math.round(vals.reduce((a, b) => a + b, 0) / 6);
+    radar.querySelector(".radar__shape").setAttribute("points", poly(vals));
+    const g = R.ghost >= 0 && R.ghost !== R.sel ? R.state[R.ghost] : null;
+    radar.querySelector(".radar__ghost").setAttribute("points", g ? poly(g) : "");
+    radar.querySelectorAll(".radar__in").forEach((input) => {
+      if (document.activeElement !== input) input.value = vals[Number(input.dataset.k)];
+    });
+    const slide = radar.closest(".slide");
+    slide.querySelectorAll("[data-ch]").forEach((el) => {
+      const on = Number(el.dataset.ch) === R.sel;
+      el.classList.toggle("is-on", on);
+      if (el.classList.contains("chan__row")) el.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    const cur = JSON.stringify(R.state);
+    const published = R.saved !== null ? R.saved : R.defaults;
+    const isDefault = cur === R.defaults;
+    const isPublished = cur === published;
+    const status = radar.querySelector(".radar__status");
+    status.textContent = R.busy
+      ? "Saving…"
+      : R.note && isPublished
+        ? R.note
+        : isPublished
+          ? R.saved !== null
+            ? "Saved for everyone"
+            : "Default scores"
+          : isDefault
+            ? "Default scores, not saved"
+            : "Not saved";
+    radar.querySelector(".radar__save").disabled = R.busy || isPublished;
+    radar.querySelector(".radar__reset").disabled = R.busy || isDefault;
+  }
+  function radarSelect(radar, i) {
+    if (!radar || !radar.__r) return;
+    radar.__r.sel = i;
+    radar.__r.ghost = -1;
+    drawRadar(radar);
+  }
+  function pickChannel(el) {
+    const radar = el.closest(".slide") && el.closest(".slide").querySelector(".radar");
+    if (radar) radarSelect(radar, Number(el.dataset.ch) || 0);
+  }
+  function radarInput(el) {
+    const radar = el.closest(".radar");
+    const R = radar && radar.__r;
+    if (!R || !el.classList.contains("radar__in") || el.value === "") return;
+    R.state[R.sel][Number(el.dataset.k)] = score(el.value);
+    R.note = "";
+    drawRadar(radar);
+  }
+  async function radarSave(radar) {
+    const R = radar.__r;
+    const cur = JSON.stringify(R.state);
+    const before = radar.getAttribute("data-saved");
+    const toDefault = cur === R.defaults;
+    if (toDefault) radar.removeAttribute("data-saved");
+    else radar.setAttribute("data-saved", JSON.stringify({ scores: R.state }));
+    R.busy = true;
+    R.note = "";
+    drawRadar(radar);
+    try {
+      const ed = await loadEditor();
+      const ok = await ed.publish(`Save the channel scores (${new Date().toISOString().slice(0, 16).replace("T", " ")} UTC)`);
+      if (ok) {
+        R.saved = toDefault ? null : cur;
+        R.note = "Saved for everyone · live in about a minute";
+      } else if (before === null) radar.removeAttribute("data-saved");
+      else radar.setAttribute("data-saved", before);
+    } catch (err) {
+      if (before === null) radar.removeAttribute("data-saved");
+      else radar.setAttribute("data-saved", before);
+      R.busy = false;
+      drawRadar(radar);
+      radar.querySelector(".radar__status").textContent = `Not saved: ${err.message || err}`;
+      return;
+    }
+    R.busy = false;
+    drawRadar(radar);
+  }
+  function radarClick(btn) {
+    const radar = btn.closest(".radar");
+    const R = radar && radar.__r;
+    if (!R || R.busy) return;
+    if (btn.classList.contains("radar__save")) return radarSave(radar);
+    if (btn.classList.contains("radar__reset")) {
+      R.state = JSON.parse(R.defaults);
+      R.note = "";
+      drawRadar(radar);
+    }
+  }
+  // Hovering another channel draws its shape as a dashed outline, to compare.
+  deck.addEventListener("mouseover", (e) => {
+    const ch = e.target.closest && e.target.closest(".chan__row[data-ch]");
+    const slide = e.target.closest && e.target.closest(".slide");
+    const radar = slide && slide.querySelector(".radar");
+    if (!radar || !radar.__r) return;
+    const g = ch ? Number(ch.dataset.ch) : -1;
+    if (g !== radar.__r.ghost) {
+      radar.__r.ghost = g;
+      drawRadar(radar);
+    }
+  });
+
+  // ---------------------------------------------------------------- Harvey Enterprise AE roster (Profiles slide)
+  // One row per AE, no names: [region, joined YYYY-MM, path, last company, last role, other employers, sector,
+  // legal background Y/A/N, flags S(oftware) A(I-native) L(egal), tags IH(in-house) F(ounding)]. Filters by region and
+  // year joined; a company search counts and lists who worked there.
+  const RO_REG = { US: "US", UK: "UK & Ireland", DACH: "DACH", APAC: "APAC", CA: "Canada" };
+  const RO_SEC = {
+    saas: "Horizontal SaaS",
+    sec: "Security & privacy",
+    data: "Data & infra",
+    int: "Moved up inside Harvey",
+    ai: "AI-native",
+    legal: "Legal tech & legal",
+    fin: "Fintech & procurement",
+    big: "Big Tech",
+    other: "Other",
+  };
+  const RO_FLAGS = [
+    ["S", "Software", "Sold B2B software before Harvey"],
+    ["A", "AI-native", "Worked at an AI-first company (e.g. Hebbia, Cognition, WRITER)"],
+    ["L", "Legal", "Legal tech, legal information or law practice"],
+  ];
+  const RO_COH = { all: "All years", old: "Before 2026", new: "2026" };
+  const MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(" ");
+  const roJoined = (ym) => {
+    const m = /^(\d{4})-(\d{2})$/.exec(ym);
+    return m ? `${MONTHS[Number(m[2]) - 1]} ${m[1]}` : ym;
+  };
+  const roEmployers = (r) => [r[3], ...String(r[5] || "").split(";")].map((e) => e.trim()).filter(Boolean);
+  const roCompany = (e) => e.replace(/\s*\((?:about|from|Head|co-founder|secondee)[^)]*\)/gi, "").trim();
+  const pct = (k, n) => (n ? Math.round((k / n) * 100) : 0);
+  function initRoster(el) {
+    if (!el.__ro) {
+      let rows = [];
+      try {
+        rows = JSON.parse((el.querySelector(".roster__data") || {}).textContent || "[]");
+      } catch (err) {
+        rows = [];
+      }
+      if (!rows.length) return;
+      el.__ro = { rows, reg: "all", coh: "all", q: "" };
+    }
+    renderRoster(el);
+  }
+  function renderRoster(el) {
+    const out = el.querySelector(".roster__out");
+    if (!out || !el.__ro) return;
+    out.innerHTML = `
+      <div class="ro__bar">
+        <div class="ro__chips" data-kind="reg" role="group" aria-label="Region"></div>
+        <div class="ro__chips" data-kind="coh" role="group" aria-label="Joined Harvey"></div>
+      </div>
+      <div class="ro__grid">
+        <div class="ro__col">
+          <p class="label ro__h">Background <span>· overlap allowed</span></p>
+          <div class="ro__flags"></div>
+        </div>
+        <div class="ro__col">
+          <p class="label ro__h">Last company before the Enterprise AE seat</p>
+          <ol class="ro__secs"></ol>
+        </div>
+        <div class="ro__col ro__col--search">
+          <label class="ro__search"><span class="ic ic--search" aria-hidden="true"></span><input class="ro__q" type="search" placeholder="Type a company: Slack, OneTrust, Clio…" autocomplete="off" spellcheck="false"></label>
+          <div class="ro__hits" aria-live="polite"></div>
+        </div>
+      </div>`;
+    drawRoster(el);
+  }
+  function roFilter(rows, reg, coh) {
+    return rows.filter(
+      (r) => (reg === "all" || r[0] === reg) && (coh === "all" || (coh === "new" ? r[1] >= "2026" : r[1] < "2026"))
+    );
+  }
+  function drawRoster(el) {
+    const S = el.__ro;
+    if (!S || !el.querySelector(".ro__flags")) return;
+    const rows = roFilter(S.rows, S.reg, S.coh);
+    const n = rows.length;
+    // chips: region counts follow the year filter, year counts follow the region filter
+    const chip = (kind, key, label, count) =>
+      `<button type="button" class="ro__chip" data-kind="${kind}" data-key="${key}" aria-pressed="${S[kind] === key}">${esc(label)} <b>${count}</b></button>`;
+    el.querySelector('.ro__chips[data-kind="reg"]').innerHTML =
+      chip("reg", "all", "All regions", roFilter(S.rows, "all", S.coh).length) +
+      Object.keys(RO_REG)
+        .map((k) => chip("reg", k, RO_REG[k], roFilter(S.rows, k, S.coh).length))
+        .join("");
+    el.querySelector('.ro__chips[data-kind="coh"]').innerHTML = Object.keys(RO_COH)
+      .map((k) => chip("coh", k, RO_COH[k], roFilter(S.rows, S.reg, k).length))
+      .join("");
+    // background shares, with joined-before-2026 vs 2026 under each
+    const old = roFilter(S.rows, S.reg, "old");
+    const neu = roFilter(S.rows, S.reg, "new");
+    const share = (list, f) => list.filter((r) => r[8].includes(f)).length;
+    el.querySelector(".ro__flags").innerHTML = RO_FLAGS.map(([f, name, tip]) => {
+      const k = share(rows, f);
+      const po = old.length ? `${pct(share(old, f), old.length)}%` : "–";
+      const pn = neu.length ? `${pct(share(neu, f), neu.length)}%` : "–";
+      return `<div class="ro__flag" title="${esc(tip)}">
+          <p class="ro__flag-top"><span class="ro__flag-name">${name}</span><span class="ro__flag-pct">${pct(k, n)}%</span></p>
+          <span class="ro__bar1"><i style="width:${pct(k, n)}%"></i></span>
+          <p class="ro__flag-sub">${k} of ${n} · joined before 2026 ${po} → 2026 ${pn}</p>
+        </div>`;
+    }).join("");
+    // last company sector
+    const secs = {};
+    rows.forEach((r) => (secs[r[6]] = (secs[r[6]] || 0) + 1));
+    const top = Math.max(1, ...Object.values(secs));
+    el.querySelector(".ro__secs").innerHTML = Object.entries(secs)
+      .sort((a, b) => b[1] - a[1])
+      .map(
+        ([k, c]) =>
+          `<li class="ro__sec${k === "legal" ? " is-legal" : ""}${k === "ai" ? " is-ai" : ""}"><span class="ro__sec-name">${esc(RO_SEC[k] || k)}</span><span class="ro__bar2"><i style="width:${((c / top) * 100).toFixed(1)}%"></i></span><span class="ro__sec-n">${c}<small> · ${pct(c, n)}%</small></span></li>`
+      )
+      .join("");
+    drawHits(el, rows);
+  }
+  function drawHits(el, rows) {
+    const S = el.__ro;
+    const box = el.querySelector(".ro__hits");
+    const n = rows.length;
+    const q = S.q.trim().toLowerCase();
+    if (q.length < 2) {
+      // no search yet: the most common companies, each one a shortcut
+      const count = {};
+      rows.forEach((r) =>
+        new Set(roEmployers(r).map(roCompany).filter((c) => c !== "Harvey")).forEach((c) => (count[c] = (count[c] || 0) + 1))
+      );
+      const list = Object.entries(count)
+        .filter(([, c]) => c > 1)
+        .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+        .slice(0, 12);
+      box.innerHTML = `<p class="ro__hits-h">Most common companies, anywhere in the career</p>
+        <div class="ro__picks">${list.map(([c, k]) => `<button type="button" class="ro__pick" data-q="${esc(c)}">${esc(c)} <b>${k}</b></button>`).join("") || '<span class="ro__none">None twice in this filter.</span>'}</div>`;
+      return;
+    }
+    const hits = rows.filter((r) => roEmployers(r).some((e) => e.toLowerCase().includes(q)));
+    const mark = (t) => {
+      const i = t.toLowerCase().indexOf(q);
+      return i < 0 ? esc(t) : `${esc(t.slice(0, i))}<mark>${esc(t.slice(i, i + q.length))}</mark>${esc(t.slice(i + q.length))}`;
+    };
+    box.innerHTML = `<p class="ro__hits-h"><b>${hits.length}</b> of ${n} worked at “${esc(S.q.trim())}” · <b>${n ? ((hits.length / n) * 100).toFixed(1) : 0}%</b></p>
+      <ol class="ro__list">${hits
+        .map((r) => {
+          const last = r[3] === "Harvey" ? `${esc(r[4])} at Harvey` : `${esc(r[4])} · ${mark(r[3])}`;
+          const also = r[5] ? `<span class="ro__also">Also ${mark(r[5])}</span>` : "";
+          const tags = [r[9].includes("F") ? "founding" : "", r[9].includes("IH") ? "in-house" : ""].filter(Boolean).join(", ");
+          return `<li class="ro__hit"><span class="ro__meta">${esc(RO_REG[r[0]] || r[0])} · joined ${esc(roJoined(r[1]))}${tags ? ` · ${tags}` : ""}</span><span class="ro__last">${last}</span>${also}</li>`;
+        })
+        .join("")}</ol>${hits.length ? "" : '<p class="ro__none">No one in this filter. Try another spelling or clear the filters.</p>'}`;
+  }
+  function rosterClick(btn) {
+    const el = btn.closest(".roster");
+    const S = el && el.__ro;
+    if (!S) return;
+    if (btn.classList.contains("ro__chip")) S[btn.dataset.kind] = btn.dataset.key;
+    else if (btn.classList.contains("ro__pick")) {
+      S.q = btn.dataset.q;
+      const input = el.querySelector(".ro__q");
+      if (input) input.value = S.q;
+    } else return;
+    drawRoster(el);
+  }
+  function rosterInput(input) {
+    const el = input.closest(".roster");
+    if (!el || !el.__ro || !input.classList.contains("ro__q")) return;
+    el.__ro.q = input.value;
+    drawHits(el, roFilter(el.__ro.rows, el.__ro.reg, el.__ro.coh));
   }
 
   // Swipe on touch screens.

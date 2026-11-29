@@ -184,111 +184,127 @@
 </section>
 
 <!-- Part 2 · target profiles -->
-<section class="slide slide--profiles" id="profiles" data-tab="Profiles" data-tone="ochre" data-part="2" aria-label="Four profiles to consider">
+<section class="slide slide--profiles" id="profiles" data-tab="Profiles" data-tone="ochre" data-part="2" aria-label="Four profiles to consider, in two groups">
   <div class="slide__inner">
-    <header class="head head--tight">
-      <p class="eyebrow" data-reveal="">Part 2 · Sourcing · Profiles <span class="role-pill">Enterprise AE</span></p>
-      <h2 class="title title--m"><span class="line"><span>Four categories to consider</span></span></h2>
-      <p class="lead" data-reveal="">law firms vs. in-house could determine the target</p>
-    </header>
+    <div class="head-row">
+      <header class="head head--tight">
+        <p class="eyebrow" data-reveal="">Part 2 · Sourcing · Profiles <span class="role-pill">Enterprise AE</span></p>
+        <h2 class="title title--m"><span class="line"><span>Four categories to consider</span></span></h2>
+        <p class="lead" data-reveal="">law firms vs. in-house could determine the target</p>
+      </header>
+      <div class="switch" role="tablist" aria-label="Profiles or the Harvey roster" data-group="prof" data-reveal="">
+        <button type="button" role="tab" data-panel="cats" aria-selected="true">Profiles</button>
+        <button type="button" role="tab" data-panel="roster" aria-selected="false">Harvey EAE roster</button>
+      </div>
+    </div>
 
-    <ol class="profiles">
-      <li class="profile" data-reveal="">
-        <div class="profile__top"><span class="profile__n">A</span><span class="ic ic--briefcase" aria-hidden="true"></span></div>
-        <p class="profile__name">Enterprise AE (FSI, Healthcare, etc)</p>
-        <p class="profile__at">Salesforce · ServiceNow · Snowflake · Databricks · MongoDB</p>
-        <p class="profile__why">- Where Harvey's own AEs come from.&nbsp;&nbsp;</p><div>- Closed deals through ringi (稟議),&nbsp; Japan's multi-department sign-off.</div><p></p>
-        <p class="profile__check"><b>Check</b>Unvested stock: plan the make-whole early.</p>
-      </li>
-      <li class="profile" data-reveal="">
-        <div class="profile__top"><span class="profile__n">B</span><span class="ic ic--seed" aria-hidden="true"></span></div>
-        <p class="profile__name">Founding seller</p>
-        <p class="profile__at">Among the first sellers when a US software company opened in Japan</p>
-        <p class="profile__why">Reason:&nbsp;<br>- Has built a market from zero.</p><div>&nbsp;- Unfinished office won't scare them.</div><p></p>
-        <p class="profile__check"><b>Check</b>Often wants a leader title or future career up within the org.&nbsp;</p>
-      </li>
-      <li class="profile" data-reveal="">
-        <div class="profile__top"><span class="profile__n">C</span><span class="ic ic--scale" aria-hidden="true"></span></div>
-        <p class="profile__name">Law-firm account manager</p>
-        <p class="profile__at">Thomson Reuters · LexisNexis · Intapp</p>
-        <p class="profile__why">Knows partners at N&amp;A, AMT and TMI, the Big Five firms Harvey doesn't serve yet in Japan.</p>
-        <p class="profile__check"><b>Check</b>- Does candidate have new-logo wins and not renewals only</p>
-      </li>
-      <li class="profile" data-reveal="">
-        <div class="profile__top"><span class="profile__n">D</span><span class="ic ic--building" aria-hidden="true"></span></div>
-        <p class="profile__name">Legal-department seller</p>
-        <p class="profile__at">LegalOn · MNTSQ · DocuSign</p>
-        <p class="profile__why">Sells to general counsel at listed companies; has heard every “is AI legal advice?” objection (Art.&nbsp;72).</p>
-        <p class="profile__check"><b>Check</b>Many books are mid-market: check deal size and English.</p>
-      </li>
-    </ol>
+    <div class="qs">
+      <div class="qs__panel is-current" data-group="prof" data-key="cats" role="tabpanel" aria-label="Four profiles in two groups">
+        <div class="pgroups">
+          <div class="pgroup pgroup--saas">
+            <p class="pgroup__head" data-reveal=""><span class="pgroup__name">SaaS &amp; AI sellers</span><span class="pgroup__stat">98% of Harvey's Enterprise AEs sold software before</span></p>
+            <ol class="profiles">
+              <li class="profile" data-reveal="">
+                <div class="profile__top"><span class="profile__n">A</span><span class="ic ic--briefcase" aria-hidden="true"></span></div>
+                <p class="profile__name">Enterprise AE (FSI, Healthcare, etc)</p>
+                <p class="profile__at">Salesforce · ServiceNow · Snowflake · Databricks · MongoDB</p>
+                <p class="profile__why">- Where Harvey's own AEs come from.&nbsp;&nbsp;</p><div>- Closed deals through ringi (稟議),&nbsp; Japan's multi-department sign-off.</div><p></p>
+                <p class="profile__check"><b>Check</b>Unvested stock: plan the make-whole early.</p>
+              </li>
+              <li class="profile" data-reveal="">
+                <div class="profile__top"><span class="profile__n">B</span><span class="ic ic--seed" aria-hidden="true"></span></div>
+                <p class="profile__name">Founding seller</p>
+                <p class="profile__at">Among the first sellers when a US software company opened in Japan</p>
+                <p class="profile__why">Reason:&nbsp;<br>- Has built a market from zero.</p><div>&nbsp;- Unfinished office won't scare them.</div><p></p>
+                <p class="profile__check"><b>Check</b>Often wants a leader title or future career up within the org.&nbsp;</p>
+              </li>
+            </ol>
+          </div>
+          <div class="pgroup pgroup--legal">
+            <p class="pgroup__head" data-reveal=""><span class="pgroup__name">Legal-industry sellers</span><span class="pgroup__stat">10% of Harvey's Enterprise AEs have a legal background</span></p>
+            <ol class="profiles">
+              <li class="profile" data-reveal="">
+                <div class="profile__top"><span class="profile__n">C</span><span class="ic ic--scale" aria-hidden="true"></span></div>
+                <p class="profile__name">Law-firm account manager</p>
+                <p class="profile__at">Thomson Reuters · LexisNexis · Intapp</p>
+                <p class="profile__why">Knows partners at N&amp;A, AMT and TMI, the Big Five firms Harvey doesn't serve yet in Japan.</p>
+                <p class="profile__check"><b>Check</b>- Does candidate have new-logo wins and not renewals only</p>
+              </li>
+              <li class="profile" data-reveal="">
+                <div class="profile__top"><span class="profile__n">D</span><span class="ic ic--building" aria-hidden="true"></span></div>
+                <p class="profile__name">Legal-department seller</p>
+                <p class="profile__at">LegalOn · MNTSQ · DocuSign</p>
+                <p class="profile__why">Sells to general counsel at listed companies; has heard every “is AI legal advice?” objection (Art.&nbsp;72).</p>
+                <p class="profile__check"><b>Check</b>Many books are mid-market: check deal size and English.</p>
+              </li>
+            </ol>
+          </div>
+        </div>
 
-    <p class="foot" data-reveal=""><span class="ic ic--ban" aria-hidden="true"></span>Low Priority : anyone who changed jobs in the last 12 months.</p>
+        <p class="foot" data-reveal=""><span class="ic ic--ban" aria-hidden="true"></span>Low Priority : anyone who changed jobs in the last 12 months.</p>
+      </div>
+
+      <div class="qs__panel" data-group="prof" data-key="roster" role="tabpanel" aria-label="Harvey Enterprise AE roster" aria-hidden="true" inert="">
+        <div class="roster" data-reveal="" data-live="">
+          <script type="application/json" class="roster__data">[["US","2026-09","E","Wiz","Enterprise AE","Clumio; MongoDB; Appian; CEB (Gartner)","sec","N","S",""],["APAC","2026-04","E","BrowserStack","Enterprise AE, Large Enterprise","SciSpace; Scribe; Simplilearn","data","N","SA","F"],["US","2024-09","E","SecurityPal","Enterprise AE","LinkedIn; Amazon; Groupon","sec","N","S",""],["UK","2025-09","E","BigHand","Strategic Account Director","Thomson Reuters; LexisNexis UK; Wilmington Group","legal","Y","SL",""],["US","2025-05","E","Rapid7","Enterprise AE","Dell Technologies","sec","N","S",""],["APAC","2025-12","E","LinkedIn","Sales (role title not captured)","Outbrain","big","N","S",""],["UK","2025-01","E","OneTrust","Strategic Enterprise AE","Tableau; IBM","sec","N","S",""],["US","2026-03","E","Airtable","Strategic AE","Amplitude; Salesforce; MongoDB","saas","N","S",""],["US","2026-10","P","Harvey","Mid-Market AE (from Dec 2024)","Center (getcenter.com)","int","N","S",""],["US","2025-01","E","Sprig","Enterprise AE","UserTesting; Samsara","saas","N","S","IH"],["UK","2026-11","E","Fullstory","Enterprise AE","Forecast; Wunderkind (BounceX)","saas","N","S",""],["US","2026-01","P","Harvey","AE (from Jul 2024)","Navan","int","N","S",""],["US","2026-10","P","Harvey","Mid-Market AE (from Feb 2025)","Modern Treasury; J.P. Morgan","int","N","S",""],["US","2026-10","E","Rubrik","AE, Strategics","SHI International; Orasi Software","sec","N","S",""],["APAC","2026-01","E","Fortanix","Regional Sales Manager, ANZ","Databricks; New Relic","sec","N","S",""],["US","2026-01","E","Marfeel","Sales Director","Chartbeat; Crowdynews","saas","N","S",""],["APAC","2025-12","E","Dropbox","Head of Sales APAC","Intalock Technologies","saas","N","S",""],["US","2026-08","E","Motive","Director of Strategic Accounts","Sprinklr; Dassault Systèmes; ANSYS","other","N","S",""],["US","2026-10","C","Harvey","Majors Customer Success Manager (from Sep 2024)","Flowcode; Convoy","int","N","S",""],["CA","2026-01","E","Clio","AE, Strategic","Associate Lawyer at two Ontario firms; Barriston LLP","legal","Y","SL","IHF"],["UK","2026-05","E","Meta","Enterprise AE, Reality Labs B2B","Perion; DataStax","big","N","S",""],["US","2026-06","E","6sense","Enterprise AE","Oracle; Qubit; Ogilvy","saas","N","S",""],["US","2026-09","E","MongoDB","Senior Enterprise AE","Calabrio","data","N","S",""],["UK","2026-07","E","LinkedIn","Enterprise AE, LinkedIn Learning","Meltwater","big","N","S",""],["US","2024-07","E","Amplitude","Strategic AE, West","Pendo; Simpplr; Lob","saas","N","S",""],["CA","2026-01","E","Float","Senior Strategic AE","mmhmm","fin","N","S","F"],["US","2025-01","E","Slack","AE, Large Enterprise","Reflektive","saas","N","S",""],["UK","2026-06","E","Icertis","Account Director, EMEA Enterprise","AppLearn; Natterbox; Exponential-e","legal","A","SL",""],["DACH","2026-08","E","DocuSign","Enterprise Account Director","Zscaler; Tableau","saas","A","SL",""],["US","2025-08","E","HubSpot","EAE, Strategic Accounts","About 8.75 yrs at HubSpot","saas","N","S",""],["US","2025-02","E","Arkestro","Senior AE","Sailthru","fin","N","S",""],["DACH","2026-04","E","Splunk","Strategic Account Manager, Life Sciences","Simon-Kucher & Partners","data","N","S",""],["US","2026-02","E","Verkada","Enterprise AE / Strategic AE","","sec","N","S",""],["US","2026-03","E","Slack","Sr. AE, Strategic Enterprise","Box; Zenprise","saas","N","S",""],["UK","2026-08","E","Qualtrics","Enterprise AE","Softcat","saas","N","S",""],["CA","2026-09","E","Stealth startup","Strategic AE","Clio (about 7 yrs)","legal","Y","SL",""],["UK","2025-06","E","Slack","Regional Vice President","Google; Microsoft","saas","N","S",""],["UK","2026-01","E","Coupa","AE (Net New), Enterprise UK&I","OneTrust; ChannelAdvisor","fin","N","S",""],["US","2026-01","E","Figma","Senior Enterprise AE","LinkedIn","saas","N","S",""],["UK","2026-07","P","Harvey","GTM (from Jul 2025)","Semrush; BrightTALK","int","N","S",""],["UK","2025-07","E","Celonis","Key Account Executive","Slack; Vodafone Global Enterprise","saas","N","S",""],["US","2025-12","E","Box","Large Enterprise AE","BetterUp; Slack","saas","N","S",""],["US","2026-04","P","Harvey","Mid-Market AE (from Sep 2024)","Spring Health; Guidepoint","int","N","",""],["US","2026-07","E","Doppel","Enterprise AE","BigID; Relativity; Narvar; LinkedIn","sec","Y","SL",""],["UK","2025-06","E","Slack","Slack Enterprise AE","Koa Health; Headspace","saas","N","S",""],["US","2026-01","E","OneTrust","Strategic Sales Rep","IBM","sec","N","S",""],["US","2026-03","E","Redis","Enterprise AE","Unstract (Head of Sales); Fivetran","data","N","SA",""],["UK","2026-01","E","Handshake","Head of Sales, EMEA","Lavanda; Compass; Salesforce; Houzz","saas","N","S",""],["US","2025-12","E","Monti Coolers","Fractional Sales Leader","Looby's (co-founder); LinkedIn","other","N","S",""],["US","2026-01","E","Robin AI","Sales Director","People.ai; LivePerson","legal","Y","SAL",""],["US","2026-08","P","Harvey","Mid-Market AE (from Feb 2025)","Foursquare","int","N","S",""],["UK","2025-08","E","Segment","Senior Regional Director","","data","N","S",""],["UK","2026-06","E","Hebbia","Enterprise AE","ComplyAdvantage","ai","N","SA",""],["US","2026-09","E","Zip","Head of Global GTM, Agentic AI / Enterprise AE","","fin","N","S",""],["US","2024-11","E","Figma","Senior Enterprise AE","MURAL; Square","saas","N","S",""],["US","2025-01","E","Figma","Senior Enterprise AE","Axure; Wrike","saas","N","S",""],["US","2024-02","E","Pendo","Strategic Account Director","Dataminr; Salesforce","saas","N","S",""],["US","2025-08","E","Prosperas","SVP, Global Business Development","Argus International Group; YayPay","fin","N","S",""],["US","2026-01","P","Harvey","Mid-Market AE (from Jul 2024)","LinkedIn","int","N","S",""],["US","2024-05","E","Pendo","Strategic Account Director","Stella Connect; Grovo; Kantar","saas","N","S",""],["US","2026-08","E","Zafran Security","Regional Sales Manager","JFrog; Cribl; Splunk; Avaya","sec","N","S",""],["US","2025-03","E","Applied Intuition","Enterprise AE","Veeva Systems; Miltenyi Biotec","ai","N","SA",""],["APAC","2026-03","E","Dropbox","Head of Media & Tech Accounts","Appian","saas","N","S",""],["US","2026-06","E","Emplifi","Director of Sales, Enterprise & Strategic","Socialbakers","saas","N","S",""],["US","2026-06","E","OneTrust","Strategic AE","Sideqik; Winmo","sec","N","S",""],["US","2025-04","C","Harvey","Founding GTM, Enterprise CS (from Nov 2023)","frog; Pendo; Spredfast","int","N","S",""],["US","2026-09","E","Tessell","Enterprise Sales","LogicMonitor","data","N","S",""],["DACH","2026-01","E","OneTrust","Senior Sales Manager","","sec","N","S",""],["US","2026-04","E","Cyera","Sr. AE","Lookout; Cybereason; Forcepoint; McAfee","sec","N","S",""],["US","2024-05","E","Skyflow","Enterprise AE","Heap; Rainforest QA","sec","N","S","F"],["US","2026-01","E","Cognition (Windsurf)","Enterprise AE","Automation Anywhere","ai","N","SA",""],["US","2025-07","P","Harvey","AE (from Jun 2024)","Stripe; Asana; Knowable; Axiom","int","Y","SL",""],["US","2026-01","E","PagerDuty","Enterprise Sales","RapDev; Superblocks; Okta; Datadog","data","N","S",""],["US","2023-08","E","Latham & Watkins","Associate (attorney)","Apollo Global Management (secondee)","legal","Y","L",""],["US","2025-11","E","Check","Interim Head of Platform Sales / Enterprise AE","Stripe","fin","N","S",""],["US","2025-09","E","Yotpo","Enterprise AE / Key Accounts Director","","saas","N","S",""],["UK","2026-06","E","WRITER","Enterprise Account Manager","HashiCorp; CDW UK","ai","N","SA",""],["US","2026-04","E","Salesforce","AE, Core","Upflex; Latch; Oracle","big","N","S",""],["US","2026-04","E","monday.com","Enterprise AE","Insider Intelligence; eMarketer","saas","N","S",""],["US","2026-09","E","dbt Labs","Enterprise Sales Director","Tessell; Heap","data","N","S",""],["US","2024-11","E","Paradox (Workday)","Enterprise AE","Avo; CB Insights","saas","N","SA",""],["US","2026-07","E","Qualtrics","Senior Enterprise AE","GRAPHISOFT; Groupon","saas","N","S",""],["US","2025-01","E","Truv","Enterprise AE","Blend","fin","N","S",""],["UK","2026-06","E","monday.com","Enterprise Sales Manager","Darktrace","saas","N","S",""],["US","2024-11","E","Thoughtful AI","Founding Sales Executive","Eightfold; Deloitte Consulting","ai","N","SA",""],["US","2026-01","E","Atlan","Enterprise AE","Contentsquare; Heap","data","N","S","IH"],["US","2025-10","E","ServiceNow","Sr. AE","Alphatec Spine; E. & J. Gallo","saas","N","S",""],["US","2025-11","E","Trustero","Senior AE","ColorTokens; Mutiny; Algolia; Illumio","sec","N","S",""],["US","2025-11","E","Hive","Director, Go-to-Market","Strategy&; NetSuite","ai","N","SA",""],["US","2024-11","E","Diligent","Enterprise AE","Iron Tribe Fitness","legal","Y","SL",""],["DACH","2026-08","E","Claroty","Role title not captured","Splunk; Dell EMC","sec","N","S",""],["US","2026-07","E","Grafana Labs","Senior Enterprise AE","Twilio Segment","data","N","S",""],["US","2026-07","E","Nooks","Senior AE, Enterprise","Regal.io; SurveyMonkey","ai","N","SA",""],["CA","2026-10","E","Recharge","Enterprise Sales Director, North America","Elementum","saas","N","S","IH"],["US","2025","E","Cognition (Windsurf)","Enterprise AE","Firstbase","ai","N","SA","F"],["UK","2025-09","E","Monte Carlo","Strategic AE / Sales Lead","Braze; Segment","data","N","S",""]]</script>
+          <div class="roster__out" data-render=""></div>
+        </div>
+        <p class="foot roster__src" data-reveal="">LinkedIn, 29 Nov 2026: the 96 people with an Enterprise AE title at Harvey. Sectors are my classification. <a href="https://docs.google.com/spreadsheets/d/142qH8ZW5-LLAuHanm8oWAjiZsfj5OY6mi5uMibnxGz4/edit?gid=0#gid=0" target="_blank" rel="noopener">Roster sheet with sources</a></p>
+      </div>
+    </div>
   </div>
-  <template class="notes">Four profiles worth approaching, not a ranking. A and B are the main pool and match how Harvey hires Enterprise AEs elsewhere: enterprise software and security sellers, and founding sellers in new markets. C and D are smaller pools that bring buyer access: law-firm partners for C, general counsel for D. The intake answer on law firms versus in-house legal sets the mix. Ringi is Japan's consensus approval: a deal needs sign-off from legal, IT and the business, so a seller who has run ringi at a trading house or bank knows how long and how political these deals are. I skip anyone who changed jobs in the last 12 months: they rarely move again so soon.</template>
+  <template class="notes">Four profiles worth approaching, not a ranking. A and B are the main pool and match how Harvey hires Enterprise AEs elsewhere: enterprise software and security sellers, and founding sellers in new markets. C and D are smaller pools that bring buyer access: law-firm partners for C, general counsel for D. The intake answer on law firms versus in-house legal sets the mix. Ringi is Japan's consensus approval: a deal needs sign-off from legal, IT and the business, so a seller who has run ringi at a trading house or bank knows how long and how political these deals are. I skip anyone who changed jobs in the last 12 months: they rarely move again so soon. Two groups, not four: A and B are SaaS and AI sellers, C and D come from the legal industry. The switch, or R, opens the evidence: the 96 people with an Enterprise AE title at Harvey on LinkedIn, pulled on 29 November. 98 percent sold software before Harvey, 13 percent worked at an AI-native company, and 10 percent have a legal background. That mix barely moved between the people who joined before 2026 and the 58 who joined this year, so it is how Harvey hires, not an early accident. One exception is worth noting: in Canada, a new market with an in-house seat, two of the four came from Clio. So A and B are my default for Tokyo, and C and D move up if the target is legal buyers. Type any company to see who came from it; the sheet behind the link has the names and profiles, for anyone who wants to check.</template>
 </section>
 
 <!-- Part 2 · channels -->
-<section class="slide slide--channels" id="channels" data-tab="Channels" data-tone="ochre" data-part="2" aria-label="Most aren't looking, so I go to them">
+<section class="slide slide--channels" id="channels" data-tab="Channels" data-tone="ochre" data-part="2" aria-label="Sourcing channel options, scored">
   <div class="slide__inner">
     <header class="head head--tight">
       <p class="eyebrow" data-reveal="">Part 2 · Sourcing · Where I look <span class="role-pill">Enterprise AE</span></p>
       <h2 class="title title--m"><span class="line"><span>Sourcing Channel Options<br></span></span></h2>
     </header>
 
-    <div class="chan" role="table" aria-label="Channels, what each is for, and how much I lean on each">
-      <div class="chan__head" role="row" data-reveal="">
-        <span class="label" role="columnheader">Channel</span>
-        <span class="label" role="columnheader">What it's for</span>
-        <span class="label" role="columnheader">Weight</span>
+    <div class="chx">
+      <div class="chan" aria-label="Channels and what each is for; pick one to see its scores">
+        <div class="chan__head" data-reveal=""><span class="label">Channel</span><span class="label">What it's for</span></div>
+        <div class="chan__row" data-reveal="" data-ch="0" role="button" tabindex="0" aria-pressed="true">
+          <p class="chan__name"><span class="ic ic--search" aria-hidden="true"></span>Direct search</p>
+          <p class="chan__what">LinkedIn and BizReach, in Japanese and English.&nbsp;</p>
+        </div>
+        <div class="chan__row" data-reveal="" data-ch="1" role="button" tabindex="0" aria-pressed="false">
+          <p class="chan__name"><span class="ic ic--network" aria-hidden="true"></span>Referrals</p>
+          <p class="chan__what">Your network, our Legal Engineers, Harvey's APAC sellers.</p>
+        </div>
+        <div class="chan__row" data-reveal="" data-ch="2" role="button" tabindex="0" aria-pressed="false">
+          <p class="chan__name"><span class="ic ic--briefcase" aria-hidden="true"></span>One agency</p>
+          <p class="chan__what">Exclusive brief from our name list. Fee about 35% (¥9–12M a hire).</p>
+        </div>
+        <div class="chan__row" data-reveal="" data-ch="3" role="button" tabindex="0" aria-pressed="false">
+          <p class="chan__name"><span class="ic ic--people" aria-hidden="true"></span>Community</p>
+          <p class="chan__what">Legal-tech meetups and sales-leader circles in Tokyo. Known there before I need them.</p>
+        </div>
+        <div class="chan__row" data-reveal="" data-ch="4" role="button" tabindex="0" aria-pressed="false">
+          <p class="chan__name"><span class="ic ic--megaphone" aria-hidden="true"></span>Japanese job post</p>
+          <p class="chan__what">Careers page, LinkedIn, BizReach. So we look real when people check.</p>
+        </div>
       </div>
-      <div class="chan__row" role="row" data-reveal="" style="--w: 100%;">
-        <p class="chan__name" role="cell"><span class="ic ic--search" aria-hidden="true"></span>Direct search</p>
-        <p class="chan__what" role="cell">LinkedIn and BizReach, in Japanese and English.&nbsp;</p>
-        <p class="chan__share" role="cell"><span>Main</span><span class="chan__bar"></span></p>
-      </div>
-      <div class="chan__row" role="row" data-reveal="" style="--w: 75%;">
-        <p class="chan__name" role="cell"><span class="ic ic--network" aria-hidden="true"></span>Referrals</p>
-        <p class="chan__what" role="cell">Your network, our Legal Engineers, Harvey's APAC sellers.</p>
-        <p class="chan__share" role="cell"><span>Strong</span><span class="chan__bar"></span></p>
-      </div>
-      <div class="chan__row" role="row" data-reveal="" style="--w: 37.5%;">
-        <p class="chan__name" role="cell"><span class="ic ic--briefcase" aria-hidden="true"></span>One agency</p>
-        <p class="chan__what" role="cell">Exclusive brief from our name list. Fee about 35% (¥9–12M a hire).</p>
-        <p class="chan__share" role="cell"><span>Backup</span><span class="chan__bar"></span></p>
-      </div>
-      <div class="chan__row" role="row" data-reveal="" style="--w: 25%;">
-        <p class="chan__name" role="cell"><span class="ic ic--people" aria-hidden="true"></span>Community</p>
-        <p class="chan__what" role="cell">Legal-tech meetups and sales-leader circles in Tokyo. Known there before I need them.</p>
-        <p class="chan__share" role="cell"><span>Support</span><span class="chan__bar"></span></p>
-      </div>
-      <div class="chan__row" role="row" data-reveal="" style="--w: 12.5%;">
-        <p class="chan__name" role="cell"><span class="ic ic--megaphone" aria-hidden="true"></span>Japanese job post</p>
-        <p class="chan__what" role="cell">Careers page, LinkedIn, BizReach. So we look real when people check.</p>
-        <p class="chan__share" role="cell"><span>Light</span><span class="chan__bar"></span></p>
+      <div class="radar" data-reveal="" data-defaults="{&quot;axes&quot;:[&quot;Speed&quot;,&quot;Cost&quot;,&quot;Niche fit&quot;,&quot;Intent&quot;,&quot;Volume&quot;,&quot;Low lift&quot;],&quot;scores&quot;:[[70,75,85,50,85,35],[80,95,80,90,30,80],[75,25,75,65,60,85],[20,70,75,80,25,30],[45,90,30,75,40,50]]}">
+        <div class="radar__out" data-render="" data-live=""></div>
       </div>
     </div>
 
-    <div class="calc" data-reveal="" data-defaults="250,32,10,4,1">
-      <div class="calc__top">
-        <p class="label">One hire, worked back · edit any number</p>
-        <button type="button" class="calc__reset">Reset</button>
-      </div>
-      <div class="calc__row">
-        <label class="calc__step"><input class="calc__in" type="number" inputmode="numeric" min="0" step="1" value="250"><span class="calc__t">approaches</span></label>
-        <span class="calc__rate" data-live="">13%</span>
-        <label class="calc__step"><input class="calc__in" type="number" inputmode="numeric" min="0" step="1" value="32"><span class="calc__t">conversations</span></label>
-        <span class="calc__rate" data-live="">31%</span>
-        <label class="calc__step"><input class="calc__in" type="number" inputmode="numeric" min="0" step="1" value="10"><span class="calc__t">qualified</span></label>
-        <span class="calc__rate" data-live="">40%</span>
-        <label class="calc__step"><input class="calc__in" type="number" inputmode="numeric" min="0" step="1" value="4"><span class="calc__t">finalists</span></label>
-        <span class="calc__rate" data-live="">25%</span>
-        <label class="calc__step calc__step--end"><input class="calc__in" type="number" inputmode="numeric" min="0" step="1" value="1"><span class="calc__t">hires</span></label>
-      </div>
-      <p class="calc__sum" data-live="" aria-live="polite">1 hire per 250 approaches (0.4%)</p>
+    <div class="use">
+      <p class="label use__h" data-reveal="">When and how I use each</p>
+      <ol class="use__list">
+        <li class="use__item" data-reveal="" data-ch="0"><p class="use__name">Direct search</p><p class="use__when">Week 1, daily</p><p class="use__how">Sellers who already cover our target accounts. First message in Japanese, from me.</p></li>
+        <li class="use__item" data-reveal="" data-ch="1"><p class="use__name">Referrals</p><p class="use__when">Day 1</p><p class="use__how">Three names each from you, our Legal Engineers and APAC sellers. Every candidate: who else?</p></li>
+        <li class="use__item" data-reveal="" data-ch="2"><p class="use__name">One agency</p><p class="use__when">Week 6, if the list is thin</p><p class="use__how">One exclusive brief, if budget allows. 18% of sales and manager hires in Japan come via agencies (<a href="https://www.e-stat.go.jp/stat-search/file-download?statInfId=000040490116&amp;fileKind=4" target="_blank" rel="noopener">MHLW 2025</a>).</p></li>
+        <li class="use__item" data-reveal="" data-ch="3"><p class="use__name">Community</p><p class="use__when">Week 1; pays back on hires 2–5</p><p class="use__how">Study <a href="https://ai-legaltech.org/" target="_blank" rel="noopener">AILTA</a> and <a href="https://benpal-legal.com/community/" target="_blank" rel="noopener">BenPal</a>: rivals run them. Join <a href="https://www.accj.or.jp/sales-development" target="_blank" rel="noopener">ACCJ Sales</a>. No group for senior AEs exists: host one.</p></li>
+        <li class="use__item" data-reveal="" data-ch="4"><p class="use__name">Japanese job post</p><p class="use__when">Before the first message</p><p class="use__how">Careers page, LinkedIn, BizReach. Inbound goes into the same pipeline.</p></li>
+      </ol>
     </div>
   </div>
-  <template class="notes">Only a small share of this pool moves in any year, so most of the pipeline comes from me going to them. Direct search carries most of it: LinkedIn, BizReach and YOUTRUST, searched in both languages, and every message written by me. Referrals are next, from your network, our Legal Engineers and Harvey's APAC sellers; they reply far more often than cold messages. One specialist agency on an exclusive brief, working from our name list, so no candidate hears about this role from three agencies. The fee is about 35 percent of on-target pay, roughly 9 to 12 million yen. Community and a Japanese job post support the rest. The funnel at the bottom is live: my default is 250 personal approaches, 32 conversations, 10 qualified, 4 finalists and 1 hire. Type any number and the conversion rate between each step updates; Reset puts my defaults back. Cold scout mail in Japan gets 5 to 10 percent replies, which is why referrals matter so much.</template>
+  <template class="notes">Only a small share of this pool moves in any year, so most of the pipeline comes from me going to them. Click a channel, or press R, and the box scores it on six things, 1 to 99, higher is better on all of them: speed, cost, niche fit, intent, volume and how little of our time it takes. They are my judgment, not measured, and I can change any number live; Save publishes them for everyone and Default puts mine back. Hover another channel to compare its shape. Direct search has the reach and the fit but takes my time; referrals are the warmest and cheapest but Harvey has few people in Japan yet, so the volume is low; an agency is fast and light for us but expensive; community is slow and pays back on later hires; the job post is cheap and mostly makes us look real. Underneath is when and how I use each. Referrals and direct search start on day one, the Japanese post goes live before the first message, and the agency comes in around week six only if the shortlist is thin and the budget allows, on one exclusive brief, so no candidate hears about this role from three agencies. The fee is about 35 percent of on-target pay, roughly 9 to 12 million yen. Cold scout mail in Japan gets 5 to 10 percent replies, which is why referrals matter so much. Agencies are mainstream in Japan, not a fallback: in 2025, 14 percent of permanent full-time job changers and about 18 percent of sales staff and managers came through a private agency, per the labour ministry's survey. On community, the two legal-AI groups I found are run by competitors: BenPal is GVA TECH's lawyer community, and AILTA, the AI legal-tech association, is led by LegalOn, GVA TECH and MNTSQ, with Thomson Reuters and LexisNexis Japan as members. So I study them and go to AILTA's open roundtables, where in-house legal teams and vendor staff meet, but Harvey doesn't sponsor them; that is a call for our go-to-market leaders. For sellers, the ACCJ's sales committee is the best foreign-company network I found. I found no Tokyo group for senior enterprise sellers at all, which is the opening: if the hires repeat, a Harvey evening on how legal AI changes their accounts gives them something useful and gives me a room full of referrals.</template>
 </section>
 
 <!-- Part 2 · search strings -->
