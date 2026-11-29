@@ -124,7 +124,8 @@
   }
 
   // ------------------------------------------------------------------ unlock / setup dialog
-  // opts.publish: asked from a slide's own Save (the pipeline), so no "edit without saving" choice.
+  // Every change needs the save code: there is no "edit without saving". opts.publish: asked from a slide's own Save;
+  // opts.unlock: asked from a slide's "Unlock to edit" (the pipeline, the channel scores).
   function unlockDialog(opts = {}) {
     return new Promise(async (resolve) => {
       const sealed = await loadSealedToken();
@@ -134,9 +135,18 @@
       const submit = h("button", {
         class: "ed-btn ed-btn--solid",
         type: "submit",
-        text: opts.publish ? (sealed ? "Save for everyone" : "Set up and save") : sealed ? "Unlock editor" : "Set up and edit",
+        text: opts.publish
+          ? sealed
+            ? "Save for everyone"
+            : "Set up and save"
+          : opts.unlock
+            ? sealed
+              ? "Unlock"
+              : "Set up and unlock"
+            : sealed
+              ? "Unlock editor"
+              : "Set up and edit",
       });
-      const local = h("button", { class: "ed-btn", type: "button", text: "Edit without saving" });
       const cancel = h("button", { class: "ed-btn ed-btn--ghost", type: "button", text: "Cancel" });
       const body = sealed
         ? [
@@ -144,7 +154,9 @@
               class: "ed-modal__lead",
               text: opts.publish
                 ? "Enter the save code to publish these numbers on the live site, for everyone."
-                : "Enter the save code to edit and publish these slides.",
+                : opts.unlock
+                  ? "Enter the save code to change these numbers. Without it the slides are view-only."
+                  : "Enter the save code to edit and publish these slides.",
             }),
             h("label", { class: "ed-label", text: "Save code" }),
             code,
@@ -165,10 +177,13 @@
           ];
       const form = h("form", { class: "ed-modal__panel", novalidate: true }, [
         h("p", { class: "ed-modal__kicker", text: opts.publish ? "Save" : "Edit mode" }),
-        h("h2", { class: "ed-modal__title", text: opts.publish ? "Save for everyone" : sealed ? "Unlock the editor" : "Set up saving" }),
+        h("h2", {
+          class: "ed-modal__title",
+          text: opts.publish ? "Save for everyone" : !sealed ? "Set up saving" : opts.unlock ? "Unlock editing" : "Unlock the editor",
+        }),
         ...body,
         err,
-        h("div", { class: "ed-modal__row" }, opts.publish ? [submit, cancel] : [submit, local, cancel]),
+        h("div", { class: "ed-modal__row" }, [submit, cancel]),
       ]);
       const modal = h("div", { class: "ed-modal ed-ui", role: "dialog", "aria-modal": "true" }, form);
       document.body.append(modal);
@@ -178,7 +193,6 @@
         resolve(val);
       };
       cancel.addEventListener("click", () => done({ mode: "cancel" }));
-      local.addEventListener("click", () => done({ mode: "local" }));
       modal.addEventListener("keydown", (e) => {
         if (e.key === "Escape") done({ mode: "cancel" });
       });
@@ -590,6 +604,7 @@
       const res = await unlockDialog({ publish: true });
       if (res.mode !== "save") return false;
       token = res.token;
+      announceUnlock();
     }
     await putFile("deck.html", b64(enc.encode(deckText(cleanClone()))), message || "Edit slides on the web");
     if (ui) {
@@ -875,9 +890,12 @@
   // ------------------------------------------------------------------ open / close
   async function open() {
     if (html.classList.contains("editing")) return;
-    const res = await unlockDialog();
-    if (res.mode === "cancel") return;
-    token = res.mode === "save" ? res.token : null;
+    if (!token) {
+      const res = await unlockDialog();
+      if (res.mode !== "save") return;
+      token = res.token;
+      announceUnlock();
+    }
     html.classList.add("editing");
     buildUI();
     markEditable();
@@ -889,7 +907,7 @@
     window.addEventListener("beforeunload", onBeforeUnload);
     refreshSlidePanel();
     loop = requestAnimationFrame(frame);
-    status(token ? "Click any text to edit it." : "Editing without save access: Save downloads deck.html.");
+    status("Click any text to edit it.");
   }
   function close() {
     select(null);
@@ -907,6 +925,19 @@
     D.rebuild(D.index); // re-stagger reveals for anything added
   }
 
+  // The save code also unlocks the numbers on the slides (pipeline, channel scores): app.js listens for this.
+  function announceUnlock() {
+    deck.dispatchEvent(new CustomEvent("deck:unlock"));
+  }
+  async function unlock() {
+    if (token) return true;
+    const res = await unlockDialog({ unlock: true });
+    if (res.mode !== "save") return false;
+    token = res.token;
+    announceUnlock();
+    return true;
+  }
+
   // Round-trip check for the token sealing, callable from the console: DeckEditor.selfTest()
   async function selfTest() {
     const blob = await sealToken("1234", "dummy-value");
@@ -921,5 +952,5 @@
   }
 
   // serialize(): the deck.html text Save would write (handy for checking, or copying by hand).
-  window.DeckEditor = { open, close, selfTest, publish, serialize: () => deckText(cleanClone()) };
+  window.DeckEditor = { open, close, selfTest, publish, unlock, unlocked: () => !!token, serialize: () => deckText(cleanClone()) };
 })();

@@ -356,6 +356,31 @@
     else if (e.target.closest(".roster")) rosterInput(e.target);
   });
 
+  // ---------------------------------------------------------------- view-only until unlocked
+  // The pipeline and the channel scores can be changed only after the save code is entered (once per visit, here or
+  // in the editor). Everyone else sees them read-only.
+  let canEdit = false;
+  function lockInputs(root) {
+    root.classList.toggle("is-locked", !canEdit);
+    root.querySelectorAll("input").forEach((input) => {
+      input.readOnly = !canEdit;
+      input.tabIndex = canEdit ? 0 : -1;
+    });
+  }
+  async function unlockEditing() {
+    try {
+      const ed = await loadEditor();
+      await ed.unlock();
+    } catch (err) {
+      /* stays view-only */
+    }
+  }
+  deck.addEventListener("deck:unlock", () => {
+    canEdit = true;
+    deck.querySelectorAll(".pipe").forEach((p) => updatePipe(p));
+    deck.querySelectorAll(".radar").forEach((r) => drawRadar(r));
+  });
+
   // ---------------------------------------------------------------- pipeline and timeline (Expectations slide)
   // Phases with people and weeks. data-defaults holds my original numbers; data-saved, when present, holds the numbers
   // Jay published with Save, and everyone opens on those. The pass rate between phases, the totals and a dated timeline
@@ -466,6 +491,7 @@
             <label class="pipe__field"><span>Notice + leave</span><input class="pipe__num pipe__notice" type="number" inputmode="decimal" min="0" step="1" value="${st.notice}"><span>weeks</span></label>
           </div>
           <div class="pipe__actions">
+            <button type="button" class="pipe__btn pipe__unlock"><span class="ic ic--lock" aria-hidden="true"></span>Unlock to edit</button>
             <button type="button" class="pipe__btn pipe__save"><span class="ic ic--save" aria-hidden="true"></span>Save</button>
             <button type="button" class="pipe__btn pipe__reset"><span class="ic ic--loop" aria-hidden="true"></span>Default</button>
             <span class="pipe__status" aria-live="polite"></span>
@@ -532,9 +558,12 @@
     const published = P.saved !== null ? P.saved : P.defaults;
     const isDefault = cur === P.defaults;
     const isPublished = cur === published;
+    lockInputs(pipe);
     const status = pipe.querySelector(".pipe__status");
     if (status) {
-      status.textContent = P.busy
+      status.textContent = !canEdit
+        ? "View only"
+        : P.busy
         ? "Saving…"
         : P.note && isPublished
           ? P.note
@@ -634,7 +663,7 @@
 
   function pipeInput(el) {
     const pipe = el.closest(".pipe");
-    if (!pipe || !pipe.__pipe) return;
+    if (!pipe || !pipe.__pipe || !canEdit) return;
     const st = pipe.__pipe.state;
     const row = el.closest(".pipe__row");
     const i = row ? Number(row.dataset.i) : -1;
@@ -691,7 +720,8 @@
     const pipe = btn.closest(".pipe");
     if (!pipe || !pipe.__pipe) return;
     const P = pipe.__pipe;
-    if (P.busy) return;
+    if (btn.classList.contains("pipe__unlock")) return unlockEditing();
+    if (P.busy || !canEdit) return;
     const st = P.state;
     let focus = null;
     if (btn.classList.contains("pipe__add")) {
@@ -781,7 +811,7 @@
     const labels = R.axes
       .map((name, k) => {
         const [x, y] = AX(k, 126);
-        return `<label class="radar__ax" style="left:${(((x + 150) / 300) * 100).toFixed(2)}%;top:${(((y + 138) / 276) * 100).toFixed(2)}%" title="${esc(AX_TIP[name] || name)}"><span>${esc(name)}</span><input class="radar__in" data-k="${k}" type="number" inputmode="numeric" min="1" max="99" step="1"></label>`;
+        return `<label class="radar__ax${name === "Speed" ? " radar__ax--hot" : ""}" style="left:${(((x + 150) / 300) * 100).toFixed(2)}%;top:${(((y + 138) / 276) * 100).toFixed(2)}%" title="${esc(AX_TIP[name] || name)}"><span>${esc(name)}</span><input class="radar__in" data-k="${k}" type="number" inputmode="numeric" min="1" max="99" step="1"></label>`;
       })
       .join("");
     out.innerHTML = `
@@ -790,8 +820,9 @@
         <svg viewBox="-150 -138 300 276" aria-hidden="true">${rings}${spokes}<polygon class="radar__ghost" points=""/><polygon class="radar__shape" points=""/></svg>
         ${labels}
       </div>
-      <p class="radar__key">My scores, 1–99, higher is better. Edit any number.</p>
+      <p class="radar__key">My scores, 1–99, higher is better on every axis.</p>
       <div class="radar__actions">
+        <button type="button" class="pipe__btn radar__unlock"><span class="ic ic--lock" aria-hidden="true"></span>Unlock to edit</button>
         <button type="button" class="pipe__btn radar__save"><span class="ic ic--save" aria-hidden="true"></span>Save</button>
         <button type="button" class="pipe__btn radar__reset"><span class="ic ic--loop" aria-hidden="true"></span>Default</button>
         <span class="radar__status" aria-live="polite"></span>
@@ -822,8 +853,11 @@
     const published = R.saved !== null ? R.saved : R.defaults;
     const isDefault = cur === R.defaults;
     const isPublished = cur === published;
+    lockInputs(radar);
     const status = radar.querySelector(".radar__status");
-    status.textContent = R.busy
+    status.textContent = !canEdit
+      ? ""
+      : R.busy
       ? "Saving…"
       : R.note && isPublished
         ? R.note
@@ -850,7 +884,7 @@
   function radarInput(el) {
     const radar = el.closest(".radar");
     const R = radar && radar.__r;
-    if (!R || !el.classList.contains("radar__in") || el.value === "") return;
+    if (!R || !canEdit || !el.classList.contains("radar__in") || el.value === "") return;
     R.state[R.sel][Number(el.dataset.k)] = score(el.value);
     R.note = "";
     drawRadar(radar);
@@ -887,7 +921,9 @@
   function radarClick(btn) {
     const radar = btn.closest(".radar");
     const R = radar && radar.__r;
-    if (!R || R.busy) return;
+    if (!R) return;
+    if (btn.classList.contains("radar__unlock")) return unlockEditing();
+    if (R.busy || !canEdit) return;
     if (btn.classList.contains("radar__save")) return radarSave(radar);
     if (btn.classList.contains("radar__reset")) {
       R.state = JSON.parse(R.defaults);
