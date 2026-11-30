@@ -2409,18 +2409,204 @@ kbd {
   opacity: 0;
 }
 
-/* ------------------------------------------------------------------ part 3: why Harvey (the table uses the challenges styles) */
-.probs--sell .prob {
-  padding: clamp(6px, 1.2vh, 11px) 0;
+/* ------------------------------------------------------------------ part 3: why Harvey (pick a question on the left; its detail shows in the box) */
+.wx {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  gap: clamp(18px, 2.8vw, 44px);
+  align-items: start;
 }
-@media (min-width: 861px) {
-  .probs--sell .probs__head,
-  .probs--sell .prob {
-    grid-template-columns: 24px minmax(0, 0.8fr) minmax(0, 1.25fr);
-  }
+.wx__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--hair-strong);
 }
-.probs--sell .prob__fact {
+.wx__hint {
+  font-size: 11.5px;
+  color: var(--faint);
+}
+/* the list is a switch (one panel at a time, R steps through it), drawn as rows */
+.switch.switch--list {
+  display: block;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+}
+.is-active .switch.switch--list {
+  animation: none;
+}
+.switch--list button {
+  position: relative;
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr);
+  column-gap: 12px;
+  row-gap: 1px;
+  width: 100%;
+  padding: clamp(4px, 0.8vh, 8px) 0 clamp(4px, 0.8vh, 8px) 2px;
+  border-bottom: 1px solid var(--hair);
+  border-radius: 0;
+  text-align: left;
+  color: var(--on-dark);
+}
+.switch--list button::before {
+  content: "";
+  position: absolute;
+  left: -14px;
+  top: 22%;
+  bottom: 22%;
+  width: 2px;
+  background: var(--pc);
+  transform: scaleY(0);
+  transition: transform 0.3s var(--ease);
+}
+.switch--list button:hover {
+  background: var(--surface);
+  color: var(--on-dark);
+}
+.switch--list button[aria-selected="true"] {
+  background: transparent;
+  color: var(--on-dark);
+}
+.switch--list button[aria-selected="true"]::before {
+  transform: none;
+}
+.switch--list .ic {
+  --ic-size: 20px;
+  grid-row: 1 / span 2;
   margin-top: 2px;
+  color: var(--on-dark-2);
+  transition: color 0.25s var(--ease);
+}
+.wx__name {
+  font-family: var(--serif);
+  font-size: clamp(16px, 1.3vw, 19px);
+  font-weight: 400;
+  line-height: 1.2;
+  transition: color 0.25s var(--ease);
+}
+.wx__q {
+  font-size: 12.5px;
+  font-weight: 400;
+  line-height: 1.4;
+  color: var(--muted);
+}
+.switch--list button[aria-selected="true"] .wx__name,
+.switch--list button[aria-selected="true"] .ic {
+  color: var(--pc);
+}
+.switch--list button[aria-selected="true"] .wx__q {
+  color: var(--on-dark-2);
+}
+/* the detail box */
+.wx__detail {
+  padding: clamp(12px, 2vh, 20px) clamp(16px, 1.6vw, 24px);
+  border: 1px solid var(--hair-strong);
+  border-radius: 14px;
+  background: var(--surface);
+}
+.wx__top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 14px;
+  flex-wrap: wrap;
+}
+.wx__title {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(19px, 1.6vw, 24px);
+  line-height: 1.2;
+  color: var(--pc);
+}
+.wx__title .ic {
+  --ic-size: 20px;
+  align-self: center;
+}
+.wx__title .prob__jp {
+  margin-left: 0;
+}
+.wx__when {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: 0;
+  padding: 4px 11px;
+  border: 1px solid color-mix(in srgb, var(--pc) 55%, transparent);
+  border-radius: 999px;
+  font-size: 12.5px;
+  color: var(--on-dark);
+}
+.wx__when .wx__lab {
+  margin: 0;
+}
+.wx__ask {
+  margin: clamp(6px, 1.2vh, 10px) 0 0;
+  font-family: var(--serif);
+  font-size: clamp(15px, 1.2vw, 17px);
+  font-style: italic;
+  line-height: 1.35;
+  color: var(--on-dark-2);
+}
+.wx__sec {
+  margin-top: clamp(9px, 1.7vh, 15px);
+  padding-top: clamp(8px, 1.4vh, 12px);
+  border-top: 1px solid var(--hair);
+}
+.wx__lab {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 4px;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.wx__lab .ic {
+  --ic-size: 14px;
+}
+.wx__txt {
+  margin: 0;
+  font-size: clamp(13px, 1.04vw, 14.5px);
+  line-height: 1.5;
+  color: var(--on-dark-2);
+  text-wrap: pretty;
+}
+.wx__say {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.wx__say li {
+  position: relative;
+  padding-left: 16px;
+  font-size: clamp(13px, 1.04vw, 14.5px);
+  line-height: 1.5;
+  color: var(--on-dark);
+  text-wrap: pretty;
+}
+.wx__say li + li {
+  margin-top: 3px;
+}
+.wx__say li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 0.62em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--pc);
+}
+.wx__sec--hard .wx__lab {
+  color: #f2c25a;
 }
 .sell__src {
   margin: clamp(10px, 1.8vh, 18px) 0 0;
@@ -2934,6 +3120,12 @@ html[data-gate="open"] .gate {
   .msg__row {
     grid-template-columns: minmax(0, 1fr);
     gap: 4px;
+  }
+  .wx {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .switch--list button::before {
+    left: -8px;
   }
 }
 
