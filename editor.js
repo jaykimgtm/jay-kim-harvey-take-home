@@ -123,6 +123,19 @@
     return res.json();
   }
 
+  // Every write of deck.html goes through here. If the repo's deck.html is no longer the one this page loaded, someone
+  // saved (or deployed) since: refuse, so this tab can't silently undo their changes.
+  async function putDeck(text, message) {
+    const loaded = D.loadedSha ? await D.loadedSha : null;
+    const current = await getSha("deck.html");
+    if (loaded && current && loaded !== current) {
+      throw new Error("the live slides changed after this page was opened, so saving here would undo those changes. Reload the page, then make your change again.");
+    }
+    const res = await putFile("deck.html", b64(enc.encode(text)), message);
+    if (res && res.content && res.content.sha && D.setLoadedSha) D.setLoadedSha(res.content.sha);
+    return res;
+  }
+
   // ------------------------------------------------------------------ unlock / setup dialog
   // Every change needs the save code: there is no "edit without saving". opts.publish: asked from a slide's own Save;
   // opts.unlock: asked from a slide's "Unlock to edit" (the pipeline, the channel scores).
@@ -550,6 +563,14 @@
     clone.querySelectorAll(".switch").forEach((sw) =>
       sw.querySelectorAll("[data-panel]").forEach((b, i) => b.setAttribute("aria-selected", i === 0 ? "true" : "false"))
     );
+    clone.querySelectorAll(".switch[data-group]").forEach((sw) => {
+      const first = sw.querySelector("[data-panel]");
+      const slide = sw.closest(".slide");
+      if (!first || !slide) return;
+      slide.querySelectorAll(`[data-when^="${sw.dataset.group}:"]`).forEach((el) =>
+        el.toggleAttribute("hidden", el.dataset.when !== `${sw.dataset.group}:${first.dataset.panel}`)
+      );
+    });
     clone.querySelectorAll("[style]").forEach((el) => {
       el.style.removeProperty("--d");
       // a moved element dragged back to where it started keeps "translate: 0px"; drop it
@@ -587,7 +608,7 @@
         if (liveImgs[i]) liveImgs[i].setAttribute("src", path);
       }
       const stamp = new Date().toISOString().slice(0, 16).replace("T", " ");
-      await putFile("deck.html", b64(enc.encode(deckText(clone))), `Edit slides on the web (${stamp} UTC)`);
+      await putDeck(deckText(clone), `Edit slides on the web (${stamp} UTC)`);
       dirty = false;
       ui.save.classList.remove("is-dirty");
       status("Saved. The live site updates in about a minute.");
@@ -606,7 +627,7 @@
       token = res.token;
       announceUnlock();
     }
-    await putFile("deck.html", b64(enc.encode(deckText(cleanClone()))), message || "Edit slides on the web");
+    await putDeck(deckText(cleanClone()), message || "Edit slides on the web");
     if (ui) {
       dirty = false;
       ui.save.classList.remove("is-dirty");

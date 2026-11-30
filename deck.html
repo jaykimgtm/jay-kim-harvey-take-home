@@ -189,8 +189,9 @@
     <div class="head-row">
       <header class="head head--tight">
         <p class="eyebrow" data-reveal="">Part 2 · Sourcing · Profiles <span class="role-pill">Enterprise AE</span></p>
-        <h2 class="title title--m"><span class="line"><span>Four categories to consider</span></span></h2>
-        <p class="lead" data-reveal="">law firms vs. in-house could determine the target</p>
+        <h2 class="title title--m"><span class="line" data-when="prof:cats"><span>Four categories to consider</span></span><span class="line" data-when="prof:roster" hidden=""><span>Where Harvey's Enterprise AEs come from</span></span></h2>
+        <p class="lead" data-reveal="" data-when="prof:cats">law firms vs. in-house could determine the target</p>
+        <p class="lead" data-reveal="" data-when="prof:roster" hidden="">Almost all of them sold software before Harvey, and few came from the legal industry.</p>
       </header>
       <div class="switch" role="tablist" aria-label="Profiles or the Harvey roster" data-group="prof" data-reveal="">
         <button type="button" role="tab" data-panel="cats" aria-selected="true">Profiles</button>
@@ -267,7 +268,7 @@
     <div class="chx">
       <div class="chan" aria-label="Channels and what each is for; pick one to see its scores">
         <div class="chan__head" data-reveal=""><span class="label">Channel</span><span class="label">What it's for</span></div>
-        <div class="chan__row" data-reveal="" data-ch="0" role="button" tabindex="0" aria-pressed="false">
+        <div class="chan__row is-on" data-reveal="" data-ch="0" role="button" tabindex="0" aria-pressed="true">
           <p class="chan__name"><span class="ic ic--search" aria-hidden="true"></span>Direct search</p>
           <p class="chan__what">LinkedIn and BizReach, in Japanese and English.&nbsp;</p>
         </div>
@@ -283,7 +284,7 @@
           <p class="chan__name"><span class="ic ic--people" aria-hidden="true"></span>Community</p>
           <p class="chan__what">Legal-tech meetups and sales-leader circles in Tokyo. Known there before I need them.</p>
         </div>
-        <div class="chan__row is-on" data-reveal="" data-ch="4" role="button" tabindex="0" aria-pressed="true">
+        <div class="chan__row" data-reveal="" data-ch="4" role="button" tabindex="0" aria-pressed="false">
           <p class="chan__name"><span class="ic ic--megaphone" aria-hidden="true"></span>Japanese job post</p>
           <p class="chan__what">Careers page, LinkedIn, BizReach. So we look real when people check.</p>
         </div>
@@ -296,11 +297,11 @@
     <div class="use">
       <p class="label use__h" data-reveal="">When and how I use each</p>
       <ol class="use__list">
-        <li class="use__item" data-reveal="" data-ch="0"><p class="use__name">Direct search</p><p class="use__when">Week 1, daily</p><p class="use__how">Sellers who already cover our target accounts. First message in Japanese, from me.</p></li>
+        <li class="use__item is-on" data-reveal="" data-ch="0"><p class="use__name">Direct search</p><p class="use__when">Week 1, daily</p><p class="use__how">Sellers who already cover our target accounts. First message in Japanese, from me.</p></li>
         <li class="use__item" data-reveal="" data-ch="1"><p class="use__name">Referrals</p><p class="use__when">Day 1</p><p class="use__how">Three names each from you, our Legal Engineers and APAC sellers. Every candidate: who else?</p></li>
         <li class="use__item" data-reveal="" data-ch="2"><p class="use__name">One agency</p><p class="use__when">If the list is thin</p><p class="use__how">Use intentionally and with limit, if budget allows. <i>18% of sales and manager hires in Japan come via agencies (<a href="https://www.e-stat.go.jp/stat-search/file-download?statInfId=000040490116&amp;fileKind=4" target="_blank" rel="noopener">MHLW 2025</a>).</i></p></li>
         <li class="use__item" data-reveal="" data-ch="3"><p class="use__name">Community</p><p class="use__when">Consider Community/Events&nbsp;</p><p class="use__how">Study <a href="https://ai-legaltech.org/" target="_blank" rel="noopener">AILTA</a> and <a href="https://benpal-legal.com/community/" target="_blank" rel="noopener">BenPal</a>: rivals run them. Join <a href="https://www.accj.or.jp/sales-development" target="_blank" rel="noopener">ACCJ Sales</a>. No group for senior AEs exists: host one.</p></li>
-        <li class="use__item is-on" data-reveal="" data-ch="4"><p class="use__name">Japanese job post</p><p class="use__when">Before the first message</p><p class="use__how">Careers page, LinkedIn, BizReach. Inbound goes into the same pipeline.</p></li>
+        <li class="use__item" data-reveal="" data-ch="4"><p class="use__name">Japanese job post</p><p class="use__when">Before the first message</p><p class="use__how">Careers page, LinkedIn, BizReach. Inbound goes into the same pipeline.</p></li>
       </ol>
     </div>
   </div>
@@ -444,7 +445,7 @@
       </header>
       <div class="switch" role="tablist" aria-label="Message language" data-group="lang" data-reveal="">
         <button type="button" role="tab" data-panel="en" aria-selected="true">English</button>
-        <button type="button" role="tab" data-panel="ja" aria-selected="false">日本語 (sent)</button>
+        <button type="button" role="tab" data-panel="ja" aria-selected="false">日本語</button>
       </div>
     </div>
     <div class="switch switch--wide" role="tablist" aria-label="Profile" data-group="profile" data-hotkey="" data-reveal="">
@@ -459,27 +460,27 @@
         <div class="pm__card">
           <p class="pm__letter">A</p>
           <p class="pm__name">Enterprise seller</p>
-          <p class="pm__who">Senior AE at a US data company in Tokyo; sells to trading houses and banks. <em>Example, not a real person.</em></p>
+          <p class="pm__who">Scenario: Senior AE at a US data company in Tokyo; sells to trading houses and banks.&nbsp;<i>This is an example, not a real person.</i></p><div></div><p></p>
           <p class="label">Why they fit</p>
           <p class="pm__text">Sells to the same trading houses and banks, and has pushed deals through ringi (稟議), the multi-department sign-off Harvey's buyers use.</p>
-          <p class="label">What excites them</p>
+          <p class="label">What excites him/her</p>
           <p class="pm__text">A product their buyers already use (Mitsubishi Corp.), revenue up about 4× in a year, and USD equity in a founding seat.</p>
         </div>
         <div class="qs msg-panels">
           <div class="qs__panel msg is-current" data-group="lang" data-key="en" lang="en">
             <div class="msg__row msg__row--subject"><span class="msg__tag" lang="en">Subject</span><p class="msg__p msg__subject">Harvey's first enterprise seller in Japan</p></div>
-            <div class="msg__row"><span class="msg__tag" lang="en" title="Personal"><span class="ic ic--person" aria-hidden="true"></span><span class="msg__tagtext">Personal</span></span><p class="msg__p">Sato-san, your post on the trading-house rollout stood out: one sign-off through legal, IT and the business in five months. That's the job I'm hiring for at Harvey.</p></div>
-            <div class="msg__row"><span class="msg__tag" lang="en" title="Why Harvey"><span class="ic ic--target" aria-hidden="true"></span><span class="msg__tagtext">Why Harvey</span></span><p class="msg__p">Mitsubishi Corporation's legal team, Mori Hamada &amp; Matsumoto and Nagashima Ohno &amp; Tsunematsu already use Harvey, and our revenue has grown about 4× in a year.</p></div>
-            <div class="msg__row"><span class="msg__tag" lang="en" title="Seat, safety, pay"><span class="ic ic--shield" aria-hidden="true"></span><span class="msg__tagtext">Seat, safety, pay</span></span><p class="msg__p">You'd be our first Enterprise AE in Japan: employed by our Japanese company, reporting to our Head of Japan, with a Legal Engineer on every deal. Pay is set for Tokyo, base first.</p></div>
-            <div class="msg__row"><span class="msg__tag" lang="en" title="Small ask"><span class="ic ic--chat" aria-hidden="true"></span><span class="msg__tagtext">Small ask</span></span><p class="msg__p">Could we find 30 minutes for a casual chat with our Head of Japan? No CV needed.</p></div>
+            <div class="msg__row"><span class="msg__tag" lang="en" title="Personal"><span class="ic ic--person" aria-hidden="true"></span><span class="msg__tagtext">Personal</span></span><p class="msg__p">Hello Sato-san,<br>I saw your post on the trading-house rollout and it really stood out!<br>Getting a deal through legal, IT and the business in five months is exactly what we need at Harvey.</p></div>
+            <div class="msg__row"><span class="msg__tag" lang="en" title="Why Harvey"><span class="ic ic--target" aria-hidden="true"></span><span class="msg__tagtext">Why Harvey</span></span><p class="msg__p">Mitsubishi Corporation's legal team and two of Japan's biggest law firms, Mori Hamada &amp; Matsumoto and Nagashima Ohno &amp; Tsunematsu, already use Harvey, and our revenue has grown about 4× in a year. The trading houses and banks you know are the next ones we want to win.</p></div>
+            <div class="msg__row"><span class="msg__tag" lang="en" title="Seat, safety, pay"><span class="ic ic--shield" aria-hidden="true"></span><span class="msg__tagtext">Seat, safety, pay</span></span><p class="msg__p">You'd be our first Enterprise AE in Japan, employed by our Japanese entity and reporting to our Head of Japan. You don't need a legal background, because a Legal Engineer joins every deal. Pay is set for Tokyo with most of it in base salary, and we'd plan around any stock you'd leave behind.</p></div>
+            <div class="msg__row"><span class="msg__tag" lang="en" title="Small ask"><span class="ic ic--chat" aria-hidden="true"></span><span class="msg__tagtext">Small ask</span></span><p class="msg__p">Could we find 30 minutes for a casual chat with our Head of Japan?<br>Looking forward to your reply.</p></div>
             <div class="msg__row"><span class="msg__tag"></span><p class="msg__p msg__sign">Jay Kim · Recruiting, Harvey Japan</p></div>
           </div>
           <div class="qs__panel msg" data-group="lang" data-key="ja" lang="ja" aria-hidden="true" inert="">
             <div class="msg__row msg__row--subject"><span class="msg__tag" lang="en">Subject</span><p class="msg__p msg__subject">日本で最初のエンタープライズ営業について（Harvey）</p></div>
-            <div class="msg__row"><span class="msg__tag" lang="en" title="Personal"><span class="ic ic--person" aria-hidden="true"></span><span class="msg__tagtext">Personal</span></span><p class="msg__p">佐藤様、突然のご連絡失礼いたします。Harvey 日本の採用担当、ジェイ・キムと申します。総合商社への導入についてのご投稿を拝見しました。法務・IT・事業部門の稟議を5か月で通されたご経験は、まさに今回求めているものです。</p></div>
-            <div class="msg__row"><span class="msg__tag" lang="en" title="Why Harvey"><span class="ic ic--target" aria-hidden="true"></span><span class="msg__tagtext">Why Harvey</span></span><p class="msg__p">Harvey は三菱商事の法務部門、森・濱田松本法律事務所、長島・大野・常松法律事務所にご利用いただいており、ARR（年間経常収益）はこの1年で約4倍に伸びています。</p></div>
-            <div class="msg__row"><span class="msg__tag" lang="en" title="Seat, safety, pay"><span class="ic ic--shield" aria-hidden="true"></span><span class="msg__tagtext">Seat, safety, pay</span></span><p class="msg__p">日本で最初のエンタープライズ営業として、日本法人に所属し、日本代表の直下で、すべての案件をリーガルエンジニアと進めていただきます。報酬は固定給を軸に東京の水準で設計します。</p></div>
-            <div class="msg__row"><span class="msg__tag" lang="en" title="Small ask"><span class="ic ic--chat" aria-hidden="true"></span><span class="msg__tagtext">Small ask</span></span><p class="msg__p">まずは30分ほど、日本代表とのカジュアル面談の機会をいただけないでしょうか。職務経歴書は不要です。</p></div>
+            <div class="msg__row"><span class="msg__tag" lang="en" title="Personal"><span class="ic ic--person" aria-hidden="true"></span><span class="msg__tagtext">Personal</span></span><p class="msg__p">佐藤様<br>突然のご連絡失礼いたします。Harvey 日本採用担当のジェイ・キムと申します。<br>総合商社への導入に関するご投稿を拝見しました。法務・IT・事業部門の稟議を5か月で通されたご経験は、いま Harvey が必要としているものです。</p></div>
+            <div class="msg__row"><span class="msg__tag" lang="en" title="Why Harvey"><span class="ic ic--target" aria-hidden="true"></span><span class="msg__tagtext">Why Harvey</span></span><p class="msg__p">Harvey はすでに三菱商事の法務部門、森・濱田松本法律事務所、長島・大野・常松法律事務所でご利用いただいており、売上はこの1年で約4倍になりました。佐藤様がよくご存じの商社や銀行は、私たちが次にご提案したい企業です。</p></div>
+            <div class="msg__row"><span class="msg__tag" lang="en" title="Seat, safety, pay"><span class="ic ic--shield" aria-hidden="true"></span><span class="msg__tagtext">Seat, safety, pay</span></span><p class="msg__p">ポジションは日本で最初のエンタープライズ営業で、雇用は日本法人、日本代表の直下です。法務のご経験は必要ありません。すべての商談にリーガルエンジニアが入ります。報酬は東京の水準で固定給を中心に設計し、権利確定前の株式報酬についてもご相談いただけます。</p></div>
+            <div class="msg__row"><span class="msg__tag" lang="en" title="Small ask"><span class="ic ic--chat" aria-hidden="true"></span><span class="msg__tagtext">Small ask</span></span><p class="msg__p">まずは30分ほど、日本代表とのカジュアル面談の機会をいただけないでしょうか。<br>ご返信をお待ちしております。</p></div>
             <div class="msg__row"><span class="msg__tag"></span><p class="msg__p msg__sign">ジェイ・キム｜Harvey 日本 採用担当</p></div>
           </div>
         </div>
@@ -497,18 +498,18 @@
         <div class="qs msg-panels">
           <div class="qs__panel msg is-current" data-group="lang" data-key="en" lang="en">
             <div class="msg__row msg__row--subject"><span class="msg__tag" lang="en">Subject</span><p class="msg__p msg__subject">Build Harvey's Japan sales team from day one</p></div>
-            <div class="msg__row"><span class="msg__tag" lang="en" title="Personal"><span class="ic ic--person" aria-hidden="true"></span><span class="msg__tagtext">Personal</span></span><p class="msg__p">Tanaka-san, you were one of the first three sellers when your company opened in Tokyo. You know what building from zero takes.</p></div>
-            <div class="msg__row"><span class="msg__tag" lang="en" title="Why Harvey"><span class="ic ic--target" aria-hidden="true"></span><span class="msg__tagtext">Why Harvey</span></span><p class="msg__p">This time the start is easier: Mori Hamada &amp; Matsumoto, Nagashima Ohno &amp; Tsunematsu and Mitsubishi Corporation already use Harvey, with 3,500+ customers worldwide.</p></div>
-            <div class="msg__row"><span class="msg__tag" lang="en" title="Seat, safety, pay"><span class="ic ic--shield" aria-hidden="true"></span><span class="msg__tagtext">Seat, safety, pay</span></span><p class="msg__p">You'd be our first Enterprise AE in Japan, reporting to our Head of Japan, with a path to lead the sales team. Employed by our Japanese company; pay set for Tokyo, base first.</p></div>
-            <div class="msg__row"><span class="msg__tag" lang="en" title="Small ask"><span class="ic ic--chat" aria-hidden="true"></span><span class="msg__tagtext">Small ask</span></span><p class="msg__p">Could we find 30 minutes for a casual chat with our Head of Japan? No CV needed.</p></div>
+            <div class="msg__row"><span class="msg__tag" lang="en" title="Personal"><span class="ic ic--person" aria-hidden="true"></span><span class="msg__tagtext">Personal</span></span><p class="msg__p">Hello Tanaka-san! I can see that you were one of the first three sellers when your company opened in Tokyo, and I believe you know what building from zero takes.</p></div>
+            <div class="msg__row"><span class="msg__tag" lang="en" title="Why Harvey"><span class="ic ic--target" aria-hidden="true"></span><span class="msg__tagtext">Why Harvey</span></span><p class="msg__p">This time the start could be more exciting, because you wouldn't begin from zero.<br>Mori Hamada &amp; Matsumoto, Nagashima Ohno &amp; Tsunematsu and Mitsubishi Corporation already use Harvey, along with 3,500+ customers worldwide, and there's a $15.5B company behind the Tokyo office.</p></div>
+            <div class="msg__row"><span class="msg__tag" lang="en" title="Seat, safety, pay"><span class="ic ic--shield" aria-hidden="true"></span><span class="msg__tagtext">Seat, safety, pay</span></span><p class="msg__p">You'd be our first Enterprise AE in Japan, reporting to our Head of Japan, with a Legal Engineer beside you from day one. As the team grows, we'd want you to lead it. You'd be employed by our Japanese company, on Tokyo pay that's mostly base salary.</p></div>
+            <div class="msg__row"><span class="msg__tag" lang="en" title="Small ask"><span class="ic ic--chat" aria-hidden="true"></span><span class="msg__tagtext">Small ask</span></span><p class="msg__p">Could we find 30 minutes for a casual chat with our Head of Japan?</p></div>
             <div class="msg__row"><span class="msg__tag"></span><p class="msg__p msg__sign">Jay Kim · Recruiting, Harvey Japan</p></div>
           </div>
           <div class="qs__panel msg" data-group="lang" data-key="ja" lang="ja" aria-hidden="true" inert="">
             <div class="msg__row msg__row--subject"><span class="msg__tag" lang="en">Subject</span><p class="msg__p msg__subject">Harvey 日本の営業組織を、最初の一人から</p></div>
-            <div class="msg__row"><span class="msg__tag" lang="en" title="Personal"><span class="ic ic--person" aria-hidden="true"></span><span class="msg__tagtext">Personal</span></span><p class="msg__p">田中様、突然のご連絡失礼いたします。Harvey 日本の採用担当、ジェイ・キムと申します。現職の日本法人立ち上げ時に、最初の3名の営業のお一人だったと拝見しました。ゼロから市場をつくる難しさをご存じの方だと思います。</p></div>
-            <div class="msg__row"><span class="msg__tag" lang="en" title="Why Harvey"><span class="ic ic--target" aria-hidden="true"></span><span class="msg__tagtext">Why Harvey</span></span><p class="msg__p">今回は出発点が違います。森・濱田松本法律事務所、長島・大野・常松法律事務所、三菱商事にすでにご利用いただいており、世界の顧客は3,500社を超えています。</p></div>
-            <div class="msg__row"><span class="msg__tag" lang="en" title="Seat, safety, pay"><span class="ic ic--shield" aria-hidden="true"></span><span class="msg__tagtext">Seat, safety, pay</span></span><p class="msg__p">日本で最初のエンタープライズ営業として日本代表の直下に入り、将来は営業チームを率いていただく道もあります。雇用は日本法人、報酬は固定給を軸に東京の水準で設計します。</p></div>
-            <div class="msg__row"><span class="msg__tag" lang="en" title="Small ask"><span class="ic ic--chat" aria-hidden="true"></span><span class="msg__tagtext">Small ask</span></span><p class="msg__p">まずは30分ほど、日本代表とのカジュアル面談の機会をいただけないでしょうか。職務経歴書は不要です。</p></div>
+            <div class="msg__row"><span class="msg__tag" lang="en" title="Personal"><span class="ic ic--person" aria-hidden="true"></span><span class="msg__tagtext">Personal</span></span><p class="msg__p">田中様<br>突然のご連絡失礼いたします。Harvey 日本採用担当のジェイ・キムと申します。<br>現職の東京オフィス立ち上げ時に、最初の3名の営業のお一人だったと拝見しました。ゼロから市場をつくる大変さを、よくご存じの方だと思います。</p></div>
+            <div class="msg__row"><span class="msg__tag" lang="en" title="Why Harvey"><span class="ic ic--target" aria-hidden="true"></span><span class="msg__tagtext">Why Harvey</span></span><p class="msg__p">今回の立ち上げは、前回より面白くなるはずです。ゼロからのスタートではないからです。森・濱田松本法律事務所、長島・大野・常松法律事務所、三菱商事にすでにご利用いただいており、世界の顧客は3,500社を超えています。東京オフィスの後ろには、企業価値155億ドルの会社がついています。</p></div>
+            <div class="msg__row"><span class="msg__tag" lang="en" title="Seat, safety, pay"><span class="ic ic--shield" aria-hidden="true"></span><span class="msg__tagtext">Seat, safety, pay</span></span><p class="msg__p">日本で最初のエンタープライズ営業として日本代表の直下に入っていただき、初日からリーガルエンジニアと一緒に動けます。チームが大きくなったときには、田中様に率いていただきたいと考えています。雇用は日本法人で、報酬は東京の水準、固定給が中心です。</p></div>
+            <div class="msg__row"><span class="msg__tag" lang="en" title="Small ask"><span class="ic ic--chat" aria-hidden="true"></span><span class="msg__tagtext">Small ask</span></span><p class="msg__p">まずは30分ほど、日本代表とのカジュアル面談の機会をいただけないでしょうか。</p></div>
             <div class="msg__row"><span class="msg__tag"></span><p class="msg__p msg__sign">ジェイ・キム｜Harvey 日本 採用担当</p></div>
           </div>
         </div>
@@ -526,18 +527,18 @@
         <div class="qs msg-panels">
           <div class="qs__panel msg is-current" data-group="lang" data-key="en" lang="en">
             <div class="msg__row msg__row--subject"><span class="msg__tag" lang="en">Subject</span><p class="msg__p msg__subject">From legal research to legal AI, with the firms you know</p></div>
-            <div class="msg__row"><span class="msg__tag" lang="en" title="Personal"><span class="ic ic--person" aria-hidden="true"></span><span class="msg__tagtext">Personal</span></span><p class="msg__p">Suzuki-san, you've looked after Japan's top law firms for years. Their partners are now asking what AI can do for them.</p></div>
+            <div class="msg__row"><span class="msg__tag" lang="en" title="Personal"><span class="ic ic--person" aria-hidden="true"></span><span class="msg__tagtext">Personal</span></span><p class="msg__p">Hello Suzuki-san,<br>I can see that you've looked after Japan's top law firms for years.<br>And as you may have seen, partners are now asking what AI can do for them.</p></div>
             <div class="msg__row"><span class="msg__tag" lang="en" title="Why Harvey"><span class="ic ic--target" aria-hidden="true"></span><span class="msg__tagtext">Why Harvey</span></span><p class="msg__p">Two of the Big Five, Mori Hamada &amp; Matsumoto and Nagashima Ohno &amp; Tsunematsu, already use Harvey, as do 80% of the top 100 US firms. Legalscape now adds Japanese law.</p></div>
-            <div class="msg__row"><span class="msg__tag" lang="en" title="Seat, safety, pay"><span class="ic ic--shield" aria-hidden="true"></span><span class="msg__tagtext">Seat, safety, pay</span></span><p class="msg__p">You'd be our first Enterprise AE in Japan, winning new firms with a Japanese-qualified Legal Engineer beside you. Employed in Japan; pay set for Tokyo, base first.</p></div>
-            <div class="msg__row"><span class="msg__tag" lang="en" title="Small ask"><span class="ic ic--chat" aria-hidden="true"></span><span class="msg__tagtext">Small ask</span></span><p class="msg__p">Could we find 30 minutes for a casual chat with our Head of Japan? No CV needed.</p></div>
+            <div class="msg__row"><span class="msg__tag" lang="en" title="Seat, safety, pay"><span class="ic ic--shield" aria-hidden="true"></span><span class="msg__tagtext">Seat, safety, pay</span></span><p class="msg__p">You'd be our first Enterprise AE in Japan, winning new firms with our local Legal Engineer beside you. The partners you already know would become new business instead of renewals, and you'd be the one bringing Harvey to Japan's top firms. You'd be employed by our Japanese entity, and pay is set for Tokyo, weighted to base salary.</p></div>
+            <div class="msg__row"><span class="msg__tag" lang="en" title="Small ask"><span class="ic ic--chat" aria-hidden="true"></span><span class="msg__tagtext">Small ask</span></span><p class="msg__p">To share the excitement, could we find 30 minutes for a casual chat with our Head of Japan?</p></div>
             <div class="msg__row"><span class="msg__tag"></span><p class="msg__p msg__sign">Jay Kim · Recruiting, Harvey Japan</p></div>
           </div>
           <div class="qs__panel msg" data-group="lang" data-key="ja" lang="ja" aria-hidden="true" inert="">
             <div class="msg__row msg__row--subject"><span class="msg__tag" lang="en">Subject</span><p class="msg__p msg__subject">リーガルリサーチから、リーガルAIへ</p></div>
-            <div class="msg__row"><span class="msg__tag" lang="en" title="Personal"><span class="ic ic--person" aria-hidden="true"></span><span class="msg__tagtext">Personal</span></span><p class="msg__p">鈴木様、突然のご連絡失礼いたします。Harvey 日本の採用担当、ジェイ・キムと申します。長年、国内の大手法律事務所をご担当されていると拝見しました。いま多くのパートナーが「AIで何ができるか」を問い始めています。</p></div>
-            <div class="msg__row"><span class="msg__tag" lang="en" title="Why Harvey"><span class="ic ic--target" aria-hidden="true"></span><span class="msg__tagtext">Why Harvey</span></span><p class="msg__p">五大法律事務所のうち森・濱田松本と長島・大野・常松、そして米国上位100事務所の80%が Harvey を利用しています。Legalscape との提携で日本法のコンテンツも加わります。</p></div>
-            <div class="msg__row"><span class="msg__tag" lang="en" title="Seat, safety, pay"><span class="ic ic--shield" aria-hidden="true"></span><span class="msg__tagtext">Seat, safety, pay</span></span><p class="msg__p">日本で最初のエンタープライズ営業として、日本の弁護士資格を持つリーガルエンジニアと組み、新しい事務所を開拓していただきます。雇用は日本法人、報酬は固定給を軸に設計します。</p></div>
-            <div class="msg__row"><span class="msg__tag" lang="en" title="Small ask"><span class="ic ic--chat" aria-hidden="true"></span><span class="msg__tagtext">Small ask</span></span><p class="msg__p">まずは30分ほど、日本代表とのカジュアル面談の機会をいただけないでしょうか。職務経歴書は不要です。</p></div>
+            <div class="msg__row"><span class="msg__tag" lang="en" title="Personal"><span class="ic ic--person" aria-hidden="true"></span><span class="msg__tagtext">Personal</span></span><p class="msg__p">鈴木様<br>突然のご連絡失礼いたします。Harvey 日本採用担当のジェイ・キムと申します。<br>長年、国内の大手法律事務所をご担当されていると拝見しました。すでにお感じかもしれませんが、いま多くのパートナーが「AIで何ができるのか」を気にされています。</p></div>
+            <div class="msg__row"><span class="msg__tag" lang="en" title="Why Harvey"><span class="ic ic--target" aria-hidden="true"></span><span class="msg__tagtext">Why Harvey</span></span><p class="msg__p">五大法律事務所のうち森・濱田松本と長島・大野・常松、そして米国トップ100事務所の80%が Harvey を利用しています。Legalscape との提携で、日本法のコンテンツも加わります。</p></div>
+            <div class="msg__row"><span class="msg__tag" lang="en" title="Seat, safety, pay"><span class="ic ic--shield" aria-hidden="true"></span><span class="msg__tagtext">Seat, safety, pay</span></span><p class="msg__p">日本で最初のエンタープライズ営業として、日本のリーガルエンジニアと組んで新しい事務所を開拓していただきます。いまお付き合いのあるパートナーの方々とのお話が、更新ではなく新規のご商談になります。日本のトップ法律事務所に Harvey を広げていく役割です。雇用は日本法人で、報酬は東京の水準に合わせ、固定給を中心に設計します。</p></div>
+            <div class="msg__row"><span class="msg__tag" lang="en" title="Small ask"><span class="ic ic--chat" aria-hidden="true"></span><span class="msg__tagtext">Small ask</span></span><p class="msg__p">この面白さを直接お伝えしたく、まずは30分ほど、日本代表とのカジュアル面談の機会をいただけないでしょうか。</p></div>
             <div class="msg__row"><span class="msg__tag"></span><p class="msg__p msg__sign">ジェイ・キム｜Harvey 日本 採用担当</p></div>
           </div>
         </div>
@@ -555,23 +556,23 @@
         <div class="qs msg-panels">
           <div class="qs__panel msg is-current" data-group="lang" data-key="en" lang="en">
             <div class="msg__row msg__row--subject"><span class="msg__tag" lang="en">Subject</span><p class="msg__p msg__subject">The same general counsel, a bigger platform</p></div>
-            <div class="msg__row"><span class="msg__tag" lang="en" title="Personal"><span class="ic ic--person" aria-hidden="true"></span><span class="msg__tagtext">Personal</span></span><p class="msg__p">Takahashi-san, you've sold to the legal teams of listed companies for years, and you know their worries about AI better than most.</p></div>
-            <div class="msg__row"><span class="msg__tag" lang="en" title="Why Harvey"><span class="ic ic--target" aria-hidden="true"></span><span class="msg__tagtext">Why Harvey</span></span><p class="msg__p">Japanese companies with $1B+ in revenue spend nearly half their legal budgets outside Japan. Harvey is built for that cross-border work, and Mitsubishi Corporation's legal team uses it.</p></div>
-            <div class="msg__row"><span class="msg__tag" lang="en" title="Seat, safety, pay"><span class="ic ic--shield" aria-hidden="true"></span><span class="msg__tagtext">Seat, safety, pay</span></span><p class="msg__p">You'd be our first Enterprise AE in Japan, reporting to our Head of Japan, with a Legal Engineer on every deal. Employed in Japan; pay set for Tokyo, base first.</p></div>
-            <div class="msg__row"><span class="msg__tag" lang="en" title="Small ask"><span class="ic ic--chat" aria-hidden="true"></span><span class="msg__tagtext">Small ask</span></span><p class="msg__p">Could we find 30 minutes for a casual chat with our Head of Japan? No CV needed.</p></div>
+            <div class="msg__row"><span class="msg__tag" lang="en" title="Personal"><span class="ic ic--person" aria-hidden="true"></span><span class="msg__tagtext">Personal</span></span><p class="msg__p">Hello Takahashi-san,<br>I can see that you've sold to the legal teams of listed companies for years,<br>and that means you know their worries about AI better than most.</p></div>
+            <div class="msg__row"><span class="msg__tag" lang="en" title="Why Harvey"><span class="ic ic--target" aria-hidden="true"></span><span class="msg__tagtext">Why Harvey</span></span><p class="msg__p">Japanese companies with $1B+ in revenue spend nearly half their legal budgets outside Japan.<br>Harvey is built for that cross-border work, and Mitsubishi Corporation's legal team uses it already. You could bring the same general counsel much bigger deals.</p></div>
+            <div class="msg__row"><span class="msg__tag" lang="en" title="Seat, safety, pay"><span class="ic ic--shield" aria-hidden="true"></span><span class="msg__tagtext">Seat, safety, pay</span></span><p class="msg__p">You'd be our first Enterprise AE in Japan, reporting to our Head of Japan, with a Legal Engineer on every deal. You'd be employed in Japan as the team grows, on Tokyo pay that's mostly base salary, plus equity.</p></div>
+            <div class="msg__row"><span class="msg__tag" lang="en" title="Small ask"><span class="ic ic--chat" aria-hidden="true"></span><span class="msg__tagtext">Small ask</span></span><p class="msg__p">If this interests you, could we find 30 minutes for a casual chat with our Head of Japan?</p></div>
             <div class="msg__row"><span class="msg__tag"></span><p class="msg__p msg__sign">Jay Kim · Recruiting, Harvey Japan</p></div>
           </div>
           <div class="qs__panel msg" data-group="lang" data-key="ja" lang="ja" aria-hidden="true" inert="">
             <div class="msg__row msg__row--subject"><span class="msg__tag" lang="en">Subject</span><p class="msg__p msg__subject">同じ法務部門に、より大きなプラットフォームで</p></div>
-            <div class="msg__row"><span class="msg__tag" lang="en" title="Personal"><span class="ic ic--person" aria-hidden="true"></span><span class="msg__tagtext">Personal</span></span><p class="msg__p">高橋様、突然のご連絡失礼いたします。Harvey 日本の採用担当、ジェイ・キムと申します。長年、上場企業の法務部門に提案されてきた高橋様は、AIをめぐる法務の懸念を誰よりもご存じだと思います。</p></div>
-            <div class="msg__row"><span class="msg__tag" lang="en" title="Why Harvey"><span class="ic ic--target" aria-hidden="true"></span><span class="msg__tagtext">Why Harvey</span></span><p class="msg__p">売上10億ドルを超える日本企業は、法務予算の約半分を海外で使っています。Harvey はそのクロスボーダー業務に強く、三菱商事の法務部門にもご利用いただいています。</p></div>
-            <div class="msg__row"><span class="msg__tag" lang="en" title="Seat, safety, pay"><span class="ic ic--shield" aria-hidden="true"></span><span class="msg__tagtext">Seat, safety, pay</span></span><p class="msg__p">日本で最初のエンタープライズ営業として日本代表の直下に入り、すべての案件をリーガルエンジニアと進めていただきます。雇用は日本法人、報酬は固定給を軸に東京の水準で設計します。</p></div>
-            <div class="msg__row"><span class="msg__tag" lang="en" title="Small ask"><span class="ic ic--chat" aria-hidden="true"></span><span class="msg__tagtext">Small ask</span></span><p class="msg__p">まずは30分ほど、日本代表とのカジュアル面談の機会をいただけないでしょうか。職務経歴書は不要です。</p></div>
+            <div class="msg__row"><span class="msg__tag" lang="en" title="Personal"><span class="ic ic--person" aria-hidden="true"></span><span class="msg__tagtext">Personal</span></span><p class="msg__p">高橋様<br>突然のご連絡失礼いたします。Harvey 日本採用担当のジェイ・キムと申します。<br>長年、上場企業の法務部門にご提案されてきたと拝見しました。AIに対する法務部門の不安を、誰よりもご存じの方だと思います。</p></div>
+            <div class="msg__row"><span class="msg__tag" lang="en" title="Why Harvey"><span class="ic ic--target" aria-hidden="true"></span><span class="msg__tagtext">Why Harvey</span></span><p class="msg__p">売上10億ドルを超える日本企業は、法務予算の半分近くを海外で使っています。Harvey はそうしたクロスボーダー業務のためにつくられており、三菱商事の法務部門でもすでにご利用いただいています。同じ法務部門の方々に、ずっと大きな案件をご提案いただけます。</p></div>
+            <div class="msg__row"><span class="msg__tag" lang="en" title="Seat, safety, pay"><span class="ic ic--shield" aria-hidden="true"></span><span class="msg__tagtext">Seat, safety, pay</span></span><p class="msg__p">日本で最初のエンタープライズ営業として日本代表の直下に入り、すべての商談にリーガルエンジニアが同席します。雇用は日本法人で、チームはこれから大きくしていきます。報酬は東京の水準で固定給が中心、株式報酬もご用意しています。</p></div>
+            <div class="msg__row"><span class="msg__tag" lang="en" title="Small ask"><span class="ic ic--chat" aria-hidden="true"></span><span class="msg__tagtext">Small ask</span></span><p class="msg__p">ご興味をお持ちいただけましたら、まずは30分ほど、日本代表とのカジュアル面談の機会をいただけないでしょうか。</p></div>
             <div class="msg__row"><span class="msg__tag"></span><p class="msg__p msg__sign">ジェイ・キム｜Harvey 日本 採用担当</p></div>
           </div>
         </div>
       </div>
     </div>
   </div>
-  <template class="notes">One message per profile from the sourcing slide, switched with the buttons or the R key. Each goes out in Japanese; the English is for this review. The left side says why that profile fits the role and what would excite them; the message answers it. A, the enterprise seller: their own ringi experience, then Harvey's Japanese references and growth. B, the founding seller: they've built from zero before, and this time they start with references and a path to lead. C, the law-firm account manager: the partners they know are asking about AI, and two of the Big Five already use Harvey. D, the legal-department seller: the cross-border work their general counsel already worry about, with Mitsubishi Corporation as the reference. Every message says the same three things about the seat: first AE, a Japanese employer with Tokyo pay and base first, and a Legal Engineer on every deal. Those depend on the intake, so I don't send until they're agreed. The ask is small: a casual chat with the Head of Japan, no CV. If there's no reply, a Japanese one-pager on day 5, an intro through someone they know on day 12, then I stop.</template>
+  <template class="notes">One message per profile from the sourcing slide, switched with the buttons or the R key. Each goes out in Japanese; the English is for this review. The left side says why that profile fits the role and what would excite them; the message answers it. A, the enterprise seller: their own ringi experience, then Harvey's Japanese references and growth. B, the founding seller: they've built from zero before, and this time they start with references and a path to lead. C, the law-firm account manager: the partners they know are asking about AI, and two of the Big Five already use Harvey. D, the legal-department seller: the cross-border work their general counsel already worry about, with Mitsubishi Corporation as the reference. Each message does two jobs. It says why this seat is worth their time. For A, the trading houses and banks they already know are Harvey's next accounts; for B, a second market build that doesn't start from zero, with a path to lead the team; for C, the partners they know turn into new business instead of renewals; for D, the same general counsel with much bigger, cross-border deals. And it answers what a senior seller in Japan weighs first. Is it safe? A Japanese employer, a Head of Japan they report to, and for B the $15.5B company behind the office. Is the pay real? Tokyo pay, mostly base salary, and for A the stock they would leave behind. Will they be on their own? A Legal Engineer on deals, which for A also means they don't need a legal background. The ask is small, 30 minutes with the Head of Japan, because senior people want to meet the decision-maker. In Japanese a カジュアル面談 already means no CV and no commitment. The seat, pay and Legal Engineer lines depend on the intake, so I don't send until they're agreed.</template>
 </section>

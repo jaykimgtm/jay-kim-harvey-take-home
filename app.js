@@ -120,6 +120,10 @@
       if (!slide.id || seen.has(slide.id)) slide.id = newId();
       seen.add(slide.id);
       slide.setAttribute("role", "tabpanel");
+      slide.querySelectorAll(".switch[data-group]").forEach((sw) => {
+        const on = sw.querySelector('[data-panel][aria-selected="true"]') || sw.querySelector("[data-panel]");
+        if (on) applyWhen(slide, sw.dataset.group, on.dataset.panel);
+      });
       stagger(slide, 0);
     });
     track.querySelectorAll(".tabs__group, .tab").forEach((t) => t.remove());
@@ -235,6 +239,13 @@
     else document.documentElement.requestFullscreen && document.documentElement.requestFullscreen();
   }
 
+  // Elements marked data-when="group:key" show only while that switch option is selected (the Profiles title).
+  function applyWhen(scope, group, key) {
+    scope.querySelectorAll(`[data-when^="${group}:"]`).forEach((el) => {
+      el.hidden = el.dataset.when !== `${group}:${key}`;
+    });
+  }
+
   // Panel switch (role on the questions slide, language on the message slide): one panel at a time; R toggles it.
   function selectPanel(btn) {
     const sw = btn.closest(".switch");
@@ -243,6 +254,7 @@
     sw.querySelectorAll("[data-panel]").forEach((b) => b.setAttribute("aria-selected", b === btn ? "true" : "false"));
     // A switch with data-group drives the panels of that group (data-key); a slide can hold several groups.
     const group = sw.dataset.group;
+    if (group) applyWhen(scope, group, btn.dataset.panel);
     const panels = group ? scope.querySelectorAll(`.qs__panel[data-group="${group}"]`) : scope.querySelectorAll(".qs__panel");
     panels.forEach((panel) => {
       const on = (group ? panel.dataset.key : panel.id) === btn.dataset.panel;
@@ -1156,6 +1168,12 @@
     rebuild,
     newId,
     selectPanel,
+    get loadedSha() {
+      return loadedSha;
+    },
+    setLoadedSha(sha) {
+      loadedSha = Promise.resolve(sha);
+    },
   };
 
   // ---------------------------------------------------------------- start
@@ -1176,11 +1194,26 @@
     setTimeout(() => keys && keys.classList.add("is-hidden"), 6000);
   }
 
+  // The git blob SHA of the deck.html this page loaded. The editor compares it with the repo before every save, so a
+  // tab opened before someone else's save can't overwrite that save.
+  let loadedSha = null;
+  async function gitBlobSha(text) {
+    const body = new TextEncoder().encode(text);
+    const head = new TextEncoder().encode(`blob ${body.length}\0`);
+    const all = new Uint8Array(head.length + body.length);
+    all.set(head);
+    all.set(body, head.length);
+    const buf = await crypto.subtle.digest("SHA-1", all);
+    return Array.from(new Uint8Array(buf), (b) => b.toString(16).padStart(2, "0")).join("");
+  }
+
   async function loadDeck() {
     try {
       const res = await fetch(`deck.html?t=${Date.now()}`, { cache: "no-store" });
       if (!res.ok) throw new Error(String(res.status));
-      deck.innerHTML = await res.text();
+      const text = await res.text();
+      loadedSha = gitBlobSha(text).catch(() => null);
+      deck.innerHTML = text;
     } catch (err) {
       deck.innerHTML =
         '<section class="slide" data-tab="Error" data-tone="smoke"><div class="slide__inner">' +
