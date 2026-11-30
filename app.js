@@ -452,6 +452,7 @@
   const JAPAN = [
     [11, 5, 11, "Bonus"],
     [11, 29, 6, "New Year"],
+    [0, 25, 7, "US FY end"],
     [2, 25, 7, "FY end"],
     [3, 29, 7, "Golden Week"],
     [5, 25, 16, "Bonus"],

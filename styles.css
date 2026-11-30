@@ -2410,8 +2410,20 @@ kbd {
 }
 
 /* ------------------------------------------------------------------ part 3: why Harvey (the table uses the challenges styles) */
+.probs--sell .prob {
+  padding: clamp(6px, 1.2vh, 11px) 0;
+}
+@media (min-width: 861px) {
+  .probs--sell .probs__head,
+  .probs--sell .prob {
+    grid-template-columns: 24px minmax(0, 0.8fr) minmax(0, 1.25fr);
+  }
+}
+.probs--sell .prob__fact {
+  margin-top: 2px;
+}
 .sell__src {
-  margin: clamp(14px, 2.6vh, 24px) 0 0;
+  margin: clamp(10px, 1.8vh, 18px) 0 0;
   font-size: 11.5px;
   color: var(--faint);
 }
