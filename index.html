@@ -10,7 +10,7 @@
   <meta name="description" content="Take-home exercise review for Harvey Tokyo: intake, sourcing and outreach for the first Japan go-to-market hires.">
   <link rel="preload" href="fonts/source-serif-4.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=27">
+  <link rel="stylesheet" href="styles.css?v=28">
   <!--
     Access gate: a door, not a vault (the repo is public, so the page source is readable by anyone who looks).
     Only SHA-256("jay-kim-harvey-take-home:" + code) lives here, never the code. To change the code, put the new
@@ -79,8 +79,68 @@
     <p class="notes-panel__body"></p>
   </aside>
 
+
+  <!-- The take-home brief, word for word. A part label in the tab bar opens it with that part marked. -->
+  <dialog class="brief" id="brief" aria-labelledby="brief-title">
+    <div class="brief__panel">
+      <div class="brief__top">
+        <div>
+          <p class="brief__kicker">Take-home assignment</p>
+          <h2 class="brief__title" id="brief-title">The brief</h2>
+        </div>
+        <button type="button" class="brief__close" aria-label="Close the brief">×</button>
+      </div>
+
+      <section class="brief__sec" data-part="0">
+        <h3 class="brief__h">Background</h3>
+        <p class="brief__in"></p>
+        <p>Harvey has just opened its Tokyo office. You are the first recruiter on the ground in Japan. The Tokyo office will host a mix of go-to-market roles (sales, customer success, partnerships) and corporate functions (for example, finance or people) over time. It is an exciting and fast-moving environment, but much of the local infrastructure is still being built.</p>
+        <p>Your hiring manager, the Head of Japan (based in Tokyo), has just sent you the following Slack message:</p>
+        <blockquote>“Hey, I need to hire two people urgently. First, a Customer Success Manager to manage some of our largest Japan accounts. Second, I’m also hoping to hire our first Account Executive in Japan focused on enterprise customers. Can you get these moving ASAP?”</blockquote>
+      </section>
+
+      <section class="brief__sec" data-part="1">
+        <h3 class="brief__h">Part 1 — Intake &amp; Expectation Setting</h3>
+        <p class="brief__in"></p>
+        <p>Prep for your intake by:</p>
+        <ul>
+          <li>Identifying the 3–5 questions you would need answered before you can begin sourcing effectively for each role.</li>
+          <li>Flagging any Japan-specific considerations you’d want to surface upfront (for example, notice periods, language expectations, regulatory nuances, or common background patterns).</li>
+        </ul>
+      </section>
+
+      <section class="brief__sec" data-part="2">
+        <h3 class="brief__h">Part 2 — Sourcing Strategy</h3>
+        <p class="brief__in"></p>
+        <p>For one of the two roles — either:</p>
+        <ul>
+          <li>an Account Executive in Japan, or</li>
+          <li>a Customer Success Manager in Japan</li>
+        </ul>
+        <p>outline your sourcing approach:</p>
+        <ul>
+          <li>Where would you look for candidates (job boards, LinkedIn, community channels, referrals, local networks, agencies)?</li>
+          <li>What Boolean search strings or profile criteria would you use to build initial pipeline?</li>
+          <li>What sourcing challenges would you anticipate for this role in Japan, and how would you address them?</li>
+          <li>Identify 3–5 target candidate profiles you would prioritize outreach to, and briefly explain why.</li>
+        </ul>
+      </section>
+
+      <section class="brief__sec" data-part="3">
+        <h3 class="brief__h">Part 3 — Candidate Outreach</h3>
+        <p class="brief__in"></p>
+        <p>Draft a brief outreach message (LinkedIn InMail or email) for one of the roles. The message should:</p>
+        <ul>
+          <li>Be personalized and specific, not a generic recruiter blast.</li>
+          <li>Clearly articulate why Harvey is an interesting opportunity for this candidate.</li>
+          <li>Reflect an understanding of what a senior GTM or G&amp;A professional in Japan might care about when evaluating a move.</li>
+        </ul>
+      </section>
+    </div>
+  </dialog>
+
   <p class="keys" aria-hidden="true"><kbd>←</kbd><kbd>→</kbd> move <span>·</span> <kbd>1</kbd>–<kbd>9</kbd> jump <span>·</span> <kbd>N</kbd> notes <span>·</span> <kbd>F</kbd> full screen</p>
 
-  <script src="app.js?v=27" defer></script>
+  <script src="app.js?v=28" defer></script>
 </body>
 </html>

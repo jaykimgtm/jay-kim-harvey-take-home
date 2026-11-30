@@ -570,6 +570,168 @@ body[data-part="3"] {
 .tabs__group.is-current .tabs__part {
   opacity: 1;
 }
+button.tabs__part {
+  padding: 4px 6px;
+  margin: -4px -6px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  font-family: var(--sans);
+  cursor: pointer;
+}
+button.tabs__part:hover {
+  opacity: 1;
+  background: color-mix(in srgb, var(--gc) 14%, transparent);
+}
+
+/* ------------------------------------------------------------------ the brief, opened from a part label */
+.brief {
+  width: min(720px, calc(100vw - 32px));
+  max-width: none;
+  max-height: min(84vh, 780px);
+  padding: 0;
+  border: 1px solid var(--hair-strong);
+  border-radius: 14px;
+  background: rgba(15, 14, 13, 0.97);
+  color: var(--on-dark);
+  overflow: hidden;
+}
+.brief::backdrop {
+  background: rgba(8, 8, 7, 0.6);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+}
+.brief__panel {
+  max-height: min(84vh, 780px);
+  padding: 22px clamp(18px, 3vw, 32px) 26px;
+  overflow-y: auto;
+}
+.brief__top {
+  position: sticky;
+  top: -22px;
+  z-index: 1;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin: -22px calc(-1 * clamp(18px, 3vw, 32px)) 14px;
+  padding: 22px clamp(18px, 3vw, 32px) 12px;
+  border-bottom: 1px solid var(--hair);
+  background: rgba(15, 14, 13, 0.97);
+}
+.brief__kicker {
+  margin: 0 0 4px;
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+.brief__title {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(22px, 2vw, 28px);
+  font-weight: 400;
+  line-height: 1.15;
+}
+.brief__close {
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--hair-strong);
+  border-radius: 999px;
+  background: transparent;
+  font-size: 20px;
+  line-height: 1;
+  color: var(--on-dark-2);
+  cursor: pointer;
+}
+.brief__close:hover {
+  border-color: var(--on-dark);
+  color: var(--on-dark);
+}
+.brief__sec {
+  --sc: var(--p0);
+  margin: 0 0 10px;
+  padding: 12px 16px 12px 18px;
+  border-left: 2px solid transparent;
+  border-radius: 0 10px 10px 0;
+  opacity: 0.42;
+  transition:
+    opacity 0.3s var(--ease),
+    background 0.3s var(--ease);
+}
+.brief__sec[data-part="1"] {
+  --sc: var(--p1);
+}
+.brief__sec[data-part="2"] {
+  --sc: var(--p2);
+}
+.brief__sec[data-part="3"] {
+  --sc: var(--p3);
+}
+.brief__sec.is-marked {
+  border-left-color: var(--sc);
+  background: color-mix(in srgb, var(--sc) 9%, transparent);
+  opacity: 1;
+}
+.brief__h {
+  margin: 0 0 8px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: var(--on-dark-2);
+}
+.brief__sec.is-marked .brief__h {
+  color: var(--sc);
+}
+.brief__sec p,
+.brief__sec li,
+.brief__sec blockquote {
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: var(--on-dark-2);
+}
+.brief__sec p {
+  margin: 0 0 8px;
+}
+.brief__sec ul {
+  margin: 0 0 8px;
+  padding-left: 20px;
+}
+.brief__sec li {
+  margin: 0 0 4px;
+}
+.brief__sec blockquote {
+  margin: 4px 0 4px;
+  padding: 8px 14px;
+  border-left: 1px solid var(--hair-strong);
+  font-family: var(--serif);
+  font-style: italic;
+  color: var(--on-dark);
+}
+.brief__in:empty {
+  display: none;
+}
+.brief__in {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 10px !important;
+  font-size: 12px !important;
+  color: var(--muted) !important;
+}
+.brief__in button {
+  padding: 4px 10px;
+  border: 1px solid color-mix(in srgb, var(--sc) 55%, transparent);
+  border-radius: 999px;
+  background: transparent;
+  font: 500 12px/1.2 var(--sans);
+  color: var(--sc);
+  cursor: pointer;
+}
+.brief__in button:hover {
+  background: color-mix(in srgb, var(--sc) 18%, transparent);
+}
 .tabs__group .tab__num {
   color: color-mix(in srgb, var(--gc) 55%, transparent);
 }

@@ -136,9 +136,11 @@
         group.className = "tabs__group";
         group.dataset.part = parts[i];
         group.setAttribute("role", "presentation");
-        const label = document.createElement("span");
+        const label = document.createElement("button");
+        label.type = "button";
         label.className = "tabs__part";
-        label.setAttribute("aria-hidden", "true");
+        label.dataset.brief = parts[i];
+        label.title = "Show this part of the brief";
         label.textContent = (PARTS[parts[i]] || PARTS[0]).short;
         group.appendChild(label);
         track.appendChild(group);
@@ -269,6 +271,43 @@
     });
   }
 
+  // ---------------------------------------------------------------- the brief (a part label in the tab bar opens it)
+  // The take-home brief lives in index.html. Opening it from a part marks that part's section, dims the rest and lists
+  // the slides that answer it.
+  const brief = document.getElementById("brief");
+  function openBrief(part) {
+    if (!brief || typeof brief.showModal !== "function") return;
+    let marked = null;
+    brief.querySelectorAll(".brief__sec").forEach((sec) => {
+      const on = sec.dataset.part === String(part);
+      sec.classList.toggle("is-marked", on);
+      const list = sec.querySelector(".brief__in");
+      if (!list) return;
+      if (!on) {
+        list.replaceChildren();
+        return;
+      }
+      marked = sec;
+      list.replaceChildren(document.createTextNode("In the deck "));
+      slides.forEach((slide, i) => {
+        if (parts[i] !== String(part)) return;
+        const b = document.createElement("button");
+        b.type = "button";
+        b.dataset.go = i;
+        b.textContent = `${pad(i + 1)} ${slide.dataset.tab || ""}`.trim();
+        list.appendChild(b);
+      });
+    });
+    brief.dataset.part = String(part);
+    if (!brief.open) brief.showModal();
+    const panel = brief.querySelector(".brief__panel");
+    const top = brief.querySelector(".brief__top");
+    if (panel) {
+      const y = marked ? marked.getBoundingClientRect().top - panel.getBoundingClientRect().top + panel.scrollTop : 0;
+      panel.scrollTop = Math.max(0, y - (top ? top.offsetHeight : 0) - 4);
+    }
+  }
+
   // ---------------------------------------------------------------- editor (loaded on demand)
   let editorLoading = null;
   function loadEditor() {
@@ -301,6 +340,7 @@
   // ---------------------------------------------------------------- input
   window.addEventListener("keydown", (e) => {
     if (e.defaultPrevented || !isOpen() || e.metaKey || e.ctrlKey || e.altKey) return;
+    if (brief && brief.open) return;
     const t = e.target;
     if (t && t.closest && t.closest('input, textarea, select, [contenteditable="true"], .ed-ui')) return;
     const k = e.key;
@@ -347,6 +387,14 @@
   });
 
   document.addEventListener("click", (e) => {
+    const partBtn = e.target.closest(".tabs__part[data-brief]");
+    if (partBtn) return openBrief(partBtn.dataset.brief);
+    const goBtn = e.target.closest(".brief [data-go]");
+    if (goBtn) {
+      brief.close();
+      return go(Number(goBtn.dataset.go));
+    }
+    if (brief && (e.target === brief || e.target.closest(".brief__close"))) return brief.close();
     const step = e.target.closest("[data-step]");
     if (step) return go(index + Number(step.dataset.step));
     const panelBtn = e.target.closest("[data-panel]");
