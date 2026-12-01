@@ -869,6 +869,11 @@
     }
     clearTimeout(onBeforeInput.t);
     onBeforeInput.t = setTimeout(() => (typingSnapshot = false), 1200);
+    // Enter makes a line break, not a new <div>: a <div> inside a <p> breaks out of it when the page reloads
+    if (e.inputType === "insertParagraph") {
+      e.preventDefault();
+      document.execCommand("insertLineBreak");
+    }
   }
   function onKey(e) {
     if (!html.classList.contains("editing")) return;
