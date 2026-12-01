@@ -1951,7 +1951,8 @@ kbd {
 .chan__what a,
 .use__how a,
 .roster__src a,
-.wx__txt a {
+.wx__txt a,
+.msg__p a {
   color: var(--on-dark);
   text-decoration: underline;
   text-decoration-color: color-mix(in srgb, var(--pc) 70%, transparent);
@@ -1960,7 +1961,8 @@ kbd {
 .chan__what a:hover,
 .use__how a:hover,
 .roster__src a:hover,
-.wx__txt a:hover {
+.wx__txt a:hover,
+.msg__p a:hover {
   color: var(--pc);
 }
 
@@ -2718,6 +2720,11 @@ kbd {
 }
 .msg__sign {
   color: var(--on-dark-2);
+}
+/* the P.S. under the signature: a link to Harvey's own announcement */
+.msg__ps {
+  color: var(--on-dark-2);
+  overflow-wrap: anywhere;
 }
 
 /* ------------------------------------------------------------------ line icons
